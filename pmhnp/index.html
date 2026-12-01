@@ -79,11 +79,19 @@ summary{cursor:pointer;font-weight:650;padding:10px 0;color:var(--accent)}
 .rowmeta{font-size:12px;color:var(--muted)}
 .goto{min-height:36px;padding:4px 12px;font-size:14px;color:var(--accent)}
 [hidden]{display:none!important}
-body.playing main>header,body.playing .tabs,body.playing .foot{display:none}
-/* ---------- tabs ---------- */
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:14px 0 2px;padding:4px;background:var(--line);border-radius:14px}
-.tabs button{border:0;background:transparent;min-height:36px;font-weight:650;font-size:14px;color:var(--muted);border-radius:10px}
-.tabs button[aria-selected="true"]{background:var(--card);color:var(--text);box-shadow:0 1px 3px #00000026}
+body.playing main>header,body.playing .foot{display:none}
+/* ---------- header menu (switch between flashcards and drills) ---------- */
+header.top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.ttl{min-width:0}
+.menuwrap{position:relative;flex:none;margin-top:2px}
+.menubtn{width:38px;height:38px;min-height:0;padding:0;display:grid;place-items:center;border-radius:10px;color:var(--text)}
+.menubtn svg{width:20px;height:20px}
+.menubtn[aria-expanded="true"]{background:var(--soft);color:var(--accent);border-color:var(--accent)}
+.menu{position:absolute;right:0;top:44px;z-index:30;min-width:210px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px #00000033;padding:5px;display:flex;flex-direction:column;gap:2px}
+.menu button{border:0;background:transparent;text-align:left;min-height:42px;padding:8px 10px;font-size:14px;font-weight:600;border-radius:8px;display:flex;align-items:center;gap:9px;color:var(--text)}
+.menu button span{font-size:17px}
+.menu button[aria-checked="true"]{background:var(--soft);color:var(--accent)}
+.menu button[aria-checked="true"]::after{content:"✓";margin-left:auto;font-weight:800}
 /* ---------- drag & drop drills ---------- */
 :root{--duo:#58cc02;--duo-dark:#46a302;--duo-red:#ff4b4b;--duo-red-dark:#d93636;--blue:#1cb0f6;--okbg:#d7ffb8;--okfg:#3a7300;--badbg:#ffdfe0;--badfg:#c42f2f;--selbg:#ddf4ff}
 @media(prefers-color-scheme:dark){:root{--okbg:#203d12;--okfg:#a5e46b;--badbg:#45201f;--badfg:#ffa3a3;--selbg:#123a52}}
@@ -175,15 +183,20 @@ body.playing main>header,body.playing .tabs,body.playing .foot{display:none}
 </head>
 <body>
 <main>
-<header>
+<header class="top">
+<div class="ttl">
 <h1>🧠 PMHNP Board Review</h1>
-<p class="sub">300 cards · 85 original + 215 new · ANCC review manual, 5th ed.</p>
+<p class="sub" id="sub">300 cards · 85 original + 215 new · ANCC review manual, 5th ed.</p>
+</div>
+<div class="menuwrap">
+<button id="menuBtn" class="menubtn" type="button" aria-label="Menu: switch study mode" aria-haspopup="true" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<div id="menu" class="menu" role="menu" aria-label="Study mode" hidden>
+<button id="tabCards" role="menuitemradio" type="button" aria-checked="true"><span>🃏</span>Flashcards</button>
+<button id="tabDrills" role="menuitemradio" type="button" aria-checked="false"><span>🧩</span>Drag &amp; drop drills</button>
+</div>
+</div>
 </header>
 
-<nav class="tabs" role="tablist" aria-label="Study mode">
-<button id="tabCards" role="tab" type="button" aria-selected="true">🃏 Flashcards</button>
-<button id="tabDrills" role="tab" type="button" aria-selected="false">🧩 Drag &amp; drop</button>
-</nav>
 
 <div id="cardsView">
 <div class="stats"><span id="total"></span><span class="good" id="known"></span><span class="bad" id="missed"></span></div>
@@ -499,12 +512,17 @@ document.addEventListener('click',unlockAudio);
 function showTab(t){
   const on=t==='drills';
   $('cardsView').hidden=on;$('drillsView').hidden=!on;
-  $('tabCards').setAttribute('aria-selected',String(!on));$('tabDrills').setAttribute('aria-selected',String(on));
+  $('tabCards').setAttribute('aria-checked',String(!on));$('tabDrills').setAttribute('aria-checked',String(on));
+  $('sub').textContent=on?`${drills.length} drag & drop drills · ANCC review manual, 5th ed.`:`${N} cards · ${CORE} original + ${N-CORE} new · ANCC review manual, 5th ed.`;
   if(on&&!P)renderMenu();
   const h=on?'#drills':'';if(location.hash!==h)history.replaceState(null,'',location.pathname+location.search+h);
 }
-$('tabCards').onclick=()=>showTab('cards');
-$('tabDrills').onclick=()=>showTab('drills');
+function setMenu(open){$('menu').hidden=!open;$('menuBtn').setAttribute('aria-expanded',String(open))}
+$('menuBtn').onclick=e=>{e.stopPropagation();setMenu($('menu').hidden)};
+document.addEventListener('click',e=>{if(!$('menu').hidden&&!e.target.closest('.menuwrap'))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('menu').hidden){setMenu(false);$('menuBtn').focus()}});
+$('tabCards').onclick=()=>{showTab('cards');setMenu(false);window.scrollTo(0,0)};
+$('tabDrills').onclick=()=>{showTab('drills');setMenu(false);window.scrollTo(0,0)};
 
 function drillGroup(d){return d.layout==='timeline'?'timeline':d.type}
 function renderMenu(){
