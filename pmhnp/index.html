@@ -103,10 +103,16 @@ header.top{display:flex;align-items:flex-start;justify-content:space-between;gap
 .ditem .e{font-size:21px;line-height:1.2}
 .ditem b{font-size:12.5px;line-height:1.25}
 .ditem small{font-size:10px;color:var(--muted)}
-.ditem .st{position:absolute;top:7px;right:9px;font-size:13px;font-weight:800}
-.ditem.solved{border-color:var(--duo)}
-.ditem.solved .st{color:var(--duo)}
+.ditem b{padding-right:18px}
+.ditem .st{position:absolute;top:6px;right:8px;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
 .ditem.tried .st{color:var(--muted)}
+.ditem.wins{border-color:color-mix(in srgb,var(--duo) 40%,var(--line));background:color-mix(in srgb,var(--duo) 10%,var(--card))}
+.ditem.wins .st{color:#2f7d12}
+.ditem[data-wins="2"]{border-color:color-mix(in srgb,var(--duo) 62%,var(--line));background:color-mix(in srgb,var(--duo) 16%,var(--card))}
+.ditem[data-wins="3"]{border-color:color-mix(in srgb,var(--duo) 82%,var(--line));background:color-mix(in srgb,var(--duo) 24%,var(--card))}
+.ditem[data-wins="4"]{border-color:var(--duo);background:color-mix(in srgb,var(--duo) 32%,var(--card))}
+.ditem[data-wins="5"]{border-color:var(--duo-dark);background:color-mix(in srgb,var(--duo) 42%,var(--card))}
+@media(prefers-color-scheme:dark){.ditem.wins .st{color:#b6ef63}}
 .ptop{display:flex;align-items:center;gap:6px;margin:-6px 0 0}
 .iconbtn{min-width:32px;min-height:32px;padding:0;border:0;background:transparent;font-size:16px;color:var(--muted)}
 .pbar{flex:1;height:6px;background:var(--line);border-radius:4px;overflow:hidden}
@@ -463,7 +469,7 @@ document.addEventListener('keydown',e=>{
 });
 
 $('backup').onclick=async()=>{
-  const code=encode(status)+'~'+dstat.join('');
+  const code=encode(status)+'~'+drillCode();
   try{await navigator.clipboard.writeText(code);toast('Backup code copied. Paste it somewhere safe, like Notes.')}
   catch(e){prompt('Copy this backup code and keep it somewhere safe:',code)}
 };
@@ -471,10 +477,10 @@ $('restore').onclick=()=>{
   const code=prompt('Paste your backup code:');if(code===null)return;
   const [cpart,dpart]=code.trim().split('~');
   const st=decode(cpart);if(!st){alert('That code wasn\'t recognized. It should start with “1.”');return}
-  const dr=dpart&&/^[0-2]+$/.test(dpart)?[...dpart].map(Number):null;
-  if(confirm(`Replace the progress on this device with the backup (${Object.keys(st).length} rated cards${dr?`, ${dr.filter(v=>v===1).length} solved drills`:''})?`)){
+  const dr=parseDrillCode(dpart);
+  if(confirm(`Replace the progress on this device with the backup (${Object.keys(st).length} rated cards${dr?`, ${dr.solved} solved drills`:''})?`)){
     status=st;rebuild(view.id);
-    if(dr){dstat=drills.map((_,k)=>k<dr.length&&dr[k]<=2?dr[k]:0);saveDrills();if(!P)renderMenu()}
+    if(dr){dwins=dr.wins;dtried=dr.tried;saveDrills();if(!P)renderMenu()}
     toast('Progress restored');
   }
 };
@@ -482,7 +488,7 @@ $('reset').onclick=()=>{
   if(!confirm('Clear all saved progress on this device (flashcards and drills)? This deletes the cookies and can\'t be undone unless you saved a backup code.'))return;
   status={};shuffled=null;view={deck:'all',mode:'all',ch:'all',order:'desc',id:null};
   for(const n of [CK,VK,DK])delCookie(n);for(const k of [LK,LVK,SK,LDK])lsDel(k);
-  dstat=drills.map(()=>0);P=null;renderMenu();
+  dwins=drills.map(()=>0);dtried=drills.map(()=>false);P=null;renderMenu();
   rebuild(null,false);
   $('saveStatus').textContent='Saved progress cleared. New ratings will be saved as you study.';
   toast('Saved progress cleared');
@@ -1049,12 +1055,34 @@ const PREP={
 };
 
 const PRAISE=['Nice! 🎉','Great job! ⭐','Nailed it! 💪','Correct! 🧠','Perfect! ✨','You got it! 🙌'];
-let dstat=drills.map(()=>0), soundOn=true, P=null, drag=null, eatClick=false;
-function loadDrills(){
-  const m=(getCookie(DK)||lsGet(LDK)||'').match(/^d1\.([0-2]*)\.([01])$/);
-  if(m){[...m[1]].slice(0,drills.length).forEach((c,k)=>{dstat[k]=+c});soundOn=m[2]==='1'}
+let dwins=drills.map(()=>0), dtried=drills.map(()=>false), soundOn=true, P=null, drag=null, eatClick=false;
+/* d2 is a two-digit correct-count for each drill, then a tried flag, then sound. Old d1 cookies (0 new, 1 solved once, 2 tried) still load. */
+function drillCode(){
+  return 'd2.'+dwins.map(n=>String(Math.min(99,n|0)).padStart(2,'0')).join('')+'.'+dtried.map(t=>t?'1':'0').join('');
 }
-function saveDrills(){const v='d1.'+dstat.join('')+'.'+(soundOn?1:0);setCookie(DK,v);lsSet(LDK,v)}
+function parseDrillCode(dpart){
+  if(!dpart)return null;
+  const wins=drills.map(()=>0), tried=drills.map(()=>false);
+  const m=dpart.match(/^d2\.(\d+)\.([01]*)$/);
+  if(m){
+    for(let k=0;k<drills.length;k++){const pair=m[1].substr(k*2,2);wins[k]=pair.length===2?Math.min(99,+pair):0;tried[k]=m[2].charAt(k)==='1'}
+    return {wins,tried,solved:wins.filter(n=>n>0).length};
+  }
+  if(/^[0-2]+$/.test(dpart)){
+    [...dpart].forEach((c,k)=>{if(k>=drills.length)return;if(c==='1')wins[k]=1;else if(c==='2')tried[k]=true});
+    return {wins,tried,solved:wins.filter(n=>n>0).length};
+  }
+  return null;
+}
+function loadDrills(){
+  const raw=getCookie(DK)||lsGet(LDK)||'';
+  const m2=raw.match(/^d2\.(\d+)\.([01]*)\.([01])$/);
+  if(m2){const parsed=parseDrillCode('d2.'+m2[1]+'.'+m2[2]);if(parsed){dwins=parsed.wins;dtried=parsed.tried}soundOn=m2[3]==='1';return}
+  const m1=raw.match(/^d1\.([0-2]*)\.([01])$/);
+  if(m1){const parsed=parseDrillCode(m1[1]);if(parsed){dwins=parsed.wins;dtried=parsed.tried}soundOn=m1[2]==='1';saveDrills()}
+}
+function saveDrills(){const v=drillCode()+'.'+(soundOn?1:0);setCookie(DK,v);lsSet(LDK,v)}
+function winShade(n){return n<=0?0:Math.min(5,n)}
 
 /* Sound effects are synthesized with Web Audio, so there are no audio files to load. */
 let actx=null;
@@ -1115,9 +1143,9 @@ function drillGroup(d){return d.layout==='timeline'?'timeline':d.type}
 function renderMenu(){
   P=null;document.body.classList.remove('playing');$('dmenu').hidden=false;$('dplayer').hidden=true;$('dprep').hidden=true;
   const mine=indicesFor(currentSet());
-  const solved=mine.filter(k=>dstat[k]===1).length;
+  const solved=mine.filter(k=>dwins[k]>0).length;
   $('dsolved').textContent=`${solved} of ${mine.length} drills solved`;$('dbar').style.width=(mine.length?100*solved/mine.length:0)+'%';
-  $('dnext').textContent=!mine.length?'▶ Start the first drill':solved===mine.length?'🔁 Practice again from the top':mine.some(k=>dstat[k])?'▶ Next unsolved drill':'▶ Start the first drill';
+  $('dnext').textContent=!mine.length?'▶ Start the first drill':solved===mine.length?'🔁 Practice again from the top':mine.some(k=>dwins[k]>0||dtried[k])?'▶ Next unsolved drill':'▶ Start the first drill';
   const plan=section==='neuro'
     ?[['path','🧭 Pathways and lesions'],['cortex','👁️ Cortex and vision'],['move','🎯 Movement'],['limbic','🧠 Limbic and frontal'],['lang','🗣️ Language and vessels']]
     :section==='pharm'
@@ -1131,12 +1159,14 @@ function renderMenu(){
       if(mine.indexOf(k)<0)return;
       if((section==='neuro'||section==='pharm'?d.group:drillGroup(d))!==type)return;
       any=true;
-      const b=document.createElement('button');b.type='button';b.className='ditem'+(dstat[k]===1?' solved':dstat[k]===2?' tried':'');
+      const n=dwins[k], shade=winShade(n);
+      const b=document.createElement('button');b.type='button';b.className='ditem'+(n>0?' wins':dtried[k]?' tried':'');
+      if(shade)b.dataset.wins=String(shade);
       const e=document.createElement('span');e.className='e';e.textContent=d.emoji;
       const t=document.createElement('b');t.textContent=d.title;
       const s=document.createElement('small');s.textContent=(d.ch&&section==='drills'?chShort(d.ch)+' · ':'')+(d.type==='order'?`${d.items.length} steps`:`${d.items.length} tiles`);
-      const st=document.createElement('span');st.className='st';st.textContent=dstat[k]===1?'✓':dstat[k]===2?'↻':'';
-      b.setAttribute('aria-label',`${d.title}: ${dstat[k]===1?'solved':dstat[k]===2?'not solved yet':'new'}`);
+      const st=document.createElement('span');st.className='st';st.textContent=n>0?String(n):dtried[k]?'↻':'';
+      b.setAttribute('aria-label',n>0?`${d.title}: correct ${n} ${n===1?'time':'times'}`:dtried[k]?`${d.title}: not solved yet`:`${d.title}: new`);
       b.append(e,t,s,st);b.onclick=()=>startDrill(k);list.append(b);
     });
     if(!any)continue;
@@ -1146,7 +1176,7 @@ function renderMenu(){
   }
   $('dgroups').replaceChildren(frag);
 }
-$('dnext').onclick=()=>{const mine=indicesFor(currentSet());const k=mine.find(i=>dstat[i]!==1);startDrill(k==null?mine[0]:k)};
+$('dnext').onclick=()=>{const mine=indicesFor(currentSet());const k=mine.find(i=>dwins[i]===0);startDrill(k==null?mine[0]:k)};
 function shuffledIdx(n){
   let a;
   do{a=[...Array(n).keys()];for(let j=n-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[a[j],a[r]]=[a[r],a[j]]}}
@@ -1173,7 +1203,7 @@ function startDrill(k){
   $('prepmeta').textContent=d.source||(chLabel(d.ch)+(d.page?` · p. ${d.page}`:' · not from the manual'));
   $('preptitle').textContent=d.emoji+' '+d.title;
   $('prepbody').innerHTML=prepHtml(d.id);
-  const mine=indicesFor(setOf(d)),solved=mine.filter(i=>dstat[i]===1).length;
+  const mine=indicesFor(setOf(d)),solved=mine.filter(i=>dwins[i]>0).length;
   $('prepbar').style.width=(mine.length?100*solved/mine.length:0)+'%';
   window.scrollTo(0,0);$('prepbody').scrollTop=0;
 }
@@ -1200,7 +1230,7 @@ function mkTile(it){
 }
 function renderPlayer(){
   const d=P.d,n=d.items.length,board=$('board');board.replaceChildren();
-  const mine=indicesFor(setOf(d));const solved=mine.filter(k=>dstat[k]===1).length;$('pbar').style.width=(mine.length?100*solved/mine.length:0)+'%';
+  const mine=indicesFor(setOf(d));const solved=mine.filter(k=>dwins[k]>0).length;$('pbar').style.width=(mine.length?100*solved/mine.length:0)+'%';
   $('dsound').textContent=soundOn?'🔊':'🔇';$('dsound').setAttribute('aria-label',soundOn?'Sound on. Tap to mute.':'Sound off. Tap to turn on.');
   if(d.type==='order'){
     const wrap=document.createElement('div');wrap.className='steps '+(d.layout==='stairs'?'stairs':'list');
@@ -1275,9 +1305,9 @@ function check(){
   P.res=grade();
   P.checked=true;P.sel=-1;
   if(P.res.every(Boolean)){
-    const first=dstat[P.k]!==1;dstat[P.k]=1;
-    const mine=indicesFor(setOf(d));if(first&&mine.every(k=>dstat[k]===1)){sfx.win();const label=setOf(d)==='neuro'?'neuroscience':setOf(d)==='pharm'?'pharmacology':'';setTimeout(()=>toast(label?'Every '+label+' drill solved!':'Every drill solved!'),400)}else sfx.correct();
-  }else{if(dstat[P.k]!==1)dstat[P.k]=2;sfx.wrong()}
+    const first=dwins[P.k]===0;dwins[P.k]=Math.min(99,dwins[P.k]+1);dtried[P.k]=false;
+    const mine=indicesFor(setOf(d));if(first&&mine.every(k=>dwins[k]>0)){sfx.win();const label=setOf(d)==='neuro'?'neuroscience':setOf(d)==='pharm'?'pharmacology':'';setTimeout(()=>toast(label?'Every '+label+' drill solved!':'Every drill solved!'),400)}else sfx.correct();
+  }else{if(dwins[P.k]===0)dtried[P.k]=true;sfx.wrong()}
   saveDrills();renderPlayer();
 }
 function retry(){
@@ -1289,7 +1319,7 @@ function showAnswer(){
   const d=P.d;
   /* Remember the attempt so Hide answer can put it back. Peeking leaves the drill unsolved. */
   if(!P.shown)P.snap={slots:P.slots.slice(),place:P.place.slice()};
-  if(!P.checked){P.res=grade();P.checked=true;P.sel=-1;if(dstat[P.k]!==1){dstat[P.k]=2;saveDrills()}}
+  if(!P.checked){P.res=grade();P.checked=true;P.sel=-1;if(dwins[P.k]===0){dtried[P.k]=true;saveDrills()}}
   if(d.type==='order')P.slots=d.items.map((x,it)=>it);else P.place=d.items.map(x=>d.type==='pick'?(x[1]?0:-1):x[1]);
   P.shown=true;sfx.drop();renderPlayer();
 }
