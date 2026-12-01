@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="337" viewBox="0 0 600 337" role="img" aria-labelledby="title">
+  <title id="title">Cerebellar and corticospinal findings</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#415c72"/></marker>
+  </defs>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#192f43}
+    .strong{font-weight:700} .muted{fill:#40596c} .alert{fill:#8d292d;font-weight:700} .paper{fill:#f6f9fc}
+    .panel{fill:#fff;stroke:#bccdda} .blue{fill:#dbedf9;stroke:#6c9abb} .mint{fill:#def2e8;stroke:#72a791}
+    .violet{fill:#ebe6fa;stroke:#a598c4} .amber{fill:#fff0cd;stroke:#bd9a51} .rose{fill:#fbe4e4;stroke:#cb8589}
+    .line,.arrow,.dash,.symbol,.accent,.danger{fill:none;stroke:#415c72;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+    .arrow{marker-end:url(#arrow)} .dash{stroke-dasharray:5 6} .symbol{stroke:#285776;stroke-width:2}
+    .accent{stroke:#087a70;stroke-width:4} .danger{stroke:#a43339;stroke-width:4} .ink{fill:#314c61} .lesion{fill:#a43339}
+  </style>
+  <rect width="600" height="337" rx="14" class="paper"/>
+  <text x="20" y="33" font-size="24" class="strong" text-anchor="start"><tspan x="20" dy="0">Cerebellar and corticospinal findings</tspan></text>
+  <rect x="20" y="52" width="274" height="266" rx="9" class="panel"/><rect x="306" y="52" width="274" height="266" rx="9" class="panel"/><text x="33" y="78" font-size="19" class="strong" text-anchor="start"><tspan x="33" dy="0">Cerebellum · posterior</tspan></text><text x="320" y="78" font-size="19" class="strong" text-anchor="start"><tspan x="320" dy="0">Corticospinal tract</tspan></text><path d="M155 124C140 97 83 99 64 121C33 151 64 190 112 185Q146 180 155 168Q171 186 200 185C246 191 273 151 244 124C221 99 169 98 155 124Z" class="mint"/><path d="M155 126Q143 142 151 167L155 174L160 168Q169 146 155 126Z" class="amber"/><path d="M75 130Q108 117 140 130M170 130Q204 117 235 130" class="line"/><path d="M75 145Q108 132 140 145M170 145Q204 132 235 145" class="line"/><path d="M75 160Q108 147 140 160M170 160Q204 147 235 160" class="line"/><circle cx="208" cy="139" r="6" class="lesion"/><circle cx="155" cy="152" r="6" class="lesion"/><text x="34" y="220" font-size="17" class="strong" text-anchor="start"><tspan x="34" dy="0">Right hemisphere lesion</tspan></text><text x="34" y="243" font-size="17" class="" text-anchor="start"><tspan x="34" dy="0">Right arm ataxia</tspan></text><text x="34" y="272" font-size="17" class="strong" text-anchor="start"><tspan x="34" dy="0">Midline vermis lesion</tspan></text><text x="34" y="295" font-size="17" class="" text-anchor="start"><tspan x="34" dy="0">Truncal sway</tspan></text><text x="384" y="105" font-size="16" class="muted" text-anchor="middle"><tspan x="384" dy="0">Left</tspan></text><text x="503" y="105" font-size="16" class="muted" text-anchor="middle"><tspan x="503" dy="0">Right</tspan></text><path d="M384 116V140L503 210V226" class="arrow"/><path d="M503 116V140L384 210V226" class="arrow"/><circle cx="503" cy="135" r="7" class="lesion"/><text x="320" y="248" font-size="17" class="strong" text-anchor="start"><tspan x="320" dy="0">Right lesion above crossing</tspan></text><text x="320" y="273" font-size="17" class="" text-anchor="start"><tspan x="320" dy="0">Left spastic weakness</tspan></text><text x="444" y="192" font-size="13" class="muted" text-anchor="middle"><tspan x="444" dy="0">Medulla</tspan></text>
+</svg>

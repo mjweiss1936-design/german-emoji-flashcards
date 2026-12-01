@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="352" viewBox="0 0 600 352" role="img" aria-labelledby="title">
+  <title id="title">Hypothalamus and prefrontal cortex</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#415c72"/></marker>
+  </defs>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#192f43}
+    .strong{font-weight:700} .muted{fill:#40596c} .alert{fill:#8d292d;font-weight:700} .paper{fill:#f6f9fc}
+    .panel{fill:#fff;stroke:#bccdda} .blue{fill:#dbedf9;stroke:#6c9abb} .mint{fill:#def2e8;stroke:#72a791}
+    .violet{fill:#ebe6fa;stroke:#a598c4} .amber{fill:#fff0cd;stroke:#bd9a51} .rose{fill:#fbe4e4;stroke:#cb8589}
+    .line,.arrow,.dash,.symbol,.accent,.danger{fill:none;stroke:#415c72;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+    .arrow{marker-end:url(#arrow)} .dash{stroke-dasharray:5 6} .symbol{stroke:#285776;stroke-width:2}
+    .accent{stroke:#087a70;stroke-width:4} .danger{stroke:#a43339;stroke-width:4} .ink{fill:#314c61} .lesion{fill:#a43339}
+  </style>
+  <rect width="600" height="352" rx="14" class="paper"/>
+  <text x="20" y="33" font-size="24" class="strong" text-anchor="start"><tspan x="20" dy="0">Hypothalamus and prefrontal cortex</tspan></text>
+  <text x="143" y="70" font-size="18" class="strong" text-anchor="middle"><tspan x="143" dy="0">Medial view</tspan></text><text x="444" y="70" font-size="18" class="strong" text-anchor="middle"><tspan x="444" dy="0">Lateral / ventral view</tspan></text><path d="M27 155Q38 100 88 93Q159 76 221 113Q255 144 224 178Q194 209 146 188Q114 214 81 191Q46 185 27 155Z" class="panel"/><path d="M84 155Q123 113 171 141Q151 151 129 164" class="line"/><circle cx="125" cy="172" r="7" class="lesion"/><path d="M119 179L101 215" class="line"/><text x="25" y="240" font-size="19" class="strong" text-anchor="start"><tspan x="25" dy="0">Hypothalamus</tspan></text><text x="25" y="265" font-size="17" class="" text-anchor="start"><tspan x="25" dy="0">Temperature, thirst</tspan><tspan x="25" dy="21">and pituitary control</tspan></text><path d="M318 161Q329 105 380 93Q452 71 511 104Q566 132 568 159Q555 195 498 192Q457 211 417 193Q365 210 338 186Z" class="panel"/><path d="M328 150Q338 115 382 103L405 122L397 144Q367 153 328 150Z" class="blue"/><path d="M332 167Q362 171 400 166L408 188Q372 202 343 184Z" class="amber"/><path d="M363 125L307 114" class="line"/><path d="M367 183L352 217" class="line"/><text x="307" y="240" font-size="18" class="strong" text-anchor="start"><tspan x="307" dy="0">Dorsolateral prefrontal cortex</tspan></text><text x="307" y="265" font-size="16" class="" text-anchor="start"><tspan x="307" dy="0">Working memory and set shifting</tspan></text><text x="307" y="301" font-size="18" class="strong" text-anchor="start"><tspan x="307" dy="0">Orbitofrontal cortex</tspan></text><text x="307" y="326" font-size="16" class="" text-anchor="start"><tspan x="307" dy="0">Disinhibition and poor judgment</tspan></text><rect x="283" y="225" width="14" height="14" rx="3" class="blue"/><rect x="283" y="286" width="14" height="14" rx="3" class="amber"/>
+</svg>

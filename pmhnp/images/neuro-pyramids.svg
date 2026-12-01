@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="378" viewBox="0 0 600 378" role="img" aria-labelledby="title">
+  <title id="title">Ventral medulla and upper spinal cord</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#415c72"/></marker>
+  </defs>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#192f43}
+    .strong{font-weight:700} .muted{fill:#40596c} .alert{fill:#8d292d;font-weight:700} .paper{fill:#f6f9fc}
+    .panel{fill:#fff;stroke:#bccdda} .blue{fill:#dbedf9;stroke:#6c9abb} .mint{fill:#def2e8;stroke:#72a791}
+    .violet{fill:#ebe6fa;stroke:#a598c4} .amber{fill:#fff0cd;stroke:#bd9a51} .rose{fill:#fbe4e4;stroke:#cb8589}
+    .line,.arrow,.dash,.symbol,.accent,.danger{fill:none;stroke:#415c72;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+    .arrow{marker-end:url(#arrow)} .dash{stroke-dasharray:5 6} .symbol{stroke:#285776;stroke-width:2}
+    .accent{stroke:#087a70;stroke-width:4} .danger{stroke:#a43339;stroke-width:4} .ink{fill:#314c61} .lesion{fill:#a43339}
+  </style>
+  <rect width="600" height="378" rx="14" class="paper"/>
+  <text x="20" y="33" font-size="24" class="strong" text-anchor="start"><tspan x="20" dy="0">Ventral medulla and upper spinal cord</tspan></text>
+  <path d="M114 71Q189 54 264 71L254 118Q257 171 228 231L226 330H151L148 231Q119 171 124 118Z" class="panel"/><path d="M149 97Q163 82 181 97L180 193L166 204L152 187Z" class="blue"/><path d="M197 97Q212 82 228 97L226 187L212 204L198 193Z" class="blue"/><path d="M189 84V192" class="dash"/><path d="M165 116V190Q170 218 215 240V312" class="arrow"/><path d="M213 116V190Q207 218 162 240V312" class="arrow"/><path d="M189 101L277 84" class="line"/><text x="286" y="89" font-size="18" class="strong" text-anchor="start"><tspan x="286" dy="0">Anterior median fissure</tspan></text><path d="M224 151L277 145" class="line"/><text x="286" y="150" font-size="18" class="strong" text-anchor="start"><tspan x="286" dy="0">Paired pyramids</tspan></text><path d="M189 214L277 212" class="line"/><text x="286" y="217" font-size="18" class="strong" text-anchor="start"><tspan x="286" dy="0">Pyramidal decussation</tspan><tspan x="286" dy="22">Most fibers cross here</tspan></text><path d="M216 281L277 276" class="line"/><text x="286" y="281" font-size="18" class="strong" text-anchor="start"><tspan x="286" dy="0">Lateral corticospinal tract</tspan><tspan x="286" dy="22">in lateral funiculus</tspan></text><text x="20" y="359" font-size="17" class="muted" text-anchor="start"><tspan x="20" dy="0">Below the crossing, each tract serves its own side.</tspan></text>
+</svg>

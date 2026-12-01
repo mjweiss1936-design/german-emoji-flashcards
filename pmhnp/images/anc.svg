@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="219" viewBox="0 0 600 219" role="img" aria-labelledby="title">
+  <title id="title">Clozapine: routine ANC monitoring</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#415c72"/></marker>
+  </defs>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#192f43}
+    .strong{font-weight:700} .muted{fill:#40596c} .alert{fill:#8d292d;font-weight:700} .paper{fill:#f6f9fc}
+    .panel{fill:#fff;stroke:#bccdda} .blue{fill:#dbedf9;stroke:#6c9abb} .mint{fill:#def2e8;stroke:#72a791}
+    .violet{fill:#ebe6fa;stroke:#a598c4} .amber{fill:#fff0cd;stroke:#bd9a51} .rose{fill:#fbe4e4;stroke:#cb8589}
+    .line,.arrow,.dash,.symbol,.accent,.danger{fill:none;stroke:#415c72;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+    .arrow{marker-end:url(#arrow)} .dash{stroke-dasharray:5 6} .symbol{stroke:#285776;stroke-width:2}
+    .accent{stroke:#087a70;stroke-width:4} .danger{stroke:#a43339;stroke-width:4} .ink{fill:#314c61} .lesion{fill:#a43339}
+  </style>
+  <rect width="600" height="219" rx="14" class="paper"/>
+  <text x="20" y="33" font-size="24" class="strong" text-anchor="start"><tspan x="20" dy="0">Clozapine: routine ANC monitoring</tspan></text>
+  <path d="M56 171L559 171" class="arrow"/><path d="M56 166L56 176" class="line"/><text x="56" y="196" font-size="16" class="muted" text-anchor="middle"><tspan x="56" dy="0">Baseline</tspan></text><path d="M252 166L252 176" class="line"/><text x="252" y="196" font-size="16" class="muted" text-anchor="middle"><tspan x="252" dy="0">6 months</tspan></text><path d="M448 166L448 176" class="line"/><text x="448" y="196" font-size="16" class="muted" text-anchor="middle"><tspan x="448" dy="0">12 months</tspan></text><path d="M56 164V62H218L204 81L218 101H56" class="mint"/><text x="67" y="87" font-size="18" class="strong" text-anchor="start"><tspan x="67" dy="0">ANC ≥1,500/µL</tspan></text><rect x="56" y="119" width="194" height="29" rx="5" class="blue"/><text x="153.0" y="139" font-size="16" class="strong" text-anchor="middle"><tspan x="153.0" dy="0">Weekly</tspan></text><rect x="252" y="119" width="194" height="29" rx="5" class="violet"/><text x="349.0" y="139" font-size="16" class="strong" text-anchor="middle"><tspan x="349.0" dy="0">Every 2 weeks</tspan></text><rect x="448" y="119" width="104" height="29" rx="5" class="mint"/><path d="M552 133.5L567 133.5" class="arrow"/><text x="500.0" y="139" font-size="16" class="strong" text-anchor="middle"><tspan x="500.0" dy="0">Monthly</tspan></text>
+</svg>

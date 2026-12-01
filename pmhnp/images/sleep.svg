@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360" role="img" aria-labelledby="title">
+  <title id="title">Typical overnight hypnogram</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#415c72"/></marker>
+  </defs>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#192f43}
+    .strong{font-weight:700} .muted{fill:#40596c} .alert{fill:#8d292d;font-weight:700} .paper{fill:#f6f9fc}
+    .panel{fill:#fff;stroke:#bccdda} .blue{fill:#dbedf9;stroke:#6c9abb} .mint{fill:#def2e8;stroke:#72a791}
+    .violet{fill:#ebe6fa;stroke:#a598c4} .amber{fill:#fff0cd;stroke:#bd9a51} .rose{fill:#fbe4e4;stroke:#cb8589}
+    .line,.arrow,.dash,.symbol,.accent,.danger{fill:none;stroke:#415c72;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+    .arrow{marker-end:url(#arrow)} .dash{stroke-dasharray:5 6} .symbol{stroke:#285776;stroke-width:2}
+    .accent{stroke:#087a70;stroke-width:4} .danger{stroke:#a43339;stroke-width:4} .ink{fill:#314c61} .lesion{fill:#a43339}
+  </style>
+  <rect width="600" height="360" rx="14" class="paper"/>
+  <text x="20" y="33" font-size="24" class="strong" text-anchor="start"><tspan x="20" dy="0">Typical overnight hypnogram</tspan></text>
+  <text x="22" y="82" font-size="18" class="strong" text-anchor="start"><tspan x="22" dy="0">Wake</tspan></text><path d="M83 76L573 76" class="dash"/><text x="22" y="117" font-size="18" class="strong" text-anchor="start"><tspan x="22" dy="0">REM</tspan></text><path d="M83 111L573 111" class="dash"/><text x="22" y="152" font-size="18" class="strong" text-anchor="start"><tspan x="22" dy="0">N1</tspan></text><path d="M83 146L573 146" class="dash"/><text x="22" y="187" font-size="18" class="strong" text-anchor="start"><tspan x="22" dy="0">N2</tspan></text><path d="M83 181L573 181" class="dash"/><text x="22" y="222" font-size="18" class="strong" text-anchor="start"><tspan x="22" dy="0">N3</tspan></text><path d="M83 216L573 216" class="dash"/><path d="M83 76H90V146H102V181H120V216H153V181H165V111H175V146H184V181H203V216H226V181H246V111H267V146H279V181H318V216H328V181H342V111H371V146H382V181H438V111H474V146H486V181H518V111H561V76H573" class="accent"/><path d="M83 240L575 240" class="arrow"/><path d="M83 235L83 245" class="line"/><text x="83" y="265" font-size="16" class="muted" text-anchor="middle"><tspan x="83" dy="0">Bedtime</tspan></text><path d="M551 235L551 245" class="line"/><text x="551" y="265" font-size="16" class="muted" text-anchor="middle"><tspan x="551" dy="0">Morning</tspan></text><rect x="20" y="282" width="172" height="34" rx="9" class="blue"/><text x="106.0" y="305" font-size="17" class="strong" text-anchor="middle"><tspan x="106.0" dy="0">N1 ≈ 5%</tspan></text><rect x="214" y="282" width="172" height="34" rx="9" class="blue"/><text x="300.0" y="305" font-size="17" class="strong" text-anchor="middle"><tspan x="300.0" dy="0">N2 ≈ 50%</tspan></text><rect x="408" y="282" width="172" height="34" rx="9" class="blue"/><text x="494.0" y="305" font-size="17" class="strong" text-anchor="middle"><tspan x="494.0" dy="0">REM ~80–100 min</tspan></text><text x="22" y="342" font-size="17" class="muted" text-anchor="start"><tspan x="22" dy="0">Deep sleep dominates early. REM periods lengthen toward morning.</tspan></text>
+</svg>

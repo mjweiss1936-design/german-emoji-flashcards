@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="214" viewBox="0 0 600 214" role="img" aria-labelledby="title">
+  <title id="title">Peplau’s nurse–client relationship</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#415c72"/></marker>
+  </defs>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#192f43}
+    .strong{font-weight:700} .muted{fill:#40596c} .alert{fill:#8d292d;font-weight:700} .paper{fill:#f6f9fc}
+    .panel{fill:#fff;stroke:#bccdda} .blue{fill:#dbedf9;stroke:#6c9abb} .mint{fill:#def2e8;stroke:#72a791}
+    .violet{fill:#ebe6fa;stroke:#a598c4} .amber{fill:#fff0cd;stroke:#bd9a51} .rose{fill:#fbe4e4;stroke:#cb8589}
+    .line,.arrow,.dash,.symbol,.accent,.danger{fill:none;stroke:#415c72;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+    .arrow{marker-end:url(#arrow)} .dash{stroke-dasharray:5 6} .symbol{stroke:#285776;stroke-width:2}
+    .accent{stroke:#087a70;stroke-width:4} .danger{stroke:#a43339;stroke-width:4} .ink{fill:#314c61} .lesion{fill:#a43339}
+  </style>
+  <rect width="600" height="214" rx="14" class="paper"/>
+  <text x="20" y="33" font-size="24" class="strong" text-anchor="start"><tspan x="20" dy="0">Peplau’s nurse–client relationship</tspan></text>
+  <path d="M160 112V101H438V112" class="line"/><text x="299" y="86" font-size="21" class="strong" text-anchor="middle"><tspan x="299" dy="0">Working phase</tspan></text><rect x="15" y="124" width="133" height="70" rx="9" class="panel"/><text x="81" y="151" font-size="17" class="strong" text-anchor="middle"><tspan x="81" dy="0">Orientation</tspan></text><text x="81" y="176" font-size="15" class="muted" text-anchor="middle"><tspan x="81" dy="0">Build trust</tspan></text><path d="M149 159L159 159" class="arrow"/><rect x="160" y="124" width="133" height="70" rx="9" class="blue"/><text x="226" y="151" font-size="17" class="strong" text-anchor="middle"><tspan x="226" dy="0">Identification</tspan></text><text x="226" y="176" font-size="15" class="muted" text-anchor="middle"><tspan x="226" dy="0">Relate to nurse</tspan></text><path d="M294 159L304 159" class="arrow"/><rect x="305" y="124" width="133" height="70" rx="9" class="blue"/><text x="371" y="151" font-size="17" class="strong" text-anchor="middle"><tspan x="371" dy="0">Exploitation</tspan></text><text x="371" y="176" font-size="15" class="muted" text-anchor="middle"><tspan x="371" dy="0">Use services</tspan></text><path d="M439 159L449 159" class="arrow"/><rect x="450" y="124" width="133" height="70" rx="9" class="panel"/><text x="516" y="151" font-size="17" class="strong" text-anchor="middle"><tspan x="516" dy="0">Resolution</tspan></text><text x="516" y="176" font-size="15" class="muted" text-anchor="middle"><tspan x="516" dy="0">Termination</tspan></text>
+</svg>

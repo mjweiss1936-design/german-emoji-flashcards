@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320" role="img" aria-labelledby="title">
+  <title id="title">Opioid intoxication and withdrawal</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#415c72"/></marker>
+  </defs>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#192f43}
+    .strong{font-weight:700} .muted{fill:#40596c} .alert{fill:#8d292d;font-weight:700} .paper{fill:#f6f9fc}
+    .panel{fill:#fff;stroke:#bccdda} .blue{fill:#dbedf9;stroke:#6c9abb} .mint{fill:#def2e8;stroke:#72a791}
+    .violet{fill:#ebe6fa;stroke:#a598c4} .amber{fill:#fff0cd;stroke:#bd9a51} .rose{fill:#fbe4e4;stroke:#cb8589}
+    .line,.arrow,.dash,.symbol,.accent,.danger{fill:none;stroke:#415c72;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+    .arrow{marker-end:url(#arrow)} .dash{stroke-dasharray:5 6} .symbol{stroke:#285776;stroke-width:2}
+    .accent{stroke:#087a70;stroke-width:4} .danger{stroke:#a43339;stroke-width:4} .ink{fill:#314c61} .lesion{fill:#a43339}
+  </style>
+  <rect width="600" height="320" rx="14" class="paper"/>
+  <text x="20" y="33" font-size="24" class="strong" text-anchor="start"><tspan x="20" dy="0">Opioid intoxication and withdrawal</tspan></text>
+  <rect x="20" y="54" width="274" height="247" rx="9" class="blue"/><text x="157" y="83" font-size="21" class="strong" text-anchor="middle"><tspan x="157" dy="0">Intoxication</tspan></text><circle cx="157" cy="143" r="41" class="panel"/><circle cx="141" cy="135" r="11" class="blue"/><circle cx="141" cy="135" r="3" class="ink"/><circle cx="173" cy="135" r="11" class="blue"/><circle cx="173" cy="135" r="3" class="ink"/><path d="M149 159q8 -5 16 0" class="line"/><g transform="translate(264 273) scale(0.78)"><path d="M-12 12L-5 5M-7 3L-3 7L10 -6L6 -10ZM4 -12L12 -4M8 -8L13 -13" class="symbol"/></g><text x="33" y="207" font-size="18" class="" text-anchor="start"><tspan x="33" dy="0">Pinpoint pupils</tspan><tspan x="33" dy="22">Slow breathing and sedation</tspan><tspan x="33" dy="22">Decreased bowel sounds</tspan><tspan x="33" dy="22">Naloxone for overdose</tspan></text><rect x="306" y="54" width="274" height="247" rx="9" class="mint"/><text x="443" y="83" font-size="21" class="strong" text-anchor="middle"><tspan x="443" dy="0">Withdrawal</tspan></text><circle cx="443" cy="143" r="41" class="panel"/><circle cx="427" cy="135" r="11" class="blue"/><circle cx="427" cy="135" r="9" class="ink"/><circle cx="459" cy="135" r="11" class="blue"/><circle cx="459" cy="135" r="9" class="ink"/><path d="M435 159q8 9 16 0" class="line"/><path d="M468 147l4 7q-4 7-8 0Z" class="blue"/><text x="319" y="207" font-size="18" class="" text-anchor="start"><tspan x="319" dy="0">Dilated pupils</tspan><tspan x="319" dy="22">Tearing and yawning</tspan><tspan x="319" dy="22">Goosebumps</tspan><tspan x="319" dy="22">Diarrhea and cramps</tspan></text>
+</svg>

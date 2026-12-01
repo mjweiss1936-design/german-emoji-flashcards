@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="291" viewBox="0 0 600 291" role="img" aria-labelledby="title">
+  <title id="title">Restarting clozapine after missed doses</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#415c72"/></marker>
+  </defs>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#192f43}
+    .strong{font-weight:700} .muted{fill:#40596c} .alert{fill:#8d292d;font-weight:700} .paper{fill:#f6f9fc}
+    .panel{fill:#fff;stroke:#bccdda} .blue{fill:#dbedf9;stroke:#6c9abb} .mint{fill:#def2e8;stroke:#72a791}
+    .violet{fill:#ebe6fa;stroke:#a598c4} .amber{fill:#fff0cd;stroke:#bd9a51} .rose{fill:#fbe4e4;stroke:#cb8589}
+    .line,.arrow,.dash,.symbol,.accent,.danger{fill:none;stroke:#415c72;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+    .arrow{marker-end:url(#arrow)} .dash{stroke-dasharray:5 6} .symbol{stroke:#285776;stroke-width:2}
+    .accent{stroke:#087a70;stroke-width:4} .danger{stroke:#a43339;stroke-width:4} .ink{fill:#314c61} .lesion{fill:#a43339}
+  </style>
+  <rect width="600" height="291" rx="14" class="paper"/>
+  <text x="20" y="33" font-size="24" class="strong" text-anchor="start"><tspan x="20" dy="0">Restarting clozapine after missed doses</tspan></text>
+  <path d="M42 68L42 240" class="arrow"/><circle cx="42" cy="79" r="16" class="blue"/><text x="42" y="85" font-size="17" class="strong" text-anchor="middle"><tspan x="42" dy="0">1</tspan></text><rect x="68" y="52" width="512" height="58" rx="9" class="blue"/><text x="80" y="75" font-size="21" class="strong" text-anchor="start"><tspan x="80" dy="0">1 day missed</tspan></text><text x="80" y="98" font-size="17" class="" text-anchor="start"><tspan x="80" dy="0">Resume at 40–50% of the previous dose</tspan></text><circle cx="42" cy="146" r="16" class="mint"/><text x="42" y="152" font-size="17" class="strong" text-anchor="middle"><tspan x="42" dy="0">2</tspan></text><rect x="68" y="119" width="512" height="58" rx="9" class="mint"/><text x="80" y="142" font-size="21" class="strong" text-anchor="start"><tspan x="80" dy="0">2 days missed</tspan></text><text x="80" y="165" font-size="17" class="" text-anchor="start"><tspan x="80" dy="0">Resume at about 25% of the previous dose</tspan></text><circle cx="42" cy="213" r="16" class="amber"/><text x="42" y="219" font-size="17" class="strong" text-anchor="middle"><tspan x="42" dy="0">3</tspan></text><rect x="68" y="186" width="512" height="58" rx="9" class="amber"/><text x="80" y="209" font-size="21" class="strong" text-anchor="start"><tspan x="80" dy="0">Longer interruption · e.g., 4 days</tspan></text><text x="80" y="232" font-size="17" class="" text-anchor="start"><tspan x="80" dy="0">Restart at 12.5 mg once or twice daily and retitrate</tspan></text><text x="20" y="271" font-size="17" class="alert" text-anchor="start"><tspan x="20" dy="0">After 4 days off, returning directly to 450 mg is unsafe.</tspan></text>
+</svg>

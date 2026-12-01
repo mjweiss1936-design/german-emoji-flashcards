@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="214" viewBox="0 0 600 214" role="img" aria-labelledby="title">
+  <title id="title">Three levels of prevention</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#415c72"/></marker>
+  </defs>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#192f43}
+    .strong{font-weight:700} .muted{fill:#40596c} .alert{fill:#8d292d;font-weight:700} .paper{fill:#f6f9fc}
+    .panel{fill:#fff;stroke:#bccdda} .blue{fill:#dbedf9;stroke:#6c9abb} .mint{fill:#def2e8;stroke:#72a791}
+    .violet{fill:#ebe6fa;stroke:#a598c4} .amber{fill:#fff0cd;stroke:#bd9a51} .rose{fill:#fbe4e4;stroke:#cb8589}
+    .line,.arrow,.dash,.symbol,.accent,.danger{fill:none;stroke:#415c72;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+    .arrow{marker-end:url(#arrow)} .dash{stroke-dasharray:5 6} .symbol{stroke:#285776;stroke-width:2}
+    .accent{stroke:#087a70;stroke-width:4} .danger{stroke:#a43339;stroke-width:4} .ink{fill:#314c61} .lesion{fill:#a43339}
+  </style>
+  <rect width="600" height="214" rx="14" class="paper"/>
+  <text x="20" y="33" font-size="24" class="strong" text-anchor="start"><tspan x="20" dy="0">Three levels of prevention</tspan></text>
+  <rect x="20" y="51" width="178" height="145" rx="9" class="blue"/><text x="32" y="76" font-size="19" class="strong" text-anchor="start"><tspan x="32" dy="0">Primary</tspan></text><g transform="translate(47 98) scale(1)"><path d="M-15 -13H15V4H-15ZM-8 -6H8M0 4V11M-6 11H6" class="symbol"/></g><text x="32" y="137" font-size="18" class="" text-anchor="start"><tspan x="32" dy="0">Before illness</tspan><tspan x="32" dy="22">Classroom lessons</tspan><tspan x="32" dy="22">Smoking prevention</tspan></text><rect x="210" y="51" width="178" height="145" rx="9" class="mint"/><text x="222" y="76" font-size="19" class="strong" text-anchor="start"><tspan x="222" dy="0">Secondary</tspan></text><g transform="translate(237 98) scale(1)"><path d="M-11 -12L-5 -12L-2 -6L-6 -3Q-2 4 4 6L8 2L14 6L12 12Q-8 13 -11 -12Z" class="symbol"/></g><text x="222" y="137" font-size="18" class="" text-anchor="start"><tspan x="222" dy="0">Early detection</tspan><tspan x="222" dy="22">Depression screen</tspan><tspan x="222" dy="22">Crisis hotline</tspan></text><rect x="400" y="51" width="178" height="145" rx="9" class="violet"/><text x="412" y="76" font-size="19" class="strong" text-anchor="start"><tspan x="412" dy="0">Tertiary</tspan></text><g transform="translate(427 98) scale(1)"><path d="M-14 9H2V3H14V-4H4M-10 3L-6 7L1 -3" class="symbol"/></g><text x="412" y="137" font-size="18" class="" text-anchor="start"><tspan x="412" dy="0">Established illness</tspan><tspan x="412" dy="22">Day treatment</tspan><tspan x="412" dy="22">Social skills training</tspan></text>
+</svg>

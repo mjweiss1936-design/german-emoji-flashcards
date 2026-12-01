@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="277" viewBox="0 0 600 277" role="img" aria-labelledby="title">
+  <title id="title">Enzyme induction and inhibition</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#415c72"/></marker>
+  </defs>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#192f43}
+    .strong{font-weight:700} .muted{fill:#40596c} .alert{fill:#8d292d;font-weight:700} .paper{fill:#f6f9fc}
+    .panel{fill:#fff;stroke:#bccdda} .blue{fill:#dbedf9;stroke:#6c9abb} .mint{fill:#def2e8;stroke:#72a791}
+    .violet{fill:#ebe6fa;stroke:#a598c4} .amber{fill:#fff0cd;stroke:#bd9a51} .rose{fill:#fbe4e4;stroke:#cb8589}
+    .line,.arrow,.dash,.symbol,.accent,.danger{fill:none;stroke:#415c72;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+    .arrow{marker-end:url(#arrow)} .dash{stroke-dasharray:5 6} .symbol{stroke:#285776;stroke-width:2}
+    .accent{stroke:#087a70;stroke-width:4} .danger{stroke:#a43339;stroke-width:4} .ink{fill:#314c61} .lesion{fill:#a43339}
+  </style>
+  <rect width="600" height="277" rx="14" class="paper"/>
+  <text x="20" y="33" font-size="24" class="strong" text-anchor="start"><tspan x="20" dy="0">Enzyme induction and inhibition</tspan></text>
+  <rect x="20" y="51" width="274" height="157" rx="9" class="blue"/><text x="32" y="76" font-size="19" class="strong" text-anchor="start"><tspan x="32" dy="0">Inducers · ↓ drug level</tspan></text><text x="32" y="103" font-size="18" class="" text-anchor="start"><tspan x="32" dy="0">Carbamazepine</tspan><tspan x="32" dy="22">Rifampin</tspan><tspan x="32" dy="22">St. John’s wort</tspan><tspan x="32" dy="22">Tobacco smoke</tspan><tspan x="32" dy="22">Phenytoin</tspan></text><rect x="306" y="51" width="274" height="157" rx="9" class="mint"/><text x="318" y="76" font-size="19" class="strong" text-anchor="start"><tspan x="318" dy="0">Inhibitors · ↑ drug level</tspan></text><text x="318" y="103" font-size="18" class="" text-anchor="start"><tspan x="318" dy="0">Grapefruit</tspan><tspan x="318" dy="22">Fluvoxamine</tspan><tspan x="318" dy="22">Ciprofloxacin</tspan><tspan x="318" dy="22">Erythromycin</tspan><tspan x="318" dy="22">Fluconazole</tspan></text><text x="22" y="234" font-size="17" class="muted" text-anchor="start"><tspan x="22" dy="0">Clozapine levels fall with tobacco smoke and rise with</tspan><tspan x="22" dy="21">fluvoxamine or ciprofloxacin.</tspan></text>
+</svg>

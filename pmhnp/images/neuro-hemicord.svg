@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="335" viewBox="0 0 600 335" role="img" aria-labelledby="title">
+  <title id="title">Right T10 hemicord lesion</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#415c72"/></marker>
+  </defs>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#192f43}
+    .strong{font-weight:700} .muted{fill:#40596c} .alert{fill:#8d292d;font-weight:700} .paper{fill:#f6f9fc}
+    .panel{fill:#fff;stroke:#bccdda} .blue{fill:#dbedf9;stroke:#6c9abb} .mint{fill:#def2e8;stroke:#72a791}
+    .violet{fill:#ebe6fa;stroke:#a598c4} .amber{fill:#fff0cd;stroke:#bd9a51} .rose{fill:#fbe4e4;stroke:#cb8589}
+    .line,.arrow,.dash,.symbol,.accent,.danger{fill:none;stroke:#415c72;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+    .arrow{marker-end:url(#arrow)} .dash{stroke-dasharray:5 6} .symbol{stroke:#285776;stroke-width:2}
+    .accent{stroke:#087a70;stroke-width:4} .danger{stroke:#a43339;stroke-width:4} .ink{fill:#314c61} .lesion{fill:#a43339}
+  </style>
+  <rect width="600" height="335" rx="14" class="paper"/>
+  <text x="20" y="33" font-size="24" class="strong" text-anchor="start"><tspan x="20" dy="0">Right T10 hemicord lesion</tspan></text>
+  <path d="M48 146C48 99 112 82 165 94C225 82 282 101 282 146C282 186 228 219 177 212L165 202L153 212C101 219 48 187 48 146Z" class="panel"/><path d="M165 153Q142 121 117 119Q117 135 142 155Q111 167 116 185Q131 194 158 174H173Q200 194 214 185Q219 167 188 155Q212 135 213 119Q187 121 165 153Z" class="violet"/><path d="M166 95H183L198 118L180 138L166 122Z" class="mint"/><path d="M231 125Q263 129 267 149L245 163L221 148Z" class="blue"/><path d="M227 179L249 166L263 173Q251 195 224 202Z" class="amber"/><text x="165" y="73" font-size="17" class="muted" text-anchor="middle"><tspan x="165" dy="0">Posterior</tspan></text><text x="165" y="244" font-size="17" class="muted" text-anchor="middle"><tspan x="165" dy="0">Anterior</tspan></text><text x="93" y="269" font-size="17" class="strong" text-anchor="middle"><tspan x="93" dy="0">Left</tspan></text><text x="231" y="269" font-size="17" class="strong" text-anchor="middle"><tspan x="231" dy="0">Right</tspan></text><path d="M185 111L303 85" class="line"/><rect x="302" y="56" width="282" height="79" rx="9" class="mint"/><text x="311" y="80" font-size="18" class="strong" text-anchor="start"><tspan x="311" dy="0">Dorsal column</tspan></text><text x="311" y="103" font-size="15" class="" text-anchor="start"><tspan x="311" dy="0">Right leg: lost vibration</tspan><tspan x="311" dy="19">and position sense</tspan></text><path d="M247 146L303 174" class="line"/><rect x="302" y="145" width="282" height="79" rx="9" class="blue"/><text x="311" y="169" font-size="18" class="strong" text-anchor="start"><tspan x="311" dy="0">Lateral corticospinal</tspan></text><text x="311" y="192" font-size="15" class="" text-anchor="start"><tspan x="311" dy="0">Right leg: weakness</tspan><tspan x="311" dy="19">and Babinski sign</tspan></text><path d="M244 184L303 263" class="line"/><rect x="302" y="234" width="282" height="79" rx="9" class="amber"/><text x="311" y="258" font-size="18" class="strong" text-anchor="start"><tspan x="311" dy="0">Anterolateral</tspan></text><text x="311" y="281" font-size="15" class="" text-anchor="start"><tspan x="311" dy="0">Left pain and temperature loss</tspan><tspan x="311" dy="19">from 1–2 segments below</tspan></text>
+</svg>

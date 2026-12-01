@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="305" viewBox="0 0 600 305" role="img" aria-labelledby="title">
+  <title id="title">Timing clues for anxiety disorders</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#415c72"/></marker>
+  </defs>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#192f43}
+    .strong{font-weight:700} .muted{fill:#40596c} .alert{fill:#8d292d;font-weight:700} .paper{fill:#f6f9fc}
+    .panel{fill:#fff;stroke:#bccdda} .blue{fill:#dbedf9;stroke:#6c9abb} .mint{fill:#def2e8;stroke:#72a791}
+    .violet{fill:#ebe6fa;stroke:#a598c4} .amber{fill:#fff0cd;stroke:#bd9a51} .rose{fill:#fbe4e4;stroke:#cb8589}
+    .line,.arrow,.dash,.symbol,.accent,.danger{fill:none;stroke:#415c72;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+    .arrow{marker-end:url(#arrow)} .dash{stroke-dasharray:5 6} .symbol{stroke:#285776;stroke-width:2}
+    .accent{stroke:#087a70;stroke-width:4} .danger{stroke:#a43339;stroke-width:4} .ink{fill:#314c61} .lesion{fill:#a43339}
+  </style>
+  <rect width="600" height="305" rx="14" class="paper"/>
+  <text x="20" y="33" font-size="24" class="strong" text-anchor="start"><tspan x="20" dy="0">Timing clues for anxiety disorders</tspan></text>
+  <rect x="20" y="51" width="560" height="60" rx="9" class="blue"/><text x="35" y="77" font-size="20" class="strong" text-anchor="start"><tspan x="35" dy="0">Panic attack</tspan></text><text x="35" y="100" font-size="17" class="" text-anchor="start"><tspan x="35" dy="0">Peaks within minutes</tspan></text><path d="M400 92H431L442 62L453 88Q475 92 559 92" class="accent"/><text x="20" y="145" font-size="19" class="strong" text-anchor="start"><tspan x="20" dy="0">Childhood separation anxiety</tspan></text><rect x="28" y="155" width="217" height="29" rx="5" class="mint"/><text x="136.5" y="175" font-size="16" class="strong" text-anchor="middle"><tspan x="136.5" dy="0">≥4 weeks</tspan></text><text x="20" y="216" font-size="19" class="strong" text-anchor="start"><tspan x="20" dy="0">Generalized anxiety disorder</tspan></text><rect x="28" y="226" width="536" height="29" rx="5" class="violet"/><text x="296.0" y="246" font-size="16" class="strong" text-anchor="middle"><tspan x="296.0" dy="0">≥6 months</tspan></text><text x="20" y="285" font-size="17" class="muted" text-anchor="start"><tspan x="20" dy="0">Adult separation anxiety typically lasts at least 6 months.</tspan></text>
+</svg>

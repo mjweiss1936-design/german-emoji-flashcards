@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="350" viewBox="0 0 600 350" role="img" aria-labelledby="title">
+  <title id="title">Alcohol withdrawal timeline</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#415c72"/></marker>
+  </defs>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#192f43}
+    .strong{font-weight:700} .muted{fill:#40596c} .alert{fill:#8d292d;font-weight:700} .paper{fill:#f6f9fc}
+    .panel{fill:#fff;stroke:#bccdda} .blue{fill:#dbedf9;stroke:#6c9abb} .mint{fill:#def2e8;stroke:#72a791}
+    .violet{fill:#ebe6fa;stroke:#a598c4} .amber{fill:#fff0cd;stroke:#bd9a51} .rose{fill:#fbe4e4;stroke:#cb8589}
+    .line,.arrow,.dash,.symbol,.accent,.danger{fill:none;stroke:#415c72;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+    .arrow{marker-end:url(#arrow)} .dash{stroke-dasharray:5 6} .symbol{stroke:#285776;stroke-width:2}
+    .accent{stroke:#087a70;stroke-width:4} .danger{stroke:#a43339;stroke-width:4} .ink{fill:#314c61} .lesion{fill:#a43339}
+  </style>
+  <rect width="600" height="350" rx="14" class="paper"/>
+  <text x="20" y="33" font-size="24" class="strong" text-anchor="start"><tspan x="20" dy="0">Alcohol withdrawal timeline</tspan></text>
+  <path d="M70 286L556 286" class="arrow"/><path d="M70 281L70 291" class="line"/><text x="70" y="311" font-size="16" class="muted" text-anchor="middle"><tspan x="70" dy="0">0</tspan></text><path d="M138 281L138 291" class="line"/><text x="138" y="311" font-size="16" class="muted" text-anchor="middle"><tspan x="138" dy="0">24 h</tspan></text><path d="M206 281L206 291" class="line"/><text x="206" y="311" font-size="16" class="muted" text-anchor="middle"><tspan x="206" dy="0">48 h</tspan></text><path d="M343 281L343 291" class="line"/><text x="343" y="311" font-size="16" class="muted" text-anchor="middle"><tspan x="343" dy="0">96 h</tspan></text><path d="M410 281L410 291" class="line"/><text x="410" y="311" font-size="16" class="muted" text-anchor="middle"><tspan x="410" dy="0">5 d</tspan></text><path d="M546 281L546 291" class="line"/><text x="546" y="311" font-size="16" class="muted" text-anchor="middle"><tspan x="546" dy="0">7 d</tspan></text><text x="22" y="63" font-size="18" class="strong" text-anchor="start"><tspan x="22" dy="0">Tremor, sweating, anxiety</tspan></text><text x="576" y="63" font-size="17" class="muted" text-anchor="end"><tspan x="576" dy="0">6–24 hours</tspan></text><rect x="87" y="72" width="51" height="14" rx="5" class="blue"/><text x="22" y="116" font-size="18" class="strong" text-anchor="start"><tspan x="22" dy="0">Withdrawal seizures</tspan></text><text x="576" y="116" font-size="17" class="muted" text-anchor="end"><tspan x="576" dy="0">12–48 hours</tspan></text><rect x="104" y="125" width="102" height="14" rx="5" class="mint"/><text x="22" y="169" font-size="18" class="strong" text-anchor="start"><tspan x="22" dy="0">Delirium tremens · emergency</tspan></text><text x="576" y="169" font-size="17" class="muted" text-anchor="end"><tspan x="576" dy="0">48–96 hours</tspan></text><rect x="206" y="178" width="137" height="14" rx="5" class="violet"/><text x="22" y="222" font-size="18" class="strong" text-anchor="start"><tspan x="22" dy="0">Symptoms typically resolve with treatment</tspan></text><text x="576" y="222" font-size="17" class="muted" text-anchor="end"><tspan x="576" dy="0">5–7 days</tspan></text><rect x="410" y="231" width="136" height="14" rx="5" class="amber"/><text x="300" y="334" font-size="18" class="muted" text-anchor="middle"><tspan x="300" dy="0">Time since last drink</tspan></text>
+</svg>

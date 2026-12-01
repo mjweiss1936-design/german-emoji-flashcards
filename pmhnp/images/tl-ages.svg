@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="390" viewBox="0 0 600 390" role="img" aria-labelledby="title">
+  <title id="title">Developmental age cutoffs</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#415c72"/></marker>
+  </defs>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#192f43}
+    .strong{font-weight:700} .muted{fill:#40596c} .alert{fill:#8d292d;font-weight:700} .paper{fill:#f6f9fc}
+    .panel{fill:#fff;stroke:#bccdda} .blue{fill:#dbedf9;stroke:#6c9abb} .mint{fill:#def2e8;stroke:#72a791}
+    .violet{fill:#ebe6fa;stroke:#a598c4} .amber{fill:#fff0cd;stroke:#bd9a51} .rose{fill:#fbe4e4;stroke:#cb8589}
+    .line,.arrow,.dash,.symbol,.accent,.danger{fill:none;stroke:#415c72;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+    .arrow{marker-end:url(#arrow)} .dash{stroke-dasharray:5 6} .symbol{stroke:#285776;stroke-width:2}
+    .accent{stroke:#087a70;stroke-width:4} .danger{stroke:#a43339;stroke-width:4} .ink{fill:#314c61} .lesion{fill:#a43339}
+  </style>
+  <rect width="600" height="390" rx="14" class="paper"/>
+  <text x="20" y="33" font-size="24" class="strong" text-anchor="start"><tspan x="20" dy="0">Developmental age cutoffs</tspan></text>
+  <path d="M60 75L560 75" class="arrow"/><path d="M147 70L147 80" class="line"/><text x="147" y="100" font-size="16" class="muted" text-anchor="middle"><tspan x="147" dy="0">6</tspan></text><path d="M278 70L278 80" class="line"/><text x="278" y="100" font-size="16" class="muted" text-anchor="middle"><tspan x="278" dy="0">10</tspan></text><path d="M344 70L344 80" class="line"/><text x="344" y="100" font-size="16" class="muted" text-anchor="middle"><tspan x="344" dy="0">12</tspan></text><path d="M442 70L442 80" class="line"/><text x="442" y="100" font-size="16" class="muted" text-anchor="middle"><tspan x="442" dy="0">15</tspan></text><path d="M540 70L540 80" class="line"/><text x="540" y="100" font-size="16" class="muted" text-anchor="middle"><tspan x="540" dy="0">18</tspan></text><text x="20" y="100" font-size="16" class="muted" text-anchor="start"><tspan x="20" dy="0">Age</tspan></text><text x="20" y="135" font-size="18" class="strong" text-anchor="start"><tspan x="20" dy="0">DMDD</tspan></text><text x="20" y="157" font-size="17" class="muted" text-anchor="start"><tspan x="20" dy="0">Diagnosis at ages 6–18; onset before 10</tspan></text><rect x="147" y="163" width="393" height="10" rx="5" class="blue"/><circle cx="278" cy="168" r="5" class="ink"/><text x="20" y="198" font-size="18" class="strong" text-anchor="start"><tspan x="20" dy="0">ADHD</tspan></text><text x="20" y="220" font-size="17" class="muted" text-anchor="start"><tspan x="20" dy="0">Several symptoms before age 12</tspan></text><rect x="60" y="226" width="284" height="10" rx="5" class="mint"/><text x="20" y="261" font-size="18" class="strong" text-anchor="start"><tspan x="20" dy="0">Intellectual disability</tspan></text><text x="20" y="283" font-size="17" class="muted" text-anchor="start"><tspan x="20" dy="0">Onset during the developmental period</tspan></text><rect x="60" y="289" width="480" height="10" rx="5" class="violet"/><text x="20" y="324" font-size="18" class="strong" text-anchor="start"><tspan x="20" dy="0">Antisocial personality disorder</tspan></text><text x="20" y="346" font-size="17" class="muted" text-anchor="start"><tspan x="20" dy="0">Age ≥18, with conduct disorder before age 15</tspan></text><rect x="540" y="352" width="24" height="10" rx="5" class="amber"/><path d="M540 357L442 357" class="arrow"/>
+</svg>

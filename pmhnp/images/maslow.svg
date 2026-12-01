@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="344" viewBox="0 0 600 344" role="img" aria-labelledby="title">
+  <title id="title">Maslow’s hierarchy of needs</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#415c72"/></marker>
+  </defs>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#192f43}
+    .strong{font-weight:700} .muted{fill:#40596c} .alert{fill:#8d292d;font-weight:700} .paper{fill:#f6f9fc}
+    .panel{fill:#fff;stroke:#bccdda} .blue{fill:#dbedf9;stroke:#6c9abb} .mint{fill:#def2e8;stroke:#72a791}
+    .violet{fill:#ebe6fa;stroke:#a598c4} .amber{fill:#fff0cd;stroke:#bd9a51} .rose{fill:#fbe4e4;stroke:#cb8589}
+    .line,.arrow,.dash,.symbol,.accent,.danger{fill:none;stroke:#415c72;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+    .arrow{marker-end:url(#arrow)} .dash{stroke-dasharray:5 6} .symbol{stroke:#285776;stroke-width:2}
+    .accent{stroke:#087a70;stroke-width:4} .danger{stroke:#a43339;stroke-width:4} .ink{fill:#314c61} .lesion{fill:#a43339}
+  </style>
+  <rect width="600" height="344" rx="14" class="paper"/>
+  <text x="20" y="33" font-size="24" class="strong" text-anchor="start"><tspan x="20" dy="0">Maslow’s hierarchy of needs</tspan></text>
+  <path d="M300 51H300L360 106H240Z" class="blue"/><path d="M240 106H360L410 161H190Z" class="mint"/><path d="M190 161H410L460 216H140Z" class="violet"/><path d="M140 216H460L510 271H90Z" class="amber"/><path d="M90 271H510L560 326H40Z" class="rose"/><path d="M331 87L368 87" class="line"/><text x="382" y="91" font-size="19" class="strong" text-anchor="start"><tspan x="382" dy="0">Self-actualization</tspan></text><text x="300" y="140" font-size="19" class="strong" text-anchor="middle"><tspan x="300" dy="0">Self-esteem</tspan></text><text x="300" y="194" font-size="19" class="strong" text-anchor="middle"><tspan x="300" dy="0">Love and belonging</tspan></text><text x="300" y="250" font-size="19" class="strong" text-anchor="middle"><tspan x="300" dy="0">Safety and security</tspan></text><text x="300" y="306" font-size="19" class="strong" text-anchor="middle"><tspan x="300" dy="0">Physiological survival</tspan></text>
+</svg>

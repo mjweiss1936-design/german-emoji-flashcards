@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="356" viewBox="0 0 600 356" role="img" aria-labelledby="title">
+  <title id="title">Neurotransmitter source nuclei</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#415c72"/></marker>
+  </defs>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#192f43}
+    .strong{font-weight:700} .muted{fill:#40596c} .alert{fill:#8d292d;font-weight:700} .paper{fill:#f6f9fc}
+    .panel{fill:#fff;stroke:#bccdda} .blue{fill:#dbedf9;stroke:#6c9abb} .mint{fill:#def2e8;stroke:#72a791}
+    .violet{fill:#ebe6fa;stroke:#a598c4} .amber{fill:#fff0cd;stroke:#bd9a51} .rose{fill:#fbe4e4;stroke:#cb8589}
+    .line,.arrow,.dash,.symbol,.accent,.danger{fill:none;stroke:#415c72;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+    .arrow{marker-end:url(#arrow)} .dash{stroke-dasharray:5 6} .symbol{stroke:#285776;stroke-width:2}
+    .accent{stroke:#087a70;stroke-width:4} .danger{stroke:#a43339;stroke-width:4} .ink{fill:#314c61} .lesion{fill:#a43339}
+  </style>
+  <rect width="600" height="356" rx="14" class="paper"/>
+  <text x="20" y="33" font-size="24" class="strong" text-anchor="start"><tspan x="20" dy="0">Neurotransmitter source nuclei</tspan></text>
+  <path d="M56 177C25 137 61 87 115 83C162 59 228 78 251 116C280 156 242 197 213 197L203 220L213 265L195 305H165L175 259L164 234L150 216L131 203C98 216 74 199 56 177Z" class="panel"/><path d="M152 192L196 194L208 221L197 253L193 285H175L178 254L162 227Z" class="blue"/><text x="59" y="127" font-size="18" class="muted" text-anchor="start"><tspan x="59" dy="0">Forebrain</tspan></text><text x="43" y="248" font-size="17" class="muted" text-anchor="start"><tspan x="43" dy="0">Brainstem</tspan></text><path d="M136 170C244 170 246 80 278 80" class="line"/><circle cx="136" cy="170" r="6" class="violet"/><rect x="278" y="52" width="302" height="57" rx="9" class="violet"/><text x="291" y="74" font-size="20" class="strong" text-anchor="start"><tspan x="291" dy="0">Acetylcholine</tspan></text><text x="291" y="98" font-size="17" class="" text-anchor="start"><tspan x="291" dy="0">Basal nucleus of Meynert</tspan></text><path d="M176 207C244 207 246 145 278 145" class="line"/><circle cx="176" cy="207" r="6" class="blue"/><rect x="278" y="117" width="302" height="57" rx="9" class="blue"/><text x="291" y="139" font-size="20" class="strong" text-anchor="start"><tspan x="291" dy="0">Dopamine</tspan></text><text x="291" y="163" font-size="17" class="" text-anchor="start"><tspan x="291" dy="0">VTA and substantia nigra</tspan></text><path d="M194 229C244 229 246 210 278 210" class="line"/><circle cx="194" cy="229" r="6" class="mint"/><rect x="278" y="182" width="302" height="57" rx="9" class="mint"/><text x="291" y="204" font-size="20" class="strong" text-anchor="start"><tspan x="291" dy="0">Norepinephrine</tspan></text><text x="291" y="228" font-size="17" class="" text-anchor="start"><tspan x="291" dy="0">Locus coeruleus</tspan></text><path d="M183 257C244 257 246 275 278 275" class="line"/><circle cx="183" cy="257" r="6" class="amber"/><rect x="278" y="247" width="302" height="57" rx="9" class="amber"/><text x="291" y="269" font-size="20" class="strong" text-anchor="start"><tspan x="291" dy="0">Serotonin</tspan></text><text x="291" y="293" font-size="17" class="" text-anchor="start"><tspan x="291" dy="0">Raphe nuclei</tspan></text><text x="20" y="338" font-size="17" class="muted" text-anchor="start"><tspan x="20" dy="0">Basal forebrain cholinergic neurons are lost in Alzheimer disease.</tspan></text>
+</svg>

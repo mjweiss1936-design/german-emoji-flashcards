@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="378" viewBox="0 0 600 378" role="img" aria-labelledby="title">
+  <title id="title">Timing of postpartum conditions</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#415c72"/></marker>
+  </defs>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#192f43}
+    .strong{font-weight:700} .muted{fill:#40596c} .alert{fill:#8d292d;font-weight:700} .paper{fill:#f6f9fc}
+    .panel{fill:#fff;stroke:#bccdda} .blue{fill:#dbedf9;stroke:#6c9abb} .mint{fill:#def2e8;stroke:#72a791}
+    .violet{fill:#ebe6fa;stroke:#a598c4} .amber{fill:#fff0cd;stroke:#bd9a51} .rose{fill:#fbe4e4;stroke:#cb8589}
+    .line,.arrow,.dash,.symbol,.accent,.danger{fill:none;stroke:#415c72;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+    .arrow{marker-end:url(#arrow)} .dash{stroke-dasharray:5 6} .symbol{stroke:#285776;stroke-width:2}
+    .accent{stroke:#087a70;stroke-width:4} .danger{stroke:#a43339;stroke-width:4} .ink{fill:#314c61} .lesion{fill:#a43339}
+  </style>
+  <rect width="600" height="378" rx="14" class="paper"/>
+  <text x="20" y="33" font-size="24" class="strong" text-anchor="start"><tspan x="20" dy="0">Timing of postpartum conditions</tspan></text>
+  <path d="M38 60L560 60" class="arrow"/><path d="M53 55L53 65" class="line"/><text x="53" y="85" font-size="16" class="muted" text-anchor="middle"><tspan x="53" dy="0">Birth</tspan></text><path d="M173 55L173 65" class="line"/><text x="173" y="85" font-size="16" class="muted" text-anchor="middle"><tspan x="173" dy="0">2 weeks</tspan></text><path d="M279 55L279 65" class="line"/><text x="279" y="85" font-size="16" class="muted" text-anchor="middle"><tspan x="279" dy="0">4 weeks</tspan></text><path d="M423 55L423 65" class="line"/><text x="423" y="85" font-size="16" class="muted" text-anchor="middle"><tspan x="423" dy="0">4 months</tspan></text><path d="M551 55L551 65" class="line"/><text x="551" y="85" font-size="16" class="muted" text-anchor="middle"><tspan x="551" dy="0">8 months</tspan></text><text x="20" y="122" font-size="19" class="strong" text-anchor="start"><tspan x="20" dy="0">Postpartum blues</tspan></text><text x="20" y="143" font-size="16" class="" text-anchor="start"><tspan x="20" dy="0">Mild; begins around days 2–3 and resolves by 2 weeks</tspan></text><rect x="70" y="149" width="103" height="12" rx="5" class="blue"/><text x="20" y="185" font-size="19" class="alert" text-anchor="start"><tspan x="20" dy="0">Postpartum psychosis</tspan></text><text x="20" y="206" font-size="16" class="" text-anchor="start"><tspan x="20" dy="0">Usually within 2 weeks · emergency</tspan></text><rect x="58" y="212" width="115" height="12" rx="5" class="mint"/><text x="20" y="248" font-size="19" class="strong" text-anchor="start"><tspan x="20" dy="0">With peripartum onset</tspan></text><text x="20" y="269" font-size="16" class="" text-anchor="start"><tspan x="20" dy="0">During pregnancy or within 4 weeks of delivery</tspan></text><rect x="32" y="275" width="247" height="12" rx="5" class="violet"/><path d="M33 281L19 281" class="arrow"/><text x="20" y="311" font-size="19" class="strong" text-anchor="start"><tspan x="20" dy="0">Postpartum thyroiditis</tspan></text><text x="20" y="332" font-size="16" class="" text-anchor="start"><tspan x="20" dy="0">Hyperthyroid at 1–4 months; hypothyroid at 4–8 months</tspan></text><rect x="279" y="338" width="272" height="12" rx="5" class="amber"/><rect x="423" y="338" width="128" height="12" rx="5" class="rose"/>
+</svg>

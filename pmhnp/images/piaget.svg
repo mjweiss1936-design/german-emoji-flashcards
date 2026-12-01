@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320" role="img" aria-labelledby="title">
+  <title id="title">Piaget’s stages of cognitive development</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#415c72"/></marker>
+  </defs>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#192f43}
+    .strong{font-weight:700} .muted{fill:#40596c} .alert{fill:#8d292d;font-weight:700} .paper{fill:#f6f9fc}
+    .panel{fill:#fff;stroke:#bccdda} .blue{fill:#dbedf9;stroke:#6c9abb} .mint{fill:#def2e8;stroke:#72a791}
+    .violet{fill:#ebe6fa;stroke:#a598c4} .amber{fill:#fff0cd;stroke:#bd9a51} .rose{fill:#fbe4e4;stroke:#cb8589}
+    .line,.arrow,.dash,.symbol,.accent,.danger{fill:none;stroke:#415c72;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+    .arrow{marker-end:url(#arrow)} .dash{stroke-dasharray:5 6} .symbol{stroke:#285776;stroke-width:2}
+    .accent{stroke:#087a70;stroke-width:4} .danger{stroke:#a43339;stroke-width:4} .ink{fill:#314c61} .lesion{fill:#a43339}
+  </style>
+  <rect width="600" height="320" rx="14" class="paper"/>
+  <text x="20" y="33" font-size="24" class="strong" text-anchor="start"><tspan x="20" dy="0">Piaget’s stages of cognitive development</tspan></text>
+  <rect x="94" y="52" width="484" height="60" rx="9" class="amber"/><text x="107" y="77" font-size="21" class="strong" text-anchor="start"><tspan x="107" dy="0">Formal operational</tspan></text><text x="107" y="101" font-size="17" class="muted" text-anchor="start"><tspan x="107" dy="0">11 years and older · Abstract reasoning</tspan></text><rect x="70" y="118" width="508" height="60" rx="9" class="violet"/><text x="83" y="143" font-size="21" class="strong" text-anchor="start"><tspan x="83" dy="0">Concrete operational</tspan></text><text x="83" y="167" font-size="17" class="muted" text-anchor="start"><tspan x="83" dy="0">7–11 years · Conservation</tspan></text><g transform="translate(548 147) scale(0.9)"><path d="M-18 -11L-15 11H-3L0 -11M2 -11L5 11H17L20 -11M-16 1H-2M4 1H18" class="symbol"/></g><rect x="46" y="184" width="532" height="60" rx="9" class="mint"/><text x="59" y="209" font-size="21" class="strong" text-anchor="start"><tspan x="59" dy="0">Preoperational</tspan></text><text x="59" y="233" font-size="17" class="muted" text-anchor="start"><tspan x="59" dy="0">2–7 years · Symbolic and egocentric thinking</tspan></text><rect x="22" y="250" width="556" height="60" rx="9" class="blue"/><text x="35" y="275" font-size="21" class="strong" text-anchor="start"><tspan x="35" dy="0">Sensorimotor</tspan></text><text x="35" y="299" font-size="17" class="muted" text-anchor="start"><tspan x="35" dy="0">Birth to 2 years · Object permanence</tspan></text><g transform="translate(548 279) scale(0.9)"><path d="M-15 2H15V12H-15ZM-17 2Q-16 -12 0 -12Q16 -12 17 2ZM0 -5V-2" class="symbol"/></g><path d="M14 295L14 65" class="arrow"/>
+</svg>

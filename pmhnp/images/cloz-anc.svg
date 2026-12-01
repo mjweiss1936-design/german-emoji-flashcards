@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="325" viewBox="0 0 600 325" role="img" aria-labelledby="title">
+  <title id="title">Clozapine ANC actions · standard algorithm</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#415c72"/></marker>
+  </defs>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#192f43}
+    .strong{font-weight:700} .muted{fill:#40596c} .alert{fill:#8d292d;font-weight:700} .paper{fill:#f6f9fc}
+    .panel{fill:#fff;stroke:#bccdda} .blue{fill:#dbedf9;stroke:#6c9abb} .mint{fill:#def2e8;stroke:#72a791}
+    .violet{fill:#ebe6fa;stroke:#a598c4} .amber{fill:#fff0cd;stroke:#bd9a51} .rose{fill:#fbe4e4;stroke:#cb8589}
+    .line,.arrow,.dash,.symbol,.accent,.danger{fill:none;stroke:#415c72;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+    .arrow{marker-end:url(#arrow)} .dash{stroke-dasharray:5 6} .symbol{stroke:#285776;stroke-width:2}
+    .accent{stroke:#087a70;stroke-width:4} .danger{stroke:#a43339;stroke-width:4} .ink{fill:#314c61} .lesion{fill:#a43339}
+  </style>
+  <rect width="600" height="325" rx="14" class="paper"/>
+  <text x="20" y="33" font-size="24" class="strong" text-anchor="start"><tspan x="20" dy="0">Clozapine ANC actions · standard algorithm</tspan></text>
+  <path d="M42 68L42 307" class="arrow"/><circle cx="42" cy="79" r="16" class="blue"/><text x="42" y="85" font-size="17" class="strong" text-anchor="middle"><tspan x="42" dy="0">1</tspan></text><rect x="68" y="52" width="512" height="58" rx="9" class="blue"/><text x="80" y="75" font-size="21" class="strong" text-anchor="start"><tspan x="80" dy="0">Normal ANC · ≥1,500/µL</tspan></text><text x="80" y="98" font-size="17" class="" text-anchor="start"><tspan x="80" dy="0">Weekly → every 2 weeks → monthly</tspan></text><circle cx="42" cy="146" r="16" class="mint"/><text x="42" y="152" font-size="17" class="strong" text-anchor="middle"><tspan x="42" dy="0">2</tspan></text><rect x="68" y="119" width="512" height="58" rx="9" class="mint"/><text x="80" y="142" font-size="21" class="strong" text-anchor="start"><tspan x="80" dy="0">ANC 1,200/µL · afebrile</tspan></text><text x="80" y="165" font-size="17" class="" text-anchor="start"><tspan x="80" dy="0">Confirm within 24 hours; check 3× weekly until ≥1,500</tspan></text><circle cx="42" cy="213" r="16" class="violet"/><text x="42" y="219" font-size="17" class="strong" text-anchor="middle"><tspan x="42" dy="0">3</tspan></text><rect x="68" y="186" width="512" height="58" rx="9" class="violet"/><text x="80" y="209" font-size="21" class="strong" text-anchor="start"><tspan x="80" dy="0">Confirmed ANC 800/µL</tspan></text><text x="80" y="232" font-size="17" class="" text-anchor="start"><tspan x="80" dy="0">Interrupt; consult hematology; check daily until ≥1,000</tspan></text><circle cx="42" cy="280" r="16" class="amber"/><text x="42" y="286" font-size="17" class="strong" text-anchor="middle"><tspan x="42" dy="0">4</tspan></text><rect x="68" y="253" width="512" height="58" rx="9" class="amber"/><text x="80" y="276" font-size="21" class="strong" text-anchor="start"><tspan x="80" dy="0">ANC 420/µL with fever</tspan></text><text x="80" y="299" font-size="17" class="" text-anchor="start"><tspan x="80" dy="0">Stop and arrange emergency care for febrile neutropenia</tspan></text>
+</svg>

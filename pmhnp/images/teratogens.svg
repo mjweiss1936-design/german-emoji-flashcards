@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="311" viewBox="0 0 600 311" role="img" aria-labelledby="title">
+  <title id="title">Medication exposures in pregnancy</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#415c72"/></marker>
+  </defs>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#192f43}
+    .strong{font-weight:700} .muted{fill:#40596c} .alert{fill:#8d292d;font-weight:700} .paper{fill:#f6f9fc}
+    .panel{fill:#fff;stroke:#bccdda} .blue{fill:#dbedf9;stroke:#6c9abb} .mint{fill:#def2e8;stroke:#72a791}
+    .violet{fill:#ebe6fa;stroke:#a598c4} .amber{fill:#fff0cd;stroke:#bd9a51} .rose{fill:#fbe4e4;stroke:#cb8589}
+    .line,.arrow,.dash,.symbol,.accent,.danger{fill:none;stroke:#415c72;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+    .arrow{marker-end:url(#arrow)} .dash{stroke-dasharray:5 6} .symbol{stroke:#285776;stroke-width:2}
+    .accent{stroke:#087a70;stroke-width:4} .danger{stroke:#a43339;stroke-width:4} .ink{fill:#314c61} .lesion{fill:#a43339}
+  </style>
+  <rect width="600" height="311" rx="14" class="paper"/>
+  <text x="20" y="33" font-size="24" class="strong" text-anchor="start"><tspan x="20" dy="0">Medication exposures in pregnancy</tspan></text>
+  <rect x="20" y="54" width="183" height="44" rx="9" class="panel"/><text x="31" y="83" font-size="19" class="strong" text-anchor="start"><tspan x="31" dy="0">Lithium</tspan></text><path d="M211 76L247 76" class="arrow"/><rect x="258" y="54" width="322" height="44" rx="9" class="blue"/><g transform="translate(283 76) scale(0.85)"><path d="M0 14C-20 1 -12 -12 0 -4C12 -12 20 1 0 14Z" class="symbol"/></g><text x="310" y="82" font-size="19" class="" text-anchor="start"><tspan x="310" dy="0">Ebstein anomaly</tspan></text><rect x="20" y="110" width="183" height="44" rx="9" class="panel"/><text x="31" y="139" font-size="19" class="strong" text-anchor="start"><tspan x="31" dy="0">Valproate</tspan></text><path d="M211 132L247 132" class="arrow"/><rect x="258" y="110" width="322" height="44" rx="9" class="mint"/><g transform="translate(283 132) scale(0.85)"><path d="M-10 -10C-13 0 -11 8 0 11C11 8 13 0 10 -10M-5 -9C-8 0 -6 4 0 6C6 4 8 0 5 -9" class="symbol"/></g><text x="310" y="138" font-size="19" class="" text-anchor="start"><tspan x="310" dy="0">Spina bifida</tspan></text><rect x="20" y="166" width="183" height="44" rx="9" class="panel"/><text x="31" y="195" font-size="19" class="strong" text-anchor="start"><tspan x="31" dy="0">Benzodiazepines</tspan></text><path d="M211 188L247 188" class="arrow"/><rect x="258" y="166" width="322" height="44" rx="9" class="violet"/><g transform="translate(283 188) scale(0.85)"><path d="M-10 -13A5 5 0 1 1 -10 -3A5 5 0 0 1 -10 -13ZM-5 -4Q3 -2 9 1L14 7M0 -1L-3 7M-15 9H17" class="symbol"/></g><text x="310" y="194" font-size="19" class="" text-anchor="start"><tspan x="310" dy="0">Floppy infant syndrome</tspan></text><rect x="20" y="222" width="183" height="44" rx="9" class="panel"/><text x="31" y="251" font-size="19" class="strong" text-anchor="start"><tspan x="31" dy="0">Paroxetine</tspan></text><path d="M211 244L247 244" class="arrow"/><rect x="258" y="222" width="322" height="44" rx="9" class="amber"/><g transform="translate(283 244) scale(0.85)"><path d="M0 14C-20 1 -12 -12 0 -4C12 -12 20 1 0 14Z" class="symbol"/></g><text x="310" y="250" font-size="19" class="" text-anchor="start"><tspan x="310" dy="0">Cardiac septal defects</tspan></text><text x="20" y="293" font-size="17" class="muted" text-anchor="start"><tspan x="20" dy="0">Floppy infant syndrome is associated with exposure near delivery.</tspan></text>
+</svg>

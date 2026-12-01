@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="348" viewBox="0 0 600 348" role="img" aria-labelledby="title">
+  <title id="title">Where ascending sensory pathways cross</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#415c72"/></marker>
+  </defs>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#192f43}
+    .strong{font-weight:700} .muted{fill:#40596c} .alert{fill:#8d292d;font-weight:700} .paper{fill:#f6f9fc}
+    .panel{fill:#fff;stroke:#bccdda} .blue{fill:#dbedf9;stroke:#6c9abb} .mint{fill:#def2e8;stroke:#72a791}
+    .violet{fill:#ebe6fa;stroke:#a598c4} .amber{fill:#fff0cd;stroke:#bd9a51} .rose{fill:#fbe4e4;stroke:#cb8589}
+    .line,.arrow,.dash,.symbol,.accent,.danger{fill:none;stroke:#415c72;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+    .arrow{marker-end:url(#arrow)} .dash{stroke-dasharray:5 6} .symbol{stroke:#285776;stroke-width:2}
+    .accent{stroke:#087a70;stroke-width:4} .danger{stroke:#a43339;stroke-width:4} .ink{fill:#314c61} .lesion{fill:#a43339}
+  </style>
+  <rect width="600" height="348" rx="14" class="paper"/>
+  <text x="20" y="33" font-size="24" class="strong" text-anchor="start"><tspan x="20" dy="0">Where ascending sensory pathways cross</tspan></text>
+  <text x="145" y="67" font-size="20" class="strong" text-anchor="middle"><tspan x="145" dy="0">Vibration and position</tspan></text><text x="454" y="67" font-size="20" class="strong" text-anchor="middle"><tspan x="454" dy="0">Pain and temperature</tspan></text><rect x="21" y="84" width="264" height="179" rx="9" class="panel"/><rect x="315" y="84" width="264" height="179" rx="9" class="panel"/><path d="M34 150L272 150" class="dash"/><text x="265" y="106" font-size="15" class="muted" text-anchor="end"><tspan x="265" dy="0">Medulla</tspan></text><text x="265" y="174" font-size="15" class="muted" text-anchor="end"><tspan x="265" dy="0">Cord</tspan></text><path d="M328 150L566 150" class="dash"/><text x="559" y="106" font-size="15" class="muted" text-anchor="end"><tspan x="559" dy="0">Medulla</tspan></text><text x="559" y="174" font-size="15" class="muted" text-anchor="end"><tspan x="559" dy="0">Cord</tspan></text><path d="M73 233V143L139 110V96" class="arrow"/><text x="153" y="129" font-size="14" class="muted" text-anchor="start"><tspan x="153" dy="0">Medial lemniscus</tspan></text><text x="84" y="217" font-size="15" class="" text-anchor="start"><tspan x="84" dy="0">Dorsal column</tspan></text><path d="M358 233V210L428 187V101" class="arrow"/><circle cx="396" cy="198" r="8" class="lesion"/><text x="445" y="211" font-size="15" class="" text-anchor="start"><tspan x="445" dy="0">Anterior white</tspan><tspan x="445" dy="19">commissure</tspan></text><text x="73" y="252" font-size="15" class="muted" text-anchor="middle"><tspan x="73" dy="0">Left</tspan></text><text x="139" y="252" font-size="15" class="muted" text-anchor="middle"><tspan x="139" dy="0">Right</tspan></text><text x="358" y="252" font-size="15" class="muted" text-anchor="middle"><tspan x="358" dy="0">Left</tspan></text><text x="428" y="252" font-size="15" class="muted" text-anchor="middle"><tspan x="428" dy="0">Right</tspan></text><text x="20" y="302" font-size="17" class="muted" text-anchor="start"><tspan x="20" dy="0">A central cervical lesion cuts crossing pain and temperature fibers.</tspan><tspan x="20" dy="21">Dorsal-column vibration stays intact.</tspan></text>
+</svg>

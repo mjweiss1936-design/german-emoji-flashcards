@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="337" viewBox="0 0 600 337" role="img" aria-labelledby="title">
+  <title id="title">Papez circuit</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#415c72"/></marker>
+  </defs>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#192f43}
+    .strong{font-weight:700} .muted{fill:#40596c} .alert{fill:#8d292d;font-weight:700} .paper{fill:#f6f9fc}
+    .panel{fill:#fff;stroke:#bccdda} .blue{fill:#dbedf9;stroke:#6c9abb} .mint{fill:#def2e8;stroke:#72a791}
+    .violet{fill:#ebe6fa;stroke:#a598c4} .amber{fill:#fff0cd;stroke:#bd9a51} .rose{fill:#fbe4e4;stroke:#cb8589}
+    .line,.arrow,.dash,.symbol,.accent,.danger{fill:none;stroke:#415c72;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+    .arrow{marker-end:url(#arrow)} .dash{stroke-dasharray:5 6} .symbol{stroke:#285776;stroke-width:2}
+    .accent{stroke:#087a70;stroke-width:4} .danger{stroke:#a43339;stroke-width:4} .ink{fill:#314c61} .lesion{fill:#a43339}
+  </style>
+  <rect width="600" height="337" rx="14" class="paper"/>
+  <text x="20" y="33" font-size="24" class="strong" text-anchor="start"><tspan x="20" dy="0">Papez circuit</tspan></text>
+  <rect x="30" y="60" width="163" height="62" rx="9" class="panel"/><text x="111" y="85" font-size="16" class="strong" text-anchor="middle"><tspan x="111" dy="0">Hippocampal</tspan><tspan x="111" dy="20">formation</tspan></text><rect x="218" y="60" width="163" height="62" rx="9" class="amber"/><text x="299" y="98" font-size="16" class="strong" text-anchor="middle"><tspan x="299" dy="0">Fornix</tspan></text><rect x="407" y="60" width="163" height="62" rx="9" class="panel"/><text x="488" y="85" font-size="16" class="strong" text-anchor="middle"><tspan x="488" dy="0">Mammillary</tspan><tspan x="488" dy="20">bodies</tspan></text><rect x="407" y="156" width="163" height="62" rx="9" class="panel"/><text x="488" y="181" font-size="16" class="strong" text-anchor="middle"><tspan x="488" dy="0">Mammillothalamic</tspan><tspan x="488" dy="20">tract</tspan></text><rect x="407" y="252" width="163" height="62" rx="9" class="amber"/><text x="488" y="277" font-size="16" class="strong" text-anchor="middle"><tspan x="488" dy="0">Anterior thalamic</tspan><tspan x="488" dy="20">nuclei</tspan></text><rect x="218" y="252" width="163" height="62" rx="9" class="amber"/><text x="299" y="277" font-size="16" class="strong" text-anchor="middle"><tspan x="299" dy="0">Cingulate</tspan><tspan x="299" dy="20">gyrus</tspan></text><rect x="30" y="252" width="163" height="62" rx="9" class="panel"/><text x="111" y="290" font-size="16" class="strong" text-anchor="middle"><tspan x="111" dy="0">Cingulum</tspan></text><rect x="30" y="156" width="163" height="62" rx="9" class="panel"/><text x="111" y="181" font-size="16" class="strong" text-anchor="middle"><tspan x="111" dy="0">Parahippocampal</tspan><tspan x="111" dy="20">cortex</tspan></text><path d="M194 91L214 91" class="arrow"/><path d="M382 91L403 91" class="arrow"/><path d="M489 124L489 152" class="arrow"/><path d="M489 220L489 248" class="arrow"/><path d="M405 283L383 283" class="arrow"/><path d="M216 283L196 283" class="arrow"/><path d="M112 251L112 220" class="arrow"/><path d="M112 154L112 124" class="arrow"/>
+</svg>

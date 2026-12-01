@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="312" viewBox="0 0 600 312" role="img" aria-labelledby="title">
+  <title id="title">Minimum durations for mood episodes</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#415c72"/></marker>
+  </defs>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#192f43}
+    .strong{font-weight:700} .muted{fill:#40596c} .alert{fill:#8d292d;font-weight:700} .paper{fill:#f6f9fc}
+    .panel{fill:#fff;stroke:#bccdda} .blue{fill:#dbedf9;stroke:#6c9abb} .mint{fill:#def2e8;stroke:#72a791}
+    .violet{fill:#ebe6fa;stroke:#a598c4} .amber{fill:#fff0cd;stroke:#bd9a51} .rose{fill:#fbe4e4;stroke:#cb8589}
+    .line,.arrow,.dash,.symbol,.accent,.danger{fill:none;stroke:#415c72;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+    .arrow{marker-end:url(#arrow)} .dash{stroke-dasharray:5 6} .symbol{stroke:#285776;stroke-width:2}
+    .accent{stroke:#087a70;stroke-width:4} .danger{stroke:#a43339;stroke-width:4} .ink{fill:#314c61} .lesion{fill:#a43339}
+  </style>
+  <rect width="600" height="312" rx="14" class="paper"/>
+  <text x="20" y="33" font-size="24" class="strong" text-anchor="start"><tspan x="20" dy="0">Minimum durations for mood episodes</tspan></text>
+  <path d="M78 222L553 222" class="arrow"/><path d="M78 217L78 227" class="line"/><text x="78" y="247" font-size="16" class="muted" text-anchor="middle"><tspan x="78" dy="0">0</tspan></text><path d="M205 217L205 227" class="line"/><text x="205" y="247" font-size="16" class="muted" text-anchor="middle"><tspan x="205" dy="0">4 days</tspan></text><path d="M300 217L300 227" class="line"/><text x="300" y="247" font-size="16" class="muted" text-anchor="middle"><tspan x="300" dy="0">7 days</tspan></text><path d="M523 217L523 227" class="line"/><text x="523" y="247" font-size="16" class="muted" text-anchor="middle"><tspan x="523" dy="0">14 days</tspan></text><text x="22" y="66" font-size="19" class="strong" text-anchor="start"><tspan x="22" dy="0">Hypomania</tspan></text><rect x="78" y="74" width="127" height="15" rx="5" class="blue"/><circle cx="205" cy="81" r="5" class="ink"/><text x="22" y="116" font-size="19" class="strong" text-anchor="start"><tspan x="22" dy="0">Mania</tspan></text><rect x="78" y="124" width="222" height="15" rx="5" class="mint"/><circle cx="300" cy="131" r="5" class="ink"/><text x="22" y="166" font-size="19" class="strong" text-anchor="start"><tspan x="22" dy="0">Major depressive episode</tspan></text><rect x="78" y="174" width="445" height="15" rx="5" class="violet"/><circle cx="523" cy="181" r="5" class="ink"/><text x="20" y="272" font-size="17" class="muted" text-anchor="start"><tspan x="20" dy="0">Psychosis rules out hypomania. Mania can be shorter than 7 days</tspan><tspan x="20" dy="21">if hospitalization is required.</tspan></text>
+</svg>
