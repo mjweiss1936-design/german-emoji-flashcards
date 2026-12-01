@@ -70,6 +70,97 @@ summary{cursor:pointer;font-weight:650;padding:10px 0;color:var(--accent)}
 .listrow p{margin:0 0 6px}
 .rowmeta{font-size:12px;color:var(--muted)}
 .goto{min-height:36px;padding:4px 12px;font-size:14px;color:var(--accent)}
+[hidden]{display:none!important}
+body.playing main>header,body.playing .tabs,body.playing .foot{display:none}
+/* ---------- tabs ---------- */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:14px 0 2px;padding:4px;background:var(--line);border-radius:14px}
+.tabs button{border:0;background:transparent;min-height:40px;font-weight:650;font-size:15px;color:var(--muted);border-radius:10px}
+.tabs button[aria-selected="true"]{background:var(--card);color:var(--text);box-shadow:0 1px 3px #00000026}
+/* ---------- drag & drop drills ---------- */
+:root{--duo:#58cc02;--duo-dark:#46a302;--duo-red:#ff4b4b;--duo-red-dark:#d93636;--blue:#1cb0f6;--okbg:#d7ffb8;--okfg:#3a7300;--badbg:#ffdfe0;--badfg:#c42f2f;--selbg:#ddf4ff}
+@media(prefers-color-scheme:dark){:root{--okbg:#203d12;--okfg:#a5e46b;--badbg:#45201f;--badfg:#ffa3a3;--selbg:#123a52}}
+#dnext{margin:4px 0 6px}
+.dgroup h2{font-size:12.5px;margin:18px 0 8px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.dlist{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ditem{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;padding:9px 11px;min-height:68px;border-width:1px 1px 3px;border-radius:14px}
+.ditem .e{font-size:21px;line-height:1.2}
+.ditem b{font-size:13.5px;line-height:1.25}
+.ditem small{font-size:11px;color:var(--muted)}
+.ditem .st{position:absolute;top:7px;right:9px;font-size:13px;font-weight:800}
+.ditem.solved{border-color:var(--duo)}
+.ditem.solved .st{color:var(--duo)}
+.ditem.tried .st{color:var(--muted)}
+.ptop{display:flex;align-items:center;gap:10px;margin:0 0 2px}
+.iconbtn{min-width:42px;min-height:42px;padding:0;border:0;background:transparent;font-size:21px;color:var(--muted)}
+.pbar{flex:1;height:14px;background:var(--line);border-radius:8px;overflow:hidden}
+.pbar span{display:block;height:100%;width:0;background:var(--duo);border-radius:8px;transition:width .35s}
+.pmeta{margin:6px 0 0;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.ptitle{font-size:21px;font-weight:800;margin:2px 0 2px;letter-spacing:-.02em;line-height:1.2}
+.pprompt{font-size:14px;color:var(--muted);margin:0 0 12px;line-height:1.4}
+.tile{display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;background:var(--card);color:var(--text);border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;padding:4px 9px;min-height:34px;font-size:13.5px;font-weight:650;line-height:1.22;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab}
+.tile .d{display:none;font-size:11px;font-weight:500;color:var(--muted);margin-top:2px;line-height:1.3}
+.tile.show .d{display:block}
+.tile.sel{border-color:var(--blue);background:var(--selbg)}
+.tile.ok{border-color:var(--duo);background:var(--okbg);color:var(--okfg)}
+.tile.ok .d,.tile.bad .d{color:inherit;opacity:.85}
+.tile.bad{border-color:var(--duo-red);background:var(--badbg);color:var(--badfg);animation:shake .35s}
+.tile.ans{border-color:var(--blue);background:var(--selbg)}
+.tile.used{visibility:hidden}
+.tile.ghosting{opacity:.3}
+.tile.drag{position:fixed;left:0;top:0;z-index:60;pointer-events:none;margin:0;box-shadow:0 12px 26px #00000040;cursor:grabbing}
+.tile.pop{animation:pop .2s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@keyframes pop{0%{transform:scale(.92)}60%{transform:scale(1.05)}100%{transform:none}}
+.bank{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;padding:12px 2px 4px;margin-top:12px;border-top:2px dashed var(--line);min-height:62px}
+.steps{display:flex;flex-direction:column;gap:4px}
+.steps.stairs{flex-direction:column-reverse}
+.step{display:flex;align-items:center;gap:8px;margin-left:calc(var(--k,0) * var(--rise,0px))}
+.step .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--line);color:var(--muted);font-size:11.5px;font-weight:800;display:grid;place-items:center}
+.slot{flex:1;min-width:0;min-height:36px;border:2px dashed var(--line);border-radius:12px;display:flex}
+.slot .tile{flex:1;margin:-2px;min-width:0}
+.slot.over,.bucket.over{border-color:var(--blue);background:var(--selbg)}
+.ground{font-size:11px;color:var(--muted);margin:6px 0 0 32px}
+.buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(152px,1fr));gap:8px}
+.bucket{border:2px dashed var(--line);border-radius:14px;padding:7px;min-height:78px;display:flex;flex-direction:column;gap:6px;cursor:pointer}
+.bucket.target{border-color:var(--blue)}
+.bucket h3{margin:0;font-size:13px;font-weight:800;display:flex;gap:6px;align-items:center;line-height:1.2}
+.bucket .drop{display:flex;flex-wrap:wrap;gap:6px;flex:1;align-content:flex-start}
+.bucket .tile{font-size:12.5px;padding:4px 8px;min-height:34px}
+.checkbar{position:sticky;bottom:0;z-index:6;margin-top:12px;padding:14px 0 max(12px,env(safe-area-inset-bottom));background:linear-gradient(to bottom,transparent,var(--bg) 14px)}
+.duo{width:100%;min-height:50px;border:0;border-bottom:4px solid var(--duo-dark);background:var(--duo);color:#fff;font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;border-radius:14px}
+.duo.red{background:var(--duo-red);border-bottom-color:var(--duo-red-dark)}
+.duo.plain{background:var(--card);color:var(--accent);border:2px solid var(--line);border-bottom-width:4px}
+.duo:disabled{background:var(--line);border-bottom-color:var(--line);color:var(--muted);opacity:1}
+.duo:active:not(:disabled){transform:translateY(2px);border-bottom-width:2px}
+@media(hover:hover){.duo:not(:disabled):hover{filter:brightness(1.05)}}
+.fb{display:none;border-radius:16px;padding:11px 14px;margin-bottom:10px}
+.fb.show{display:block}
+.fb.ok{background:var(--okbg);color:var(--okfg)}
+.fb.bad{background:var(--badbg);color:var(--badfg)}
+.fb.info{background:var(--selbg);color:var(--text)}
+.fb b{font-size:18px}
+.fb p{margin:3px 0 0;font-size:13px;line-height:1.4}
+.fbtns{display:grid;gap:8px;grid-auto-flow:column;grid-auto-columns:1fr}
+.pickbox{min-height:128px;border-color:var(--duo);border-width:2px}
+.pickbox .drop{gap:7px}
+.pickhint{margin:auto;color:var(--muted);font-size:13px}
+.bank.pick .tile.used{display:none}
+.tile.out{border-style:dashed;background:transparent;color:var(--muted)}
+.tile.out>span:first-child{text-decoration:line-through}
+.buckets.tl{grid-template-columns:1fr;gap:10px}
+.tl .bucket{min-height:0;gap:5px;border:1px solid var(--line);background:var(--card)}
+.tl .bucket.over,.tl .bucket.target{border-color:var(--blue)}
+.tl .bucket.over{background:var(--selbg)}
+.tl .drop{min-height:38px;border:2px dashed var(--line);border-radius:10px;padding:2px}
+.tl .drop:has(.tile){border:0;padding:0}
+.tltrack{position:relative;height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+.tltrack u{position:absolute;top:0;bottom:0;width:1px;background:var(--muted);opacity:.35}
+.tltrack i{position:absolute;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,var(--blue),var(--duo));transform-origin:left;animation:grow .55s ease-out both}
+.axis{position:relative;height:16px;margin:4px 9px 0;font-size:10.5px;color:var(--muted)}
+.axis span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.axis span.first{transform:none}
+.axis span.last{transform:translateX(-100%)}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 </style>
 </head>
 <body>
@@ -79,6 +170,12 @@ summary{cursor:pointer;font-weight:650;padding:10px 0;color:var(--accent)}
 <p class="sub">300 cards · 85 original + 215 new · ANCC review manual, 5th ed.</p>
 </header>
 
+<nav class="tabs" role="tablist" aria-label="Study mode">
+<button id="tabCards" role="tab" type="button" aria-selected="true">🃏 Flashcards</button>
+<button id="tabDrills" role="tab" type="button" aria-selected="false">🧩 Drag &amp; drop</button>
+</nav>
+
+<div id="cardsView">
 <div class="stats"><span id="total"></span><span class="good" id="known"></span><span class="bad" id="missed"></span></div>
 <div class="track" aria-hidden="true"><span id="goodbar" style="background:var(--good);width:0"></span><span id="badbar" style="background:var(--bad);width:0"></span></div>
 
@@ -104,18 +201,7 @@ summary{cursor:pointer;font-weight:650;padding:10px 0;color:var(--accent)}
 <div class="rate"><button id="miss" class="bad" type="button">✕ Review again</button><button id="know" class="good" type="button">✓ Got it</button></div>
 <div class="nav"><button id="prev" type="button">← Prev</button><button id="flip" class="primary" type="button">Flip card</button><button id="next" type="button">Next →</button></div>
 </div>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<section class="foot">
 <p class="muted keys">Keyboard: ← / → move · Space flips · 1 = review again · 2 = got it</p>
-<p id="saveStatus" class="muted">Your ratings are saved on this device as you study.</p>
-<div class="savebtns">
-<button id="backup" type="button">📋 Copy backup code</button>
-<button id="restore" type="button">↩︎ Restore from code</button>
-<button id="reset" class="danger wide" type="button">Clear saved progress (cookie)</button>
-</div>
-<p class="muted">Progress is kept in a cookie (with a browser-storage copy) for this site only. Safari can erase saved data for sites you haven't opened in about a week, so study regularly, add the page to your Home Screen, or copy a backup code now and then.</p>
 <details id="browse">
 <summary>Browse &amp; search all 300 cards</summary>
 <label for="q" class="sr">Search cards</label>
@@ -123,6 +209,44 @@ summary{cursor:pointer;font-weight:650;padding:10px 0;color:var(--accent)}
 <p class="muted" id="count"></p>
 <div id="list"></div>
 </details>
+</div>
+
+<div id="drillsView" hidden>
+<div id="dmenu">
+<div class="stats"><span id="dsolved"></span><span class="muted">Tap or drag the tiles</span></div>
+<div class="track" aria-hidden="true"><span id="dbar" style="background:var(--duo);width:0"></span></div>
+<button id="dnext" class="duo" type="button">▶ Start next drill</button>
+<div id="dgroups"></div>
+<p class="muted">🔊 Sounds play when your iPhone isn't on silent. Use the speaker button inside a drill to turn them off.</p>
+</div>
+<div id="dplayer" hidden>
+<div class="ptop">
+<button id="dclose" class="iconbtn" type="button" aria-label="Back to the drill list">✕</button>
+<div class="pbar" aria-hidden="true"><span id="pbar"></span></div>
+<button id="dsound" class="iconbtn" type="button" aria-label="Sound on">🔊</button>
+</div>
+<p class="pmeta" id="pmeta"></p>
+<h2 class="ptitle" id="ptitle"></h2>
+<p class="pprompt" id="pprompt"></p>
+<div id="board"></div>
+<div class="bank" id="bank" aria-label="Tile bank"></div>
+<div class="checkbar">
+<div class="fb" id="fb" role="status" aria-live="polite"><b id="fbTitle"></b><p id="fbText"></p></div>
+<div class="fbtns" id="fbtns"></div>
+</div>
+</div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<section class="foot">
+<p id="saveStatus" class="muted">Your ratings are saved on this device as you study.</p>
+<div class="savebtns">
+<button id="backup" type="button">📋 Copy backup code</button>
+<button id="restore" type="button">↩︎ Restore from code</button>
+<button id="reset" class="danger wide" type="button">Clear saved progress (cookie)</button>
+</div>
+<p class="muted">Flashcard ratings and drill results are kept in cookies (with a browser-storage copy) for this site only. Safari can erase saved data for sites you haven't opened in about a week, so study regularly, add the page to your Home Screen, or copy a backup code now and then.</p>
 <p class="muted">Source: Allyson Matney Neal, <em>Psychiatric-Mental Health Nurse Practitioner Review and Resource Manual</em>, 5th ed. (ANA/APNA, 2026). Cards are original study prompts written from the manual's content; page numbers refer to the printed manual. Where current guidance differs from the manual, the card says so. These are selected high-yield prompts, not a complete review or a prediction of exam questions. Clinical guidance and regulations change.</p>
 </section>
 </main>
@@ -272,26 +396,33 @@ $('chapter').onchange=e=>{view.ch=e.target.value;rebuild(view.id)};
 $('order').onchange=e=>{view.order=e.target.value;if(view.order==='shuffle')reshuffle();rebuild(view.order==='shuffle'?null:view.id)};
 $('shuffle').onclick=()=>{view.order='shuffle';reshuffle();rebuild(null);toast('Shuffled')};
 document.addEventListener('keydown',e=>{
-  if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,select,textarea,button,summary'))return;
+  if($('cardsView').hidden||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,select,textarea,button,summary'))return;
   if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);
   else if(e.key===' '){e.preventDefault();flip()}
   else if(e.key==='1')rate('missed');else if(e.key==='2')rate('known');
 });
 
 $('backup').onclick=async()=>{
-  const code=encode(status);
+  const code=encode(status)+'~'+dstat.join('');
   try{await navigator.clipboard.writeText(code);toast('Backup code copied. Paste it somewhere safe, like Notes.')}
   catch(e){prompt('Copy this backup code and keep it somewhere safe:',code)}
 };
 $('restore').onclick=()=>{
   const code=prompt('Paste your backup code:');if(code===null)return;
-  const st=decode(code);if(!st){alert('That code wasn\'t recognized. It should start with “1.”');return}
-  if(confirm(`Replace the progress on this device with the backup (${Object.keys(st).length} rated cards)?`)){status=st;rebuild(view.id);toast('Progress restored')}
+  const [cpart,dpart]=code.trim().split('~');
+  const st=decode(cpart);if(!st){alert('That code wasn\'t recognized. It should start with “1.”');return}
+  const dr=dpart&&/^[0-2]+$/.test(dpart)?[...dpart].map(Number):null;
+  if(confirm(`Replace the progress on this device with the backup (${Object.keys(st).length} rated cards${dr?`, ${dr.filter(v=>v===1).length} solved drills`:''})?`)){
+    status=st;rebuild(view.id);
+    if(dr){dr.slice(0,drills.length).forEach((v,k)=>{dstat[k]=v});saveDrills();if(!P)renderMenu()}
+    toast('Progress restored');
+  }
 };
 $('reset').onclick=()=>{
-  if(!confirm('Clear all saved progress on this device? This deletes the cookie and can\'t be undone unless you saved a backup code.'))return;
+  if(!confirm('Clear all saved progress on this device (flashcards and drills)? This deletes the cookies and can\'t be undone unless you saved a backup code.'))return;
   status={};shuffled=null;view={deck:'all',mode:'all',ch:'all',order:'desc',id:null};
-  for(const n of [CK,VK])delCookie(n);for(const k of [LK,LVK,SK])lsDel(k);
+  for(const n of [CK,VK,DK])delCookie(n);for(const k of [LK,LVK,SK,LDK])lsDel(k);
+  dstat=drills.map(()=>0);P=null;renderMenu();
   rebuild(null,false);
   $('saveStatus').textContent='Saved progress cleared. New ratings will be saved as you study.';
   toast('Saved progress cleared');
@@ -317,11 +448,284 @@ function renderList(){
 $('browse').addEventListener('toggle',()=>{if($('browse').open)renderList()});
 $('q').addEventListener('input',renderList);
 
+/* ---------- drag & drop drills ---------- */
+const drills=[{"id":"erikson","type":"order","layout":"stairs","ch":3,"page":"50–51","emoji":"🪜","title":"Erikson's 8 stages","prompt":"Build Erikson's staircase, from infancy at the bottom to old age at the top.","items":[["Trust vs. mistrust","Birth–1 yr · needs met → hope"],["Autonomy vs. shame & doubt","1–3 yr · the “no!” stage · self-control"],["Initiative vs. guilt","3–6 yr · self-directed play · purpose"],["Industry vs. inferiority","6–12 yr · school skills · competence"],["Identity vs. role confusion","12–20 yr · sense of self, values"],["Intimacy vs. isolation","Young adult (~20–35) · committed relationships"],["Generativity vs. stagnation","Middle adult (~35–65) · caring for others"],["Integrity vs. despair","65+ · fulfillment vs. bitterness"]]},{"id":"piaget","type":"order","layout":"stairs","ch":3,"page":"53, 55–56","emoji":"🧸","title":"Piaget's 4 stages","prompt":"Stack Piaget's stages of cognitive development, from birth at the bottom.","items":[["Sensorimotor","0–2 yr · object permanence"],["Preoperational","2–7 yr · egocentric, magical thinking"],["Concrete operational","7–11 yr · conservation, reversibility"],["Formal operational","11+ yr · abstract, hypothetical reasoning"]]},{"id":"freud","type":"order","layout":"stairs","ch":3,"page":"54","emoji":"🍼","title":"Freud's psychosexual stages","prompt":"Order Freud's psychosexual stages, from birth at the bottom.","items":[["Oral","0–18 mo · sucking, feeding"],["Anal","18 mo–3 yr · sphincter control"],["Phallic","3–6 yr · Oedipal conflict"],["Latency","6 yr–puberty · peers, learning"],["Genital","Puberty on · mature sexuality"]]},{"id":"sullivan","type":"order","layout":"stairs","ch":3,"page":"57","emoji":"🤝","title":"Sullivan's interpersonal stages","prompt":"Order Sullivan's stages of interpersonal development, from birth at the bottom.","items":[["Infancy","Birth–18 mo · oral gratification; first anxiety"],["Childhood","18 mo–6 yr · delayed gratification"],["Juvenile","6–9 yr · peer relationships"],["Preadolescence","9–12 yr · same-sex friendships"],["Early adolescence","12–14 yr · opposite-sex relationships"],["Late adolescence","14–21 yr · self-identity"]]},{"id":"maslow","type":"order","layout":"stairs","ch":3,"page":"57–58","emoji":"🔺","title":"Maslow's hierarchy","prompt":"Build Maslow's pyramid with the most basic needs at the bottom.","items":[["Physiological / survival","Air, water, food, sleep: meet these first"],["Safety & security","Protection from physical and emotional harm"],["Love & belonging","Affection, intimacy, companionship"],["Self-esteem","Sense of worth"],["Self-actualization","Reaching one's full potential"]]},{"id":"peplau","type":"order","layout":"list","ch":3,"page":"49, 59","emoji":"🧑‍⚕️","title":"Peplau's relationship phases","prompt":"Put the phases of the nurse–client relationship in order.","items":[["Orientation","Build trust, boundaries, goals"],["Identification","Working phase: client relates to the nurse"],["Exploitation","Working phase: client uses available services"],["Resolution","Termination: review progress, plan ahead"]]},{"id":"change","type":"order","layout":"list","ch":3,"page":"58","emoji":"🚦","title":"Stages of change","prompt":"Order the transtheoretical stages of change.","items":[["Precontemplation","No intention to change"],["Contemplation","Aware of the problem, ambivalent"],["Preparation","Decided, making a plan"],["Action","Actively changing behavior"],["Maintenance","Preventing relapse"]]},{"id":"tuckman","type":"order","layout":"list","ch":8,"page":"158–159","emoji":"👥","title":"Tuckman's group stages","prompt":"Order the stages of group development.","items":[["Forming","Trust, goals, boundaries; fear of rejection"],["Storming","Resistance, testing, control struggles"],["Norming","Cohesion, group norms form"],["Performing","Focused work, problem-solving"],["Adjourning","Review, feelings about ending"]]},{"id":"ebp","type":"order","layout":"list","ch":4,"page":"67","emoji":"🪜","title":"Evidence-based practice steps","prompt":"Order the seven steps of evidence-based practice.","items":[["Cultivate a questioning attitude","Spirit of inquiry"],["Ask a PICOT question","Population, intervention, comparison, outcome, time"],["Search for the best evidence","Systematic search"],["Critically appraise it","Validity, reliability, applicability"],["Integrate with expertise & preferences","Clinician + client values"],["Evaluate outcomes","Did the change work?"],["Disseminate results","Share what was learned"]]},{"id":"pdsa","type":"order","layout":"list","ch":4,"page":"69","emoji":"🔄","title":"PDSA cycle","prompt":"Order the steps of a Plan-Do-Study-Act test of change.","items":[["Plan","Plan the test and how to collect data"],["Do","Carry out the test on a small scale"],["Study","Analyze the data and results"],["Act","Refine, adopt, or abandon the change"]]},{"id":"eps","type":"order","layout":"list","ch":11,"page":"311–313","emoji":"⏳","title":"EPS by time of onset","prompt":"Order these antipsychotic movement effects from earliest to latest onset.","items":[["Acute dystonia","Hours to days (“4 hours”) · IM benztropine or diphenhydramine"],["Akathisia","Days to weeks (“4 days”) · lower the dose, propranolol"],["Drug-induced parkinsonism","Weeks (“4 weeks”) · benztropine, amantadine"],["Tardive dyskinesia","Months to years (“4 months+”) · VMAT2 inhibitor"]]},{"id":"etoh","type":"order","layout":"list","ch":13,"page":"378, 382","emoji":"🍺","title":"Alcohol withdrawal timeline","prompt":"Order what happens after the last drink, from earliest to latest.","items":[["Tremor, sweating, anxiety","~6–24 hours after the last drink"],["Withdrawal seizures","~12–48 hours"],["Delirium tremens","~48–96 hours · medical emergency"],["Symptoms resolve","~5–7 days with treatment"]]},{"id":"sleep","type":"order","layout":"list","ch":16,"page":"457","emoji":"🌙","title":"The first sleep cycle","prompt":"Order the stages a person passes through after falling asleep.","items":[["NREM stage 1","Transition from waking · ~5% of sleep"],["NREM stage 2","~50% of sleep"],["NREM stages 3–4 (slow-wave)","Deepest sleep · concentrated early in the night"],["REM","Recurs every 80–100 min · longest toward morning"]]},{"id":"anc","type":"order","layout":"list","ch":11,"page":"306","emoji":"🩸","title":"Clozapine ANC schedule","prompt":"Order clozapine's ANC monitoring frequency over the first year and after.","items":[["Baseline ANC before starting","Generally ≥ 1,500/µL"],["Weekly","First 6 months"],["Every 2 weeks","Months 6–12"],["Monthly","After 12 months if counts stay normal"]]},{"id":"tl-psychosis","type":"sort","layout":"timeline","ch":11,"page":"298–299, 320–321, 328–329","emoji":"⏱️","title":"Psychosis: how long has it lasted?","prompt":"Drag each time frame to the disorder it defines.","axis":[[0,"0"],[12,"1 day"],[42,"1 mo"],[78,"6 mo"],[100,"…"]],"buckets":[["⚡","Brief psychotic disorder",[12,42]],["⏳","Schizophreniform disorder",[42,78]],["🧠","Schizophrenia",[78,100]]],"items":[["1 day to < 1 month",0,"Full return to baseline function"],["1 month to < 6 months",1,"Called “provisional” while it's still unfolding"],["≥ 6 months",2,"Must include ≥ 1 month of active-phase symptoms"]]},{"id":"tl-psychosis2","type":"sort","layout":"timeline","ch":11,"page":"298–299, 324–326","emoji":"⏱️","title":"Psychosis look-alikes, part 2","prompt":"Drag each minimum duration to the disorder it belongs to.","axis":[[0,"0"],[25,"2 wk"],[45,"1 mo"],[85,"6 mo"],[100,"…"]],"buckets":[["🎭","Schizoaffective disorder",[25,100]],["🕵️","Delusional disorder",[45,100]],["🧠","Schizophrenia",[85,100]]],"items":[["≥ 2 weeks",0,"Psychosis with no major mood episode, plus mood episodes for most of the illness"],["≥ 1 month",1,"Non-bizarre delusions; functioning largely intact"],["≥ 6 months",2,"Continuous signs of illness"]]},{"id":"tl-mood","type":"sort","layout":"timeline","ch":9,"page":"178–181, 218–220","emoji":"⏱️","title":"Mood episodes: minimum duration","prompt":"Drag each minimum duration to its mood episode.","axis":[[0,"0"],[19,"4 days"],[33,"1 wk"],[67,"2 wk"],[100,"3 wk"]],"buckets":[["🌤️","Hypomanic episode",[19,100]],["🚀","Manic episode",[33,100]],["🌧️","Major depressive episode",[67,100]]],"items":[["≥ 4 days",0,"No marked impairment, no psychosis, no hospitalization"],["≥ 1 week",1,"Or any length if hospitalization is needed"],["≥ 2 weeks",2,"Depressed mood or anhedonia most of the day"]]},{"id":"tl-trauma","type":"sort","layout":"timeline","ch":10,"page":"207, 278–281","emoji":"⏱️","title":"Trauma & stressor timelines","prompt":"Drag each time frame to the disorder it defines.","axis":[[0,"event"],[8,"3 d"],[30,"1 mo"],[70,"3 mo"],[100,"6 mo+"]],"buckets":[["⚡","Acute stress disorder",[8,30]],["🪖","PTSD",[30,100]],["🌀","Adjustment disorder",[0,70]]],"items":[["3 days to 1 month after the trauma",0,"If symptoms last longer, consider PTSD"],["More than 1 month",1,"“With delayed expression” if full criteria wait ≥ 6 months"],["Starts within 3 months of a stressor",2,"Any stressor, not only trauma; resolves within 6 months after it ends"]]},{"id":"tl-grief","type":"sort","layout":"timeline","ch":9,"page":"178–181, 211–214","emoji":"⏱️","title":"Grief vs. depression timelines","prompt":"Drag each time frame to the diagnosis it requires.","axis":[[0,"loss"],[6,"2 wk"],[45,"6 mo"],[85,"12 mo"],[100,"…"]],"buckets":[["🌧️","Major depressive episode",[6,100]],["🧒","Prolonged grief disorder: child or teen",[45,100]],["🕯️","Prolonged grief disorder: adult",[85,100]]],"items":[["≥ 2 weeks",0,"Can occur during bereavement; look for worthlessness"],["≥ 6 months after the death",1,"Children and adolescents"],["≥ 12 months after the death",2,"Adults: intense yearning or preoccupation most days"]]},{"id":"tl-anxiety","type":"sort","layout":"timeline","ch":10,"page":"259, 270, 273","emoji":"⏱️","title":"Anxiety timelines","prompt":"Drag each time frame to the condition it describes.","axis":[[0,"0"],[8,"minutes"],[35,"4 wk"],[85,"6 mo"],[100,"…"]],"buckets":[["💓","Panic attack",[0,8]],["🧸","Separation anxiety disorder (child)",[35,100]],["😟","Generalized anxiety disorder",[85,100]]],"items":[["Peaks within minutes",0,"Abrupt surge of fear with physical symptoms"],["≥ 4 weeks",1,"Usually ≥ 6 months in adults"],["≥ 6 months",2,"Hard-to-control worry about many things, more days than not"]]},{"id":"tl-ages","type":"sort","layout":"timeline","ch":15,"page":"405, 410, 425–426, 446, 450","emoji":"🎂","title":"Age cutoffs","prompt":"Drag each age rule to the diagnosis it belongs to.","axis":[[0,"0"],[29,"6"],[48,"10"],[57,"12"],[86,"18"],[100,"21"]],"buckets":[["😡","DMDD",[0,48]],["🧩","ADHD",[0,57]],["🧠","Intellectual disability",[0,86]],["🦹","Antisocial personality disorder",[86,100]]],"items":[["Onset before age 10",0,"Diagnosed only between ages 6 and 18"],["Several symptoms before 12",1,"Symptoms in two or more settings"],["Onset before 18",2,"Deficits begin during the developmental period"],["Age 18 or older",3,"Plus evidence of conduct disorder before 15"]]},{"id":"pick-dbt","type":"pick","ch":8,"page":"156","emoji":"🧘","title":"DBT: core elements","prompt":"Drag every core element of dialectical behavior therapy into the box. Two tiles don't belong; one is sneaky.","target":["🧘","Part of DBT"],"items":[["Mindfulness",1,"Present-moment awareness without judgment"],["Distress tolerance",1,"Surviving crises without making them worse"],["Emotion regulation",1,"Understanding and managing intense emotions"],["Interpersonal effectiveness",1,"Asking for needs, saying no, keeping self-respect"],["Targeting suicidal & therapy-interfering behavior",1,"DBT's top treatment priorities"],["Cognitive restructuring as the core module",0,"That's the centerpiece of Beck's CBT. DBT's skills modules are the four above.","subtle"],["Electroconvulsive therapy",0,"A somatic treatment, not a psychotherapy skill.","obvious"]]},{"id":"pick-cbt","type":"pick","ch":8,"page":"155–156, 197","emoji":"💭","title":"CBT: core techniques","prompt":"Drag every core technique of cognitive behavioral therapy into the box. Two tiles don't belong; one is sneaky.","target":["💭","Part of CBT"],"items":[["Identify automatic thoughts",1,"Catch the thought behind the feeling"],["Challenge cognitive distortions",1,"Test the evidence; find a balanced thought"],["Homework between sessions",1,"Thought records, behavioral experiments"],["Focus on present problems",1,"Here-and-now and goal-directed"],["Behavioral activation",1,"Schedule meaningful activities to lift mood"],["Free association",0,"Saying whatever comes to mind is a psychoanalytic technique, not CBT.","subtle"],["Prescribing a benzodiazepine",0,"Medication, not psychotherapy.","obvious"]]},{"id":"pick-mi","type":"pick","ch":13,"page":"58–59, 390","emoji":"🗣️","title":"Motivational interviewing","prompt":"Drag every element of motivational interviewing into the box. Two tiles don't belong; one is sneaky.","target":["🗣️","Part of MI"],"items":[["Open-ended questions",1,"The O in OARS"],["Affirmations",1,"The A in OARS"],["Reflective listening",1,"The R in OARS"],["Summarizing",1,"The S in OARS"],["Eliciting change talk",1,"Motivation comes from the client"],["Confronting the client's denial",0,"MI is nonconfrontational. Arguing increases resistance, so roll with it instead.","subtle"],["Prescribing disulfiram",0,"An aversive medication, not an MI skill.","obvious"]]},{"id":"pick-tic","type":"pick","ch":10,"page":"244–246","emoji":"🛡️","title":"Trauma-informed care principles","prompt":"Drag every SAMHSA trauma-informed care principle into the box. Two tiles don't belong; one is sneaky.","target":["🛡️","Trauma-informed principle"],"items":[["Safety",1,"Physical and emotional"],["Trustworthiness & transparency",1,"Explain what will happen and why"],["Peer support",1,"People with lived experience"],["Collaboration & mutuality",1,"Shared decisions, leveled power"],["Empowerment, voice & choice",1,"Build on strengths"],["Cultural, historical & gender issues",1,"Free of bias and stereotypes"],["Detailed trauma retelling at intake",0,"Forcing a full retelling risks retraumatization. TIC lets the client control disclosure.","subtle"],["Restraint as the first response to distress",0,"The opposite of a trauma-informed approach.","obvious"]]},{"id":"pick-emdr","type":"pick","ch":8,"page":"157","emoji":"👀","title":"EMDR: what's in it?","prompt":"Drag every component of EMDR into the box. Two tiles don't belong; one is sneaky.","target":["👀","Part of EMDR"],"items":[["Bilateral stimulation",1,"Eye movements, alternating taps or tones"],["Desensitization phase",1,"Hold the trauma image while tracking"],["Installation of a positive belief",1,"Strengthen the replacement thought"],["Body scan",1,"Check for leftover physical tension"],["60+ minutes of imaginal exposure, no bilateral stimulation",0,"That's prolonged exposure therapy, a different trauma treatment.","subtle"],["Dream interpretation",0,"A psychoanalytic technique.","obvious"]]},{"id":"pick-sft","type":"pick","ch":8,"page":"162","emoji":"✨","title":"Solution-focused therapy","prompt":"Drag every solution-focused technique into the box. Two tiles don't belong; one is sneaky.","target":["✨","Solution-focused"],"items":[["Miracle question",1,"“What would be different tomorrow?”"],["Exception-finding questions",1,"“When didn't the problem happen?”"],["Scaling questions",1,"“From 1 to 10, where are you now?”"],["Build on past successes & strengths",1,"Rework what already worked"],["Three-generation genogram",0,"A Bowen family systems tool. Solution-focused work looks forward, not back.","subtle"],["Aversion therapy",0,"A behavioral conditioning technique, unrelated.","obvious"]]},{"id":"pick-yalom","type":"pick","ch":8,"page":"158","emoji":"👥","title":"Yalom's therapeutic factors","prompt":"Drag every Yalom therapeutic factor into the box. Two tiles don't belong; one is sneaky.","target":["👥","Yalom factor"],"items":[["Instillation of hope",1,"Seeing others improve"],["Universality",1,"“I'm not the only one”"],["Altruism",1,"Helping other members"],["Group cohesiveness",1,"Belonging; the group's version of the therapeutic alliance"],["Catharsis",1,"Expressing suppressed feelings"],["Imitative behavior",1,"Learning by modeling others"],["Differentiation of self",0,"A Bowen family systems concept, not a Yalom factor.","subtle"],["Medication adherence checks",0,"Useful, but not a therapeutic factor of group process.","obvious"]]},{"id":"pick-bowen","type":"pick","ch":8,"page":"160","emoji":"🧭","title":"Bowen family systems concepts","prompt":"Drag every Bowen family systems concept into the box. Two tiles don't belong; one is sneaky.","target":["🧭","Bowen concept"],"items":[["Differentiation of self",1,"The central goal"],["Triangles",1,"A stressed pair pulls in a third person"],["Multigenerational transmission",1,"Patterns repeat across generations"],["Emotional cutoff",1,"Breaking contact with the family of origin"],["Family projection process",1,"Parents pass anxiety to the most susceptible child"],["Paradoxical directives",0,"Jay Haley's strategic therapy technique.","subtle"],["Exposure hierarchy",0,"A behavioral technique for phobias.","obvious"]]},{"id":"pick-ipt","type":"pick","ch":8,"page":"157","emoji":"🤝","title":"Interpersonal therapy focus areas","prompt":"Drag every interpersonal therapy (IPT) problem area into the box. Two tiles don't belong; one is sneaky.","target":["🤝","IPT focus area"],"items":[["Grief",1,"Complicated bereavement"],["Role disputes",1,"Conflicts with significant others"],["Role transitions",1,"Life changes such as a new job, divorce, or parenthood"],["Interpersonal deficits",1,"Isolation, few relationships"],["Uncovering unconscious childhood conflicts",0,"That's psychodynamic. IPT is time-limited and focused on current relationships.","subtle"],["Token economy",0,"A behavioral reinforcement system.","obvious"]]},{"id":"pick-sleep","type":"pick","ch":16,"page":"462–465","emoji":"🛏️","title":"Insomnia: helpful habits","prompt":"Drag every evidence-based sleep habit into the box. Two tiles don't belong; one is sneaky.","target":["🛏️","Helps insomnia"],"items":[["Get up if not asleep in ~15 min",1,"Stimulus control"],["Bed only for sleep and sex",1,"Re-pairs the bed with sleep"],["Same wake time every day",1,"Anchors the circadian rhythm"],["No caffeine late in the day",1,"Stimulants delay sleep"],["Screens away an hour before bed",1,"Light and stimulation delay sleep"],["A nightcap to fall asleep",0,"Alcohol may speed sleep onset but causes repeated awakenings later in the night.","subtle"],["Watching TV in bed until you doze off",0,"The opposite of stimulus control.","obvious"]]},{"id":"pick-safety","type":"pick","ch":9,"page":"182, 198","emoji":"🆘","title":"Suicide safety planning","prompt":"Drag every evidence-based part of suicide risk management into the box. Two tiles don't belong; one is sneaky.","target":["🆘","Belongs in the plan"],"items":[["Recognize personal warning signs",1,"Know what precedes a crisis"],["Internal coping strategies",1,"Things the client can do alone"],["People and places for support",1,"Distraction and connection"],["Crisis lines & professionals",1,"Including 988 and the clinic"],["Restrict access to lethal means",1,"Especially firearms and stockpiled pills"],["A signed no-suicide contract",0,"No-suicide contracts are not protective and can create false reassurance. Use a collaborative safety plan instead.","subtle"],["Keeping the firearm loaded “for safety”",0,"Access to firearms sharply raises the risk of suicide death.","obvious"]]},{"id":"labs-mood","type":"sort","ch":9,"page":"93, 224–227","emoji":"🧪","title":"Mood stabilizer monitoring","prompt":"Drag each test to the mood stabilizer it is mainly used to monitor.","buckets":[["💧","Lithium"],["🧪","Valproate"],["🧲","Carbamazepine"],["📈","Lamotrigine"]],"items":[["TSH",0,"Lithium causes hypothyroidism"],["Creatinine / eGFR",0,"Renally cleared; nephrogenic DI"],["Calcium",0,"Hyperparathyroidism with long-term use"],["LFTs (boxed hepatotoxicity)",1,"Baseline and especially the first 6 months"],["Platelets",1,"Thrombocytopenia"],["Ammonia if confused",1,"Valproate-induced hyperammonemia"],["HLA-B*1502 (Asian ancestry)",2,"SJS/TEN risk; test before starting"],["CBC for aplastic anemia",2,"Boxed warning: aplastic anemia and agranulocytosis"],["Sodium (SIADH)",2,"Hyponatremia; oxcarbazepine even more"],["Watch for rash; no routine level",3,"Slow titration prevents SJS"]]},{"id":"labs-ap","type":"sort","ch":11,"page":"191, 306–309, 313","emoji":"🩺","title":"Antipsychotic & TCA monitoring","prompt":"Drag each monitoring step to the medication group it belongs to.","buckets":[["🩸","Clozapine"],["🍔","Any second-gen antipsychotic"],["🧠","First-gen antipsychotics"],["🫀","TCAs"],["💉","Olanzapine LAI"]],"items":[["ANC: weekly × 6 months",0,"Severe neutropenia risk"],["Watch for myocarditis early",0,"Chest pain, fever, tachycardia in the first weeks"],["Fasting glucose or A1C",1,"Metabolic syndrome risk"],["Lipid panel",1,"Baseline, ~12 weeks, then periodically"],["Weight, BMI, waist",1,"Track closely in the first months"],["AIMS every 6 months",2,"Tardive dyskinesia screening"],["Baseline ECG (conduction)",3,"QRS widening; lethal in overdose"],["Nortriptyline level 50–150",3,"Therapeutic window"],["3-hour post-injection observation",4,"Post-injection delirium/sedation syndrome"]]},{"id":"adverse","type":"sort","ch":9,"page":"195, 224–226, 306","emoji":"⚠️","title":"Signature serious adverse effects","prompt":"Match each drug to its signature serious adverse effect.","buckets":[["📈","Lamotrigine"],["🧪","Valproate"],["🧲","Carbamazepine"],["💧","Lithium"],["🩸","Clozapine"],["⚡","Bupropion"],["😴","Trazodone"],["🍷","Nefazodone"]],"items":[["Stevens–Johnson rash",0,"Titrate slowly"],["Pancreatitis",1,"Also hepatotoxicity (boxed)"],["Aplastic anemia",2,"Also agranulocytosis (boxed)"],["Nephrogenic diabetes insipidus",3,"Polyuria, polydipsia"],["Myocarditis",4,"Plus severe neutropenia, seizures"],["Seizures",5,"Avoid in eating disorders and seizure disorders"],["Priapism",6,"Urologic emergency"],["Liver failure",7,"Monitor LFTs"]]},{"id":"teratogens","type":"sort","ch":7,"page":"146, 187","emoji":"🤰","title":"Pregnancy risks","prompt":"Match each medication to its classic fetal risk.","buckets":[["💧","Lithium"],["🧪","Valproate"],["💤","Benzodiazepines"],["💊","Paroxetine"]],"items":[["Ebstein anomaly",0,"A cardiac defect"],["Spina bifida (neural tube defects)",1,"Highest NTD risk of the mood stabilizers"],["Floppy infant syndrome",2,"Also possible cleft palate"],["Cardiac septal defects",3,"First-trimester exposure; pregnancy category D"]]},{"id":"lithium-levels","type":"sort","ch":9,"page":"139, 227","emoji":"⚖️","title":"What moves lithium levels?","prompt":"Sort each factor by its effect on the lithium level.","buckets":[["⬆️","Raises lithium"],["⬇️","Lowers lithium"]],"items":[["NSAIDs",0,"Can double the level"],["ACE inhibitors",0,"Can double the level"],["Thiazide diuretics",0,"Reduce lithium clearance"],["Dehydration, vomiting",0,"Less renal clearance"],["Low-salt diet",0,"The kidney holds on to lithium"],["Caffeine",1,"Increases clearance"],["Theophylline",1,"Increases clearance"],["Pregnancy",1,"Higher GFR lowers levels; levels jump after delivery"]]},{"id":"cyp","type":"sort","ch":7,"page":"138","emoji":"🍊","title":"CYP inducers vs. inhibitors","prompt":"Sort each agent by what it does to other drugs' levels.","buckets":[["⬇️","Inducer (lowers levels)"],["⬆️","Inhibitor (raises levels)"]],"items":[["Carbamazepine",0,"Induces CYP3A4, including its own metabolism"],["Rifampin",0,"Potent inducer"],["St. John's wort",0,"Induces CYP3A4"],["Tobacco smoke",0,"Induces CYP1A2 → lower clozapine and olanzapine"],["Phenytoin",0,"Inducer"],["Grapefruit",1,"Inhibits CYP3A4"],["Fluvoxamine",1,"Inhibits CYP1A2 → higher clozapine"],["Ciprofloxacin",1,"Inhibits CYP1A2"],["Erythromycin",1,"Inhibits CYP3A4"],["Fluconazole",1,"Inhibitor"]]},{"id":"dea","type":"sort","ch":7,"page":"141–142","emoji":"📋","title":"DEA schedules","prompt":"Drag each drug to its controlled-substance schedule.","buckets":[["Ⅱ","Schedule II"],["Ⅲ","Schedule III"],["Ⅳ","Schedule IV"],["Ⅴ","Schedule V"]],"items":[["Methylphenidate",0,"No refills"],["Oxycodone",0,"No refills"],["Methadone",0,"No refills"],["Buprenorphine",1,"Up to 5 refills in 6 months"],["Ketamine",1,"Esketamine also Schedule III"],["Testosterone",1,"Anabolic steroid"],["Alprazolam",2,"All benzodiazepines"],["Zolpidem",2,"Z-drugs"],["Modafinil",2,"Wake-promoting agent"],["Pregabalin",3,"Lowest misuse potential"]]},{"id":"ss-nms","type":"sort","ch":9,"page":"193, 313–315","emoji":"🌡️","title":"Serotonin syndrome vs. NMS","prompt":"Sort each feature into the syndrome it points to.","buckets":[["🌀","Serotonin syndrome"],["🧱","NMS"]],"items":[["Onset within hours",0,"After adding or raising a serotonergic drug"],["Hyperreflexia & clonus",0,"Especially in the legs"],["Diarrhea, shivering",0,"GI and autonomic signs"],["Treat with cyproheptadine",0,"5-HT2A antagonist"],["Develops over days",1,"After a dopamine blocker"],["Lead-pipe rigidity",1,"Reflexes slowed"],["CK markedly elevated",1,"Plus leukocytosis"],["Treat with dantrolene / bromocriptine",1,"Stop the antipsychotic"]]},{"id":"eps-tx","type":"sort","ch":11,"page":"311–315","emoji":"💉","title":"Treat the movement effect","prompt":"Match each antipsychotic movement effect to its usual treatment.","buckets":[["😖","Acute dystonia"],["🚶","Akathisia"],["🫳","Parkinsonism"],["👅","Tardive dyskinesia"]],"items":[["IM benztropine or diphenhydramine",0,"Works within minutes"],["Propranolol (or lower the dose)",1,"Often mistaken for anxiety"],["Amantadine",2,"Or benztropine"],["Valbenazine / deutetrabenazine",3,"VMAT2 inhibitors; anticholinergics worsen TD"]]},{"id":"opioid","type":"sort","ch":13,"page":"377","emoji":"😵","title":"Opioid intoxication vs. withdrawal","prompt":"Sort each sign: intoxication or withdrawal?","buckets":[["😴","Intoxication"],["🥶","Withdrawal"]],"items":[["Pinpoint pupils",0,"Miosis"],["Respiratory depression",0,"Treat with naloxone"],["Decreased bowel sounds",0,"Constipation"],["Sedation",0,"Can progress to coma"],["Dilated pupils",1,"Mydriasis"],["Yawning & tearing",1,"With runny nose"],["Gooseflesh",1,"Piloerection"],["Diarrhea & cramps",1,"Uncomfortable, rarely life-threatening"]]},{"id":"defenses","type":"sort","ch":3,"page":"56","emoji":"🛡️","title":"Defense mechanism maturity","prompt":"Sort the defense mechanisms by level of maturity.","buckets":[["🌟","Mature"],["😬","Neurotic"],["🧒","Immature"]],"items":[["Sublimation",0,"Channels impulses into acceptable activities"],["Suppression",0,"Conscious choice not to think about it"],["Altruism",0,"Helping others"],["Humor",0,"Expressing discomfort through humor"],["Displacement",1,"Redirects emotion to a safer target"],["Intellectualization",1,"Facts used to avoid feelings"],["Reaction formation",1,"Acts the opposite of the true feeling"],["Repression",1,"Unconscious blocking"],["Denial",2,"Ignores painful reality"],["Projection",2,"Attributes one's own feelings to others"],["Splitting",2,"All good or all bad"],["Regression",2,"Returns to an earlier developmental stage"]]},{"id":"clusters","type":"sort","ch":14,"page":"401, 405–408","emoji":"🧩","title":"Personality disorder clusters","prompt":"Drag each personality disorder into its cluster.","buckets":[["🅰️","Cluster A · odd"],["🅱️","Cluster B · dramatic"],["©️","Cluster C · anxious"]],"items":[["Paranoid",0,"Pervasive distrust"],["Schizoid",0,"Detached; doesn't want relationships"],["Schizotypal",0,"Odd beliefs, magical thinking"],["Antisocial",1,"Age 18+, conduct disorder before 15"],["Borderline",1,"Instability, fear of abandonment"],["Histrionic",1,"Attention-seeking"],["Narcissistic",1,"Grandiose, needs admiration"],["Avoidant",2,"Wants relationships, fears rejection"],["Dependent",2,"Needs others to take responsibility"],["Obsessive-compulsive PD",2,"Perfectionism, rigidity (not OCD)"]]},{"id":"symptoms","type":"sort","ch":11,"page":"300","emoji":"➕","title":"Positive vs. negative symptoms","prompt":"Sort the schizophrenia symptoms.","buckets":[["➕","Positive"],["➖","Negative"]],"items":[["Hallucinations",0,"Mesolimbic dopamine excess"],["Delusions",0,"Fixed false beliefs"],["Disorganized speech",0,"Loose associations"],["Hostility",0,"An excess or distortion"],["Alogia",1,"Poverty of speech"],["Avolition",1,"Lack of motivation"],["Anhedonia",1,"Loss of pleasure"],["Flat affect",1,"Mesocortical dopamine deficit"],["Asociality",1,"Social withdrawal"]]},{"id":"nt-sites","type":"sort","ch":5,"page":"83, 85–86","emoji":"🏭","title":"Where neurotransmitters are made","prompt":"Match each neurotransmitter to where it is produced.","buckets":[["🎢","Dopamine"],["⚡","Norepinephrine"],["😊","Serotonin"],["🧠","Acetylcholine"]],"items":[["VTA & substantia nigra",0,"Midbrain · from tyrosine"],["Locus coeruleus",1,"Pons · from tyrosine"],["Raphe nuclei",2,"Brainstem · from tryptophan"],["Basal nucleus of Meynert",3,"From choline · low in Alzheimer disease"]]},{"id":"brain","type":"sort","ch":5,"page":"81–84","emoji":"🗺️","title":"Brain regions and their jobs","prompt":"Match each brain region to its main job.","buckets":[["🧭","Frontal lobe"],["👂","Temporal lobe"],["✋","Parietal lobe"],["👁️","Occipital lobe"],["⚖️","Cerebellum"],["📼","Hippocampus"],["😨","Amygdala"]],"items":[["Executive function, Broca's area",0,"Damage → personality change, disinhibition"],["Wernicke's area, hearing",1,"Damage → receptive aphasia, hallucinations"],["Sensory processing, reading/writing",2,"Damage → agnosia"],["Vision",3,"Damage → visual field defects"],["Balance & coordination",4,"Damage → ataxia; Romberg test"],["Forms long-term memories",5,"Short-term → long-term"],["Fear & emotional memory",6,"Links smell with emotion"]]},{"id":"family","type":"sort","ch":8,"page":"160–162","emoji":"👨‍👩‍👧","title":"Family therapy approaches","prompt":"Match each family therapy approach to its signature idea.","buckets":[["🧭","Bowen (family systems)"],["🏗️","Minuchin (structural)"],["♟️","Haley (strategic)"],["🌞","Satir (experiential)"],["✨","Solution-focused"]],"items":[["Differentiation of self, triangles",0,"Genogram, multigenerational patterns"],["Boundaries, subsystems, hierarchy",1,"Restructure the family organization"],["Paradoxical directives",2,"Plus reframing and straightforward directives"],["Authentic communication, self-worth",3,"Growth over symptom relief"],["The miracle question",4,"Plus exception-finding and scaling questions"]]},{"id":"prevention","type":"sort","ch":6,"page":"129–130","emoji":"🛡️","title":"Levels of prevention","prompt":"Sort each program by level of prevention.","buckets":[["🌱","Primary"],["🔎","Secondary"],["🏗️","Tertiary"]],"items":[["Stress management class",0,"Prevents new cases (incidence)"],["Smoking prevention in schools",0,"Before illness starts"],["Depression screening",1,"Early detection (prevalence)"],["Crisis hotline",1,"Prompt early treatment"],["Day treatment program",2,"Reduces disability"],["Social skills training",2,"Rehabilitation"]]},{"id":"ethics","type":"sort","ch":2,"page":"18–20","emoji":"⚖️","title":"Ethical principles in action","prompt":"Match each action to the ethical principle it shows.","buckets":[["🗽","Autonomy"],["💚","Beneficence"],["🩹","Nonmaleficence"],["⚖️","Justice"],["🤝","Fidelity"],["🗣️","Veracity"]],"items":[["Honoring a capable client's refusal",0,"The right to choose"],["Acting to promote well-being",1,"Doing good"],["Avoiding a risky drug combination",2,"Do no harm"],["Fair access to care for everyone",3,"Fairness"],["Following through on a promise",4,"Loyalty, keeping commitments"],["Disclosing a medication error",5,"Telling the truth"]]}];
+const DK='pmhnp_drills', LDK='pmhnp-drills-v1';
+const PRAISE=['Nice! 🎉','Great job! ⭐','Nailed it! 💪','Correct! 🧠','Perfect! ✨','You got it! 🙌'];
+let dstat=drills.map(()=>0), soundOn=true, P=null, drag=null, eatClick=false;
+function loadDrills(){
+  const m=(getCookie(DK)||lsGet(LDK)||'').match(/^d1\.([0-2]*)\.([01])$/);
+  if(m){[...m[1]].slice(0,drills.length).forEach((c,k)=>{dstat[k]=+c});soundOn=m[2]==='1'}
+}
+function saveDrills(){const v='d1.'+dstat.join('')+'.'+(soundOn?1:0);setCookie(DK,v);lsSet(LDK,v)}
+
+/* Sound effects are synthesized with Web Audio, so there are no audio files to load. */
+let actx=null;
+function ac(){if(!soundOn)return null;try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume()}catch(e){return null}return actx}
+function tone(f,at,dur,type,vol,f2){
+  const a=ac();if(!a)return;
+  const t=a.currentTime+at,o=a.createOscillator(),g=a.createGain();
+  o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol||.12,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+dur+.05);
+}
+const sfx={
+  pick:()=>tone(540,0,.07,'triangle',.07,720),
+  drop:()=>tone(880,0,.09,'triangle',.09,640),
+  back:()=>tone(520,0,.09,'triangle',.06,340),
+  correct:()=>{tone(784,0,.15,'sine',.15);tone(1175,.11,.32,'sine',.15)},
+  wrong:()=>{tone(330,0,.16,'square',.045,262);tone(247,.14,.3,'square',.045,196)},
+  win:()=>[523,659,784,1047,1319].forEach((f,k)=>tone(f,k*.09,.34,'sine',.12))
+};
+/* iOS only lets audio start inside a user gesture, so unlock it on the first tap. */
+function unlockAudio(){
+  const a=ac();if(!a)return;
+  try{const s=a.createBufferSource();s.buffer=a.createBuffer(1,1,22050);s.connect(a.destination);s.start(0)}catch(e){}
+  if(a.state==='running'){document.removeEventListener('touchend',unlockAudio);document.removeEventListener('click',unlockAudio)}
+}
+document.addEventListener('touchend',unlockAudio,{passive:true});
+document.addEventListener('click',unlockAudio);
+
+function showTab(t){
+  const on=t==='drills';
+  $('cardsView').hidden=on;$('drillsView').hidden=!on;
+  $('tabCards').setAttribute('aria-selected',String(!on));$('tabDrills').setAttribute('aria-selected',String(on));
+  if(on&&!P)renderMenu();
+  const h=on?'#drills':'';if(location.hash!==h)history.replaceState(null,'',location.pathname+location.search+h);
+}
+$('tabCards').onclick=()=>showTab('cards');
+$('tabDrills').onclick=()=>showTab('drills');
+
+function drillGroup(d){return d.layout==='timeline'?'timeline':d.type}
+function renderMenu(){
+  P=null;document.body.classList.remove('playing');$('dmenu').hidden=false;$('dplayer').hidden=true;
+  const solved=dstat.filter(s=>s===1).length;
+  $('dsolved').textContent=`${solved} of ${drills.length} drills solved`;$('dbar').style.width=(100*solved/drills.length)+'%';
+  $('dnext').textContent=solved===drills.length?'🔁 Practice again from the top':dstat.some(s=>s)?'▶ Next unsolved drill':'▶ Start the first drill';
+  const frag=document.createDocumentFragment();
+  for(const [type,title] of [['order','🪜 Put in order'],['timeline','⏱️ Timelines: look-alike disorders'],['pick','✅ Pick the right ones'],['sort','🗂️ Sort & match']]){
+    const g=document.createElement('section');g.className='dgroup';
+    const h=document.createElement('h2');h.textContent=title;
+    const list=document.createElement('div');list.className='dlist';
+    drills.forEach((d,k)=>{
+      if(drillGroup(d)!==type)return;
+      const b=document.createElement('button');b.type='button';b.className='ditem'+(dstat[k]===1?' solved':dstat[k]===2?' tried':'');
+      const e=document.createElement('span');e.className='e';e.textContent=d.emoji;
+      const t=document.createElement('b');t.textContent=d.title;
+      const s=document.createElement('small');s.textContent=`Ch ${d.ch} · `+(d.type==='order'?`${d.items.length} steps`:`${d.items.length} tiles`);
+      const st=document.createElement('span');st.className='st';st.textContent=dstat[k]===1?'✓':dstat[k]===2?'↻':'';
+      b.setAttribute('aria-label',`${d.title}: ${dstat[k]===1?'solved':dstat[k]===2?'not solved yet':'new'}`);
+      b.append(e,t,s,st);b.onclick=()=>startDrill(k);list.append(b);
+    });
+    g.append(h,list);frag.append(g);
+  }
+  $('dgroups').replaceChildren(frag);
+}
+$('dnext').onclick=()=>{const k=dstat.findIndex(s=>s!==1);startDrill(k<0?0:k)};
+
+function shuffledIdx(n){
+  let a;
+  do{a=[...Array(n).keys()];for(let j=n-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[a[j],a[r]]=[a[r],a[j]]}}
+  while(n>2&&a.every((v,x)=>v===x));
+  return a;
+}
+function startDrill(k){
+  const d=drills[k],n=d.items.length;
+  P={k,d,bank:shuffledIdx(n),slots:Array(n).fill(-1),place:Array(n).fill(-1),sel:-1,checked:false,shown:false,res:null,pop:-1};
+  $('dmenu').hidden=true;$('dplayer').hidden=false;document.body.classList.add('playing');
+  $('pmeta').textContent=`Ch ${d.ch} · ${chapters[d.ch]} · p. ${d.page}`;
+  $('ptitle').textContent=`${d.emoji} ${d.title}`;
+  $('pprompt').textContent=d.prompt+(d.type==='pick'?' Or tap a tile to drop it in the box.':d.layout==='timeline'?' Or tap a time frame, then the disorder.':d.type==='sort'?' Or tap a tile, then its group.':' Tap tiles in order, or drag them onto the steps.');
+  renderPlayer();window.scrollTo(0,0);
+}
+function allPlaced(){return P.d.type==='pick'?P.place.some(b=>b>=0):P.d.type==='order'?P.slots.every(s=>s>=0):P.place.every(b=>b>=0)}
+function mkTile(it){
+  const x=P.d.items[it],b=document.createElement('button');
+  b.type='button';b.className='tile';b.dataset.item=it;
+  const l=document.createElement('span');l.textContent=x[0];
+  const dd=document.createElement('span');dd.className='d';dd.textContent=P.d.type==='order'?x[1]:P.d.type==='pick'&&!x[1]?(x[3]==='subtle'?'🕵️ Sneaky: ':'🙃 Clearly not: ')+x[2]:x[2];
+  b.append(l,dd);
+  if(P.res){const ok=P.res[it];if(P.d.type==='pick'&&!x[1]&&P.place[it]<0)b.classList.add('out','show');else if(P.shown)b.classList.add(ok?'ok':'ans','show');else if(ok)b.classList.add('ok','show');else if(P.checked)b.classList.add('bad')}
+  if(P.sel===it)b.classList.add('sel');
+  if(P.pop===it)b.classList.add('pop');
+  return b;
+}
+function renderPlayer(){
+  const d=P.d,n=d.items.length,board=$('board');board.replaceChildren();
+  $('pbar').style.width=(100*dstat.filter(s=>s===1).length/drills.length)+'%';
+  $('dsound').textContent=soundOn?'🔊':'🔇';$('dsound').setAttribute('aria-label',soundOn?'Sound on. Tap to mute.':'Sound off. Tap to turn on.');
+  if(d.type==='order'){
+    const wrap=document.createElement('div');wrap.className='steps '+(d.layout==='stairs'?'stairs':'list');
+    wrap.style.setProperty('--rise',(d.layout==='stairs'?Math.min(16,Math.floor(120/Math.max(1,n-1))):0)+'px');
+    for(let s=0;s<n;s++){
+      const row=document.createElement('div');row.className='step';row.style.setProperty('--k',s);
+      const num=document.createElement('span');num.className='n';num.textContent=s+1;
+      const slot=document.createElement('div');slot.className='slot';slot.dataset.slot=s;
+      if(P.slots[s]>=0)slot.append(mkTile(P.slots[s]));else slot.setAttribute('aria-label',`Step ${s+1}, empty`);
+      row.append(num,slot);wrap.append(row);
+    }
+    board.append(wrap);
+  }else if(d.type==='pick'){
+    const b=document.createElement('div');b.className='bucket pickbox';b.dataset.bucket=0;
+    b.tabIndex=0;b.setAttribute('aria-label',`Box: ${d.target[1]}`);
+    const h=document.createElement('h3');h.textContent=`${d.target[0]} ${d.target[1]}`;
+    const drop=document.createElement('div');drop.className='drop';
+    P.place.forEach((pb,it)=>{if(pb===0)drop.append(mkTile(it))});
+    if(!P.place.some(pb=>pb===0)){const hint=document.createElement('p');hint.className='pickhint';hint.textContent='Drop the true ones here';drop.append(hint)}
+    b.append(h,drop);board.append(b);
+  }else{
+    const tl=d.layout==='timeline',solvedView=!!(P.res&&(P.shown||P.res.every(Boolean)));
+    const wrap=document.createElement('div');wrap.className='buckets'+(tl?' tl':'');
+    d.buckets.forEach(([em,name,bar],bk)=>{
+      const b=document.createElement('div');b.className='bucket'+(P.sel>=0?' target':'');b.dataset.bucket=bk;
+      b.tabIndex=0;b.setAttribute('aria-label',`Group: ${name}`);
+      const h=document.createElement('h3');h.textContent=`${em} ${name}`;
+      const drop=document.createElement('div');drop.className='drop';
+      P.place.forEach((pb,it)=>{if(pb===bk)drop.append(mkTile(it))});
+      b.append(h,drop);
+      if(tl){
+        /* Timeline rows: a shared axis, with each disorder's window drawn once the drill is solved. */
+        const tr=document.createElement('div');tr.className='tltrack';
+        for(const [pct] of d.axis){const tk=document.createElement('u');tk.style.left=pct+'%';tr.append(tk)}
+        if(solvedView&&bar){const fill=document.createElement('i');fill.style.left=bar[0]+'%';fill.style.width=Math.max(2,bar[1]-bar[0])+'%';fill.style.animationDelay=(bk*0.12)+'s';tr.append(fill)}
+        b.append(tr);
+      }
+      wrap.append(b);
+    });
+    board.append(wrap);
+    if(tl){
+      const ax=document.createElement('div');ax.className='axis';ax.setAttribute('aria-hidden','true');
+      for(const [pct,label] of d.axis){const sp=document.createElement('span');sp.style.left=pct+'%';sp.textContent=label;if(pct<=0)sp.className='first';else if(pct>=100)sp.className='last';ax.append(sp)}
+      board.append(ax);
+      if(!solvedView){const g=document.createElement('p');g.className='ground';g.textContent='The time bars fill in once you get it right.';board.append(g)}
+    }
+  }
+  const bank=$('bank');bank.replaceChildren();bank.className='bank'+(d.type==='pick'?' pick':'');
+  for(const it of P.bank){
+    const t=mkTile(it),placed=d.type==='order'?P.slots.includes(it):P.place[it]>=0;
+    if(placed){t.classList.add('used');t.tabIndex=-1;t.setAttribute('aria-hidden','true')}
+    bank.append(t);
+  }
+  bank.hidden=P.checked&&d.type!=='pick';
+  P.pop=-1;
+  renderBar();
+}
+function btn(label,cls,fn){const b=document.createElement('button');b.type='button';b.className='duo'+(cls?' '+cls:'');b.textContent=label;b.onclick=fn;return b}
+function renderBar(){
+  const fb=$('fb'),bt=$('fbtns');bt.replaceChildren();
+  if(!P.checked){fb.className='fb';const c=btn('Check','',check);c.disabled=!allPlaced();bt.append(c);return}
+  const n=P.d.items.length,right=P.res.filter(Boolean).length;
+  if(P.shown){fb.className='fb show info';$('fbTitle').textContent='Here’s the answer';$('fbText').textContent='Blue tiles were the ones to fix. Read the notes, then come back to this drill later.';bt.append(btn('Continue','',nextDrill))}
+  else if(right===n){fb.className='fb show ok';$('fbTitle').textContent=PRAISE[Math.floor(Math.random()*PRAISE.length)];$('fbText').textContent=P.d.type==='pick'?`You found all ${P.d.items.filter(x=>x[1]).length} and left out both impostors.`:`All ${n} correct. Each tile now shows a quick note.`;bt.append(btn('Continue','',nextDrill))}
+  else{fb.className='fb show bad';$('fbTitle').textContent='Not quite';$('fbText').textContent=`${right} of ${n} are right (shown in green). Try again or see the answer.`;bt.append(btn('Try again','red',retry),btn('Show answer','plain',showAnswer))}
+}
+function check(){
+  if(!P||!allPlaced())return;
+  const d=P.d;
+  P.res=d.items.map((x,it)=>d.type==='pick'?(P.place[it]===0)===(x[1]===1):d.type==='order'?P.slots[it]===it:P.place[it]===x[1]);
+  P.checked=true;P.sel=-1;
+  if(P.res.every(Boolean)){
+    const first=dstat[P.k]!==1;dstat[P.k]=1;
+    if(first&&dstat.every(s=>s===1)){sfx.win();setTimeout(()=>toast('🏆 Every drill solved!'),400)}else sfx.correct();
+  }else{if(dstat[P.k]!==1)dstat[P.k]=2;sfx.wrong()}
+  saveDrills();renderPlayer();
+}
+function retry(){
+  const d=P.d;
+  d.items.forEach((x,it)=>{if(P.res[it])return;if(d.type==='order'){const s=P.slots.indexOf(it);if(s>=0)P.slots[s]=-1}else P.place[it]=-1});
+  P.checked=false;P.res=null;sfx.back();renderPlayer();
+}
+function showAnswer(){
+  const d=P.d;
+  if(d.type==='order')P.slots=d.items.map((x,it)=>it);else P.place=d.items.map(x=>d.type==='pick'?(x[1]?0:-1):x[1]);
+  P.shown=true;sfx.drop();renderPlayer();
+}
+function nextDrill(){if(P.k+1<drills.length)startDrill(P.k+1);else{renderMenu();window.scrollTo(0,0);toast('That was the last drill!')}}
+$('dclose').onclick=()=>{renderMenu();window.scrollTo(0,0)};
+$('dsound').onclick=()=>{soundOn=!soundOn;saveDrills();renderPlayer();if(soundOn)sfx.drop()};
+
+function tapTile(it){
+  if(!P||P.checked)return;
+  const d=P.d;
+  if(d.type==='order'){
+    const s=P.slots.indexOf(it);
+    if(s>=0){P.slots[s]=-1;sfx.back()}
+    else{const e=P.slots.indexOf(-1);if(e<0)return;P.slots[e]=it;P.pop=it;sfx.drop()}
+  }else if(d.type==='pick'){
+    if(P.place[it]>=0){P.place[it]=-1;sfx.back()}else{P.place[it]=0;P.pop=it;sfx.drop()}
+  }else{
+    if(P.place[it]>=0){P.place[it]=-1;P.sel=-1;sfx.back()}
+    else{P.sel=P.sel===it?-1:it;sfx.pick()}
+  }
+  renderPlayer();
+}
+function dropTile(it,zone){
+  if(!P||P.checked)return;
+  const d=P.d;
+  if(zone&&d.type==='order'){
+    if(zone.classList.contains('slot')){
+      const to=+zone.dataset.slot,from=P.slots.indexOf(it);
+      if(from!==to){const occ=P.slots[to];if(from>=0)P.slots[from]=occ;P.slots[to]=it;P.pop=it;sfx.drop()}
+    }else if(zone.classList.contains('bank')){const from=P.slots.indexOf(it);if(from>=0){P.slots[from]=-1;sfx.back()}}
+  }else if(zone){
+    if(zone.classList.contains('bucket')){P.place[it]=+zone.dataset.bucket;P.sel=-1;P.pop=it;sfx.drop()}
+    else if(zone.classList.contains('bank')&&P.place[it]>=0){P.place[it]=-1;sfx.back()}
+  }
+  renderPlayer();
+}
+/* Pointer Events cover touch, mouse and pen: a short press is a tap, a move of 7px or more starts a drag. */
+const dp=$('dplayer');
+dp.addEventListener('pointerdown',e=>{
+  const t=e.target.closest('.tile');
+  if(!t||!P||P.checked||t.classList.contains('used')||e.button>0)return;
+  const r=t.getBoundingClientRect();
+  drag={it:+t.dataset.item,el:t,x0:e.clientX,y0:e.clientY,dx:e.clientX-r.left,dy:e.clientY-r.top,w:r.width,moved:false,ghost:null,over:null,pid:e.pointerId};
+});
+document.addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.pid)return;
+  if(!drag.moved){
+    if(Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)<7)return;
+    drag.moved=true;
+    const g=drag.el.cloneNode(true);g.classList.add('drag');g.classList.remove('sel','pop');g.style.width=drag.w+'px';
+    document.body.append(g);drag.ghost=g;drag.el.classList.add('ghosting');sfx.pick();
+  }
+  e.preventDefault();
+  drag.ghost.style.transform=`translate(${e.clientX-drag.dx}px,${e.clientY-drag.dy}px) rotate(-2deg) scale(1.04)`;
+  const under=document.elementFromPoint(e.clientX,e.clientY);
+  const zone=under&&(under.closest('#dplayer .slot')||under.closest('#dplayer .bucket')||under.closest('#bank'));
+  if(zone!==drag.over){if(drag.over)drag.over.classList.remove('over');drag.over=zone;if(zone&&zone.id!=='bank')zone.classList.add('over')}
+  if(e.clientY<70)window.scrollBy(0,-10);else if(e.clientY>innerHeight-70)window.scrollBy(0,10);
+},{passive:false});
+function endDrag(e,cancel){
+  if(!drag||e.pointerId!==drag.pid)return;
+  const d=drag;drag=null;
+  if(d.ghost)d.ghost.remove();d.el.classList.remove('ghosting');if(d.over)d.over.classList.remove('over');
+  if(cancel){if(d.moved)renderPlayer();return}
+  eatClick=true;setTimeout(()=>{eatClick=false},350);
+  if(!d.moved)tapTile(d.it);else dropTile(d.it,d.over);
+}
+document.addEventListener('pointerup',e=>endDrag(e,false));
+document.addEventListener('pointercancel',e=>endDrag(e,true));
+/* Clicks: keyboard activation of tiles (detail 0) and tap-to-place into a group. */
+dp.addEventListener('click',e=>{
+  if(!P||eatClick)return;
+  const t=e.target.closest('.tile');
+  if(t){if(e.detail===0&&!t.classList.contains('used'))tapTile(+t.dataset.item);return}
+  const b=e.target.closest('.bucket');
+  if(b&&P.sel>=0&&!P.checked){P.place[P.sel]=+b.dataset.bucket;P.pop=P.sel;P.sel=-1;sfx.drop();renderPlayer()}
+});
+dp.addEventListener('keydown',e=>{
+  const b=e.target.closest('.bucket');
+  if(b&&e.target===b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();b.click()}
+});
+
 /* ---------- start ---------- */
 const counts={};for(const c of cards)counts[c.ch]=(counts[c.ch]||0)+1;
 for(const n of Object.keys(chapters).map(Number).sort((a,b)=>a-b)){const o=document.createElement('option');o.value=String(n);o.textContent=`Ch ${n} · ${chapters[n]} (${counts[n]||0})`;$('chapter').append(o)}
 load();
+loadDrills();
 rebuild(view.id);
+showTab(location.hash==='#drills'?'drills':'cards');
 </script>
 </body>
 </html>

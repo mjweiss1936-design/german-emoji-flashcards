@@ -47,6 +47,17 @@ Explained flashcards for the ANCC Psychiatric-Mental Health Nurse Practitioner (
 - Filter by deck (all, original, or new), study mode (missed, unreviewed, or known), and chapter; then shuffle or study in chapter order
 - Search every question and answer under **Browse & search**
 
+## 🧩 Drag & drop drills
+
+Open the **Drag & drop** tab for 50 Duolingo-style drills with sound effects. Tap tiles or drag them, then press **Check**.
+
+- **🪜 Put in order (14):** build Erikson's, Piaget's, Freud's, and Sullivan's stages as a staircase and stack Maslow's pyramid from the bottom. Also ordered: stages of change, Tuckman, Peplau, EBP steps, PDSA, EPS onset (4 hours, 4 days, 4 weeks, 4 months), alcohol withdrawal, the sleep cycle, and the clozapine ANC schedule.
+- **⏱️ Timelines (7):** look-alike disorders that differ by duration. Examples: brief psychotic disorder vs. schizophreniform vs. schizophrenia; hypomania vs. mania vs. a major depressive episode; acute stress disorder vs. PTSD vs. adjustment disorder; MDE vs. prolonged grief disorder. Solved timelines draw bars on a shared time axis.
+- **✅ Pick the right ones (11):** drag every true element of DBT, CBT, motivational interviewing, EMDR, trauma-informed care, and more into the box. Each set hides one sneaky distractor and one obviously wrong tile.
+- **🗂️ Sort & match (18):** monitoring labs by drug (lithium, valproate, carbamazepine, lamotrigine, clozapine, SGAs, TCAs), signature adverse effects, teratogens, DEA schedules, CYP inducers vs. inhibitors, serotonin syndrome vs. NMS, defense mechanisms, personality clusters, and more.
+
+After you check, every tile shows a short note, and drill results are saved alongside your flashcard progress. Sounds follow your iPhone's silent switch, and you can mute them with the speaker button.
+
 ## Studying on an iPhone
 
 - Tap the card to flip it. Swipe left or right for the next or previous card.
