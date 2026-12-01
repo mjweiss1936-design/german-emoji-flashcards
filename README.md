@@ -31,3 +31,27 @@ Your progress is saved in your browser, so you can close the page and continue l
 ## Use it offline
 
 The whole app is in one file. Download `index.html` and open it in any browser. Nothing needs to be installed.
+
+---
+
+# 🧠 PMHNP Board Review: 300 Flashcards
+
+Explained flashcards for the ANCC Psychiatric-Mental Health Nurse Practitioner (PMHNP-BC) exam, organized by the chapters of the *PMHNP Review and Resource Manual*, 5th ed. Each answer cites the manual's printed page numbers.
+
+**▶ Study here: https://mjweiss1936-design.github.io/german-emoji-flashcards/pmhnp/**
+
+## What's inside
+
+- **85 original cards** plus **215 new board-focused cards** across all 17 chapters
+- Heaviest coverage on the most-tested areas: antidepressants and mood stabilizers, antipsychotics and their side effects, anxiety and trauma, substance use, neurocognitive disorders, child and adolescent disorders, theory, ethics, and law
+- Filter by deck (all, original, or new), study mode (missed, unreviewed, or known), and chapter; then shuffle or study in chapter order
+- Search every question and answer under **Browse & search**
+
+## Studying on an iPhone
+
+- Tap the card to flip it. Swipe left or right for the next or previous card.
+- **✓ Got it** and **✕ Review again** save your rating. Your progress is kept in a cookie on the device (with a browser-storage copy).
+- **Clear saved progress** deletes the cookie and starts fresh.
+- Safari can erase site data after about a week without a visit. Add the page to your Home Screen (Share → Add to Home Screen) and use **Copy backup code** now and then. **Restore from code** brings your progress back on any device.
+
+*Cards are original study prompts written from the manual's content, not reproductions of it, and they are not a prediction of exam questions. Clinical guidance and regulations change, so verify anything you apply in practice.*
