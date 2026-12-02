@@ -45,12 +45,24 @@ Explained flashcards for the ANCC Psychiatric-Mental Health Nurse Practitioner (
 - **85 original cards** plus **215 new board-focused cards** across all 17 chapters
 - A **Women's health appendix** with 28 cards on PMDD, preconception and perinatal care, postpartum disorders, lactation, and menopause. This appendix is not from the manual.
 - Heaviest coverage on the most-tested areas: antidepressants and mood stabilizers, antipsychotics and their side effects, anxiety and trauma, substance use, neurocognitive disorders, child and adolescent disorders, theory, ethics, and law
-- Filter by deck (all, original, or new), study mode (missed, unreviewed, or known), and chapter; then shuffle or study in chapter order
-- Search every question and answer under **Browse & search**
+- Filter by deck (all, original, or new), study mode (new, missed, learned, or memorized), and chapter; then shuffle or study in chapter order
+- Search every question, answer, and key phrase under **Browse & search**
+
+## 📖 Study → ❓ Quiz → 🗣️ Say it
+
+Every card has three steps:
+
+1. **Study.** The card's **key phrase** (3 or 4 words) sits in ovals at the top. The answer is laid out as bullets, with the key words highlighted and numbers in bold. 189 cards also have a visual: stage ladders, timelines, lab ranges, side-by-side comparisons, mnemonic letters, cycles, and brain-wave sketches. They follow your phone's light or dark mode.
+2. **Quiz.** One question with 3 answers. Get it right and the card counts as **✓ learned**. A wrong answer marks it **✕ missed** and shows the right one.
+3. **Say it.** The ovals go blank. Say the key phrase out loud from memory. Tap the 🎤 and the page listens and fills in each word it hears, or press **Reveal** and check yourself. Saying it counts the card as **★ memorized**. **First letters** gives a hint.
+
+Cards you've already learned or memorized open on the quiz, so reviews test you before you reread.
 
 ## 🧩 Drag & drop drills
 
-Use the ☰ menu to open **Drag & drop**: 55 Duolingo-style drills with sound effects. Tap tiles or drag them, then press **Check**.
+Use the ☰ menu to open a drill set: **55 board drills**, **15 neuroscience drills**, and **47 pharmacology drills** (117 in all), Duolingo-style with sound effects. Each drill starts with a short lesson. Tap tiles or drag them, then press **Check**.
+
+The pharmacology set covers PK vs. PD interactions, CYP pathways, pharmacogenomics, receptor side effects, ion channels, anxiolytics, benzodiazepines, MAOI combinations, drugs that lower sodium, discontinuation risk, TCAs, the OCD treatment ladder, antipsychotic identification, dopamine pathways, D2 occupancy, long-acting injectables, rating scales, catatonia, withdrawal danger and next steps, opioid receptors, MOUD, AUD medications, pediatric approval ages, eating disorder medications and labs, dementia drugs, fetal risk, ADHD, and clozapine.
 
 - **🪜 Put in order (14):** build Erikson's, Piaget's, Freud's, and Sullivan's stages as a staircase and stack Maslow's pyramid from the bottom. Also ordered: stages of change, Tuckman, Peplau, EBP steps, PDSA, EPS onset (4 hours, 4 days, 4 weeks, 4 months), alcohol withdrawal, the sleep cycle, and the clozapine ANC schedule.
 - **⏱️ Timelines (9):** look-alike disorders that differ by duration. Examples: brief psychotic disorder vs. schizophreniform vs. schizophrenia; hypomania vs. mania vs. a major depressive episode; acute stress disorder vs. PTSD vs. adjustment disorder; MDE vs. prolonged grief disorder; PMDD across the cycle; postpartum blues vs. psychosis vs. thyroiditis. Solved timelines draw bars on a shared time axis.
@@ -61,8 +73,9 @@ After you check, every tile shows a short note, and drill results are saved alon
 
 ## Studying on an iPhone
 
-- Tap the card to flip it. Swipe left or right for the next or previous card.
-- **✓ Got it** and **✕ Review again** save your rating. Your progress is kept in a cookie on the device (with a browser-storage copy).
+- The middle button moves you through each step (Quiz me → Say it → Next card). Swipe left or right for the next or previous card.
+- The microphone uses Safari's speech recognition, so iOS asks once for microphone and speech permission. If it isn't available (for example in some Home Screen web apps), say the phrase aloud and use **Reveal**.
+- Quiz results and memorized cards are saved as you go. Your progress is kept in a cookie on the device (with a browser-storage copy). Older backup codes still restore; cards you had marked “known” come back as learned.
 - **Clear saved progress** deletes the cookie and starts fresh.
 - Safari can erase site data after about a week without a visit. Add the page to your Home Screen (Share → Add to Home Screen) and use **Copy backup code** now and then. **Restore from code** brings your progress back on any device.
 
