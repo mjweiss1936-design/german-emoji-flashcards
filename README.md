@@ -34,7 +34,7 @@ The whole app is in one file. Download `index.html` and open it in any browser. 
 
 ---
 
-# 🧠 PMHNP Board Review: 328 Flashcards
+# 🧠 PMHNP Board Review: 401 Flashcards
 
 Explained flashcards for the ANCC Psychiatric-Mental Health Nurse Practitioner (PMHNP-BC) exam, organized by the chapters of the *PMHNP Review and Resource Manual*, 5th ed. Each answer cites the manual's printed page numbers.
 
@@ -43,6 +43,7 @@ Explained flashcards for the ANCC Psychiatric-Mental Health Nurse Practitioner (
 ## What's inside
 
 - **85 original cards** plus **215 new board-focused cards** across all 17 chapters
+- **One topic per card.** Cards that used to compare “X vs. Y” are split into one card per item (130 cards from 57), each with a **🔀 Don't mix up with** button that jumps to its sibling
 - A **Women's health appendix** with 28 cards on PMDD, preconception and perinatal care, postpartum disorders, lactation, and menopause. This appendix is not from the manual.
 - Heaviest coverage on the most-tested areas: antidepressants and mood stabilizers, antipsychotics and their side effects, anxiety and trauma, substance use, neurocognitive disorders, child and adolescent disorders, theory, ethics, and law
 - Filter by deck (all, original, or new), study mode (new, missed, learned, or memorized), and chapter; then shuffle or study in chapter order
@@ -52,7 +53,7 @@ Explained flashcards for the ANCC Psychiatric-Mental Health Nurse Practitioner (
 
 Every card has three steps:
 
-1. **Study.** The card's **key phrase** (3 or 4 words) sits in ovals at the top. The answer is laid out as bullets, with the key words highlighted and numbers in bold. 189 cards also have a visual: stage ladders, timelines, lab ranges, side-by-side comparisons, mnemonic letters, cycles, and brain-wave sketches. They follow your phone's light or dark mode.
+1. **Study.** The card's **key phrase** (3 or 4 words) sits in ovals at the top. The answer is laid out as bullets, with the key words highlighted and numbers in bold. 195 cards also have a visual: stage ladders, timelines, lab ranges, comparisons, mnemonic letters, cycles, and brain-wave sketches. Cards about a brain part show a **brain picture with that part highlighted** (side view for lobes, Broca's and Wernicke's areas, hippocampus, amygdala, and cerebellum; a midline view for the thalamus, hypothalamus, basal ganglia, brainstem nuclei, and dopamine pathways). They follow your phone's light or dark mode.
 2. **Quiz.** One question with 3 answers. Get it right and the card counts as **✓ learned**. A wrong answer marks it **✕ missed** and shows the right one.
 3. **Say it.** The ovals go blank. Say the key phrase out loud from memory. Tap the 🎤 and the page listens and fills in each word it hears, or press **Reveal** and check yourself. Saying it counts the card as **★ memorized**. **First letters** gives a hint.
 
