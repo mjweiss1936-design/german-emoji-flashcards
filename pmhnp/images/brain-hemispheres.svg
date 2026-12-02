@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="330" viewBox="0 0 600 330" role="img" aria-labelledby="title desc">
+  <title id="title">Clock drawing and spatial neglect</title>
+  <desc id="desc">Two clocks compare evenly spaced numbers with left-sided omissions and numbers crowded on the right. This pattern can suggest left spatial neglect.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #192f43; text-anchor: middle }
+    .heading { font-size: 24px; font-weight: 700 }
+    .label { font-size: 19px; font-weight: 700 }
+    .note { font-size: 17px; fill: #40596c }
+    .number { font-size: 15px; font-weight: 650; dominant-baseline: middle }
+    .face { fill: #fff; stroke: #486781; stroke-width: 2.5 }
+    .hands { fill: none; stroke: #2c5372; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round }
+  </style>
+  <rect width="600" height="330" rx="14" fill="#f6f9fc"/>
+  <text x="300" y="35" class="heading">Clock drawing and spatial neglect</text>
+  <circle cx="155" cy="144" r="78" class="face"/>
+  <circle cx="445" cy="144" r="78" class="face"/>
+  <path d="M445 66A78 78 0 0 0 445 222Z" fill="#fff0cd"/>
+  <path d="M445 66A78 78 0 0 0 445 222" fill="none" stroke="#486781" stroke-width="2.5"/>
+  <path d="M445 67V221" fill="none" stroke="#a18248" stroke-width="1.5" stroke-dasharray="4 5"/>
+  <g class="number">
+    <text x="155" y="82">12</text><text x="186" y="90">1</text><text x="209" y="113">2</text>
+    <text x="217" y="144">3</text><text x="209" y="175">4</text><text x="186" y="198">5</text>
+    <text x="155" y="206">6</text><text x="124" y="198">7</text><text x="101" y="175">8</text>
+    <text x="93" y="144">9</text><text x="101" y="113">10</text><text x="124" y="90">11</text>
+    <text x="462" y="83">12</text><text x="484" y="96">1</text><text x="501" y="111">2</text>
+    <text x="508" y="132">3</text><text x="509" y="150">4</text><text x="505" y="169">5</text>
+    <text x="495" y="187">6</text><text x="480" y="201">7</text><text x="461" y="208">8</text>
+  </g>
+  <path d="M130 118L155 144L192 121M470 113L445 144L477 150" class="hands"/>
+  <circle cx="155" cy="144" r="3.5" fill="#2c5372"/>
+  <circle cx="445" cy="144" r="3.5" fill="#2c5372"/>
+  <text x="155" y="253" class="label">Even spacing</text>
+  <text x="445" y="253" class="label">Left space omitted</text>
+  <text x="300" y="290" class="note">Rightward crowding can suggest left spatial neglect.</text>
+  <text x="300" y="313" class="note">Look for it on other tasks, such as scanning a meal plate.</text>
+</svg>
