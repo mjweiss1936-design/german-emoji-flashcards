@@ -289,9 +289,13 @@ header.top{display:flex;align-items:flex-start;justify-content:space-between;gap
 .rhd span{font-size:12px;color:var(--muted)}
 .rl{margin-top:5px;font-size:13px;line-height:1.4}
 .rk{display:inline-block;font:800 11px/1.5 var(--round);letter-spacing:.02em;border-radius:6px;padding:0 6px;margin-right:2px}
-.rl.up .rk{color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent)}
-.rl.dn .rk{color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
-.rfx{color:var(--muted);margin-top:1px}
+.rl.up .rk{color:var(--accent);background:var(--soft)}
+.rl.dn .rk{color:var(--new);background:color-mix(in srgb,var(--new) 14%,transparent)}
+.rfx{margin:3px 0 0 4px;padding-left:8px;border-left:3px solid var(--line)}
+.rt{font:800 11px/1.5 var(--round);letter-spacing:.02em;margin-right:2px}
+.rfx.fxg{border-color:var(--good)}.rfx.fxg .rt{color:var(--good)}
+.rfx.fxb{border-color:var(--bad)}.rfx.fxb .rt{color:var(--bad)}
+.rfx.fxw{color:var(--muted)}
 .preprefs{padding-top:6px;font-size:12px;color:var(--muted)}
 .preprefs a{color:var(--accent)}
 .prepdiagram{margin:4px 0 10px}
@@ -2304,47 +2308,50 @@ const lithiumLabel=labelReference('Lithium','57faf0b0-4380-4bbf-8de7-c3f9d74fc41
 const bipolarGuide=['VA/DoD · Bipolar disorder','https://www.healthquality.va.gov/guidelines/mh/bd/'];
 const depressionGuide=['VA/DoD · Major depressive disorder','https://www.healthquality.va.gov/guidelines/MH/mdd/'];
 
+/* Receptor maps for the lessons. Each row: receptor, nickname, then what turns it on (▲) and what blocks it (▼),
+   each as [drugs, ✅ benefit (why the drug is given), ⚠️ side effect, 💡 why]; null leaves a part out. */
+const GB=' ✅ marks the benefit a drug is given for; ⚠️ marks a side effect.';
 /* Dopamine: one receptor (D2) does most of the work; the map is laid out by pathway. */
-const DOPA_CUE='Nearly everything is D2. Blocking D2 treats psychosis and nausea but brings EPS and high prolactin. Turning D2 partly on (aripiprazole) keeps prolactin low. Turning D2 and D3 fully on (pramipexole) helps Parkinson disease and restless legs but can cause gambling.';
+const DOPA_CUE='Nearly everything is D2. Blocking D2 treats psychosis and nausea but brings EPS and high prolactin. Turning D2 partly on (aripiprazole) keeps prolactin low. Turning D2 and D3 fully on (pramipexole) helps Parkinson disease and restless legs but can cause gambling.'+GB;
 const DOPA_MAP={rmap:[
-  ['D2 · mesolimbic','psychosis',['stimulants, cocaine, levodopa','Hallucinations and paranoia.'],['every antipsychotic','Hallucinations and delusions ease.']],
-  ['D2 · nigrostriatal','movement',['levodopa, pramipexole, ropinirole','Parkinson symptoms improve.'],['haloperidol, risperidone, metoclopramide','EPS: dystonia, parkinsonism, akathisia; months later, tardive dyskinesia. Quetiapine and clozapine let go fast, so they spare it.']],
-  ['D2 · tuberoinfundibular','prolactin brake',null,['risperidone, paliperidone, haloperidol','Prolactin rises: breast milk leakage, missed periods, sexual dysfunction, gynecomastia. Adding or switching to aripiprazole can bring it down.']],
-  ['D2 · mesocortical','drive and focus',null,['strong D2 blockers','Apathy, flat affect and poor focus can worsen (negative and cognitive symptoms).']],
-  ['D2 · vomiting center','nausea',null,['metoclopramide, prochlorperazine, haloperidol','Nausea stops, with the same EPS and TD risk.']],
-  ['D2 partial agonists','half on',['aripiprazole, brexpiprazole, cariprazine','Psychosis calms with less EPS and low prolactin. Akathisia is common.'],null],
-  ['D3','reward and mood',['pramipexole, ropinirole; cariprazine (partial, prefers D3)','Pramipexole and ropinirole: restless legs and Parkinson relief, but gambling, shopping and sleep attacks. Cariprazine may help negative symptoms.'],null],
+  ['D2 · mesolimbic','psychosis',['stimulants, cocaine, levodopa',null,'Hallucinations and paranoia.',null],['every antipsychotic','Hallucinations and delusions ease.',null,null]],
+  ['D2 · nigrostriatal','movement',['levodopa, pramipexole, ropinirole','Parkinson symptoms improve.',null,null],['haloperidol, risperidone, metoclopramide',null,'EPS: dystonia, parkinsonism, akathisia; months later, tardive dyskinesia.','Quetiapine and clozapine let go of D2 fast, so they spare this pathway.']],
+  ['D2 · tuberoinfundibular','prolactin brake',null,['risperidone, paliperidone, haloperidol',null,'Prolactin rises: breast milk leakage, missed periods, sexual dysfunction, gynecomastia.','Adding or switching to aripiprazole can bring prolactin back down.']],
+  ['D2 · mesocortical','drive and focus',null,['strong D2 blockers',null,'Apathy, flat affect and poor focus can worsen (negative and cognitive symptoms).',null]],
+  ['D2 · vomiting center','nausea',null,['metoclopramide, prochlorperazine, haloperidol','Nausea stops.','The same EPS and tardive dyskinesia risk.',null]],
+  ['D2 partial agonists','half on',['aripiprazole, brexpiprazole, cariprazine','Psychosis calms with less EPS and low prolactin.','Akathisia (can’t sit still) is common.',null],null],
+  ['D3','reward and mood',['pramipexole, ropinirole; cariprazine (partial, prefers D3)','Restless legs and Parkinson relief (pramipexole, ropinirole); may help negative symptoms (cariprazine).','Compulsive gambling and shopping, sudden sleep attacks (pramipexole, ropinirole).',null],null],
 ]};
 
-/* Serotonin: one map shared by the three serotonin lessons. Each row: receptor, nickname, [▲ drugs, what you see], [▼ drugs, what you see]. */
-const SERO_CUE='1A calms (buspirone). 1B/1D stops migraine (triptans). 2A is sleep, sex, EPS and visions. 2C is appetite and jitters. 3 is nausea (ondansetron). 4 speeds the gut. ▲ means a drug turns the receptor on; ▼ means it blocks it.';
+/* Serotonin: one map shared by the three serotonin lessons. */
+const SERO_CUE='1A calms (buspirone). 1B/1D stops migraine (triptans). 2A is sleep, sex, EPS and visions. 2C is appetite and jitters. 3 is nausea (ondansetron). 4 speeds the gut. ▲ means a drug turns the receptor on; ▼ means it blocks it.'+GB;
 const SERO_MAP={rmap:[
-  ['SERT','the reuptake pump',null,['SSRIs, SNRIs, clomipramine, vilazodone, vortioxetine','More serotonin reaches every receptor below. That brings the early side effects first, then the benefit. Too much with other serotonergic drugs = serotonin syndrome.']],
-  ['5-HT1A','calm, slow start',['buspirone, vilazodone, vortioxetine; aripiprazole, brexpiprazole, cariprazine (partial)','Less anxiety and depression. Autoreceptors first brake serotonin firing, then adapt over 2–6 weeks: why SSRIs are slow.'],null],
-  ['5-HT1B/1D','migraine',['triptans (sumatriptan, rizatriptan)','The migraine stops. Chest, throat or jaw tightness and tingling. Avoid in coronary disease.'],null],
-  ['5-HT2A','sleep, sex, EPS, visions',['SSRIs and SNRIs (indirectly); LSD, psilocybin','Insomnia and sexual dysfunction; hallucinations with psychedelics.'],['atypical antipsychotics, pimavanserin, trazodone, mirtazapine, cyproheptadine','Fewer EPS, less prolactin rise, deeper sleep, less sexual dysfunction. Pimavanserin treats Parkinson psychosis; cyproheptadine treats serotonin syndrome.']],
-  ['5-HT2C','appetite and jitters',['SSRIs early (indirectly)','Jitteriness, anxiety, less appetite.'],['olanzapine, clozapine, quetiapine, mirtazapine; fluoxetine','More appetite and weight gain (with H1 blockade). Releases dopamine and norepinephrine in the prefrontal cortex, which may add energy.']],
-  ['5-HT3','nausea · the ion channel',['SSRIs early (indirectly)','Nausea, vomiting, loose stools; fades in 1–2 weeks.'],['ondansetron, granisetron, mirtazapine','Nausea stops. Ondansetron can cause constipation, headache and QTc prolongation.']],
-  ['5-HT4','gut speed',['prucalopride, metoclopramide; gut serotonin from SSRIs','Faster gut movement: treats constipation, adds to SSRI loose stools. Metoclopramide also blocks D2 (EPS, TD).'],null],
-  ['5-HT7','body clock',null,['lurasidone, vortioxetine','Thought to help mood, sleep-wake rhythm and thinking.']],
+  ['SERT','the reuptake pump',null,['SSRIs, SNRIs, clomipramine, vilazodone, vortioxetine','More serotonin, which over weeks treats depression, anxiety and OCD.','The extra serotonin also reaches the receptors below, causing the early side effects. With other serotonergic drugs: serotonin syndrome.',null]],
+  ['5-HT1A','calm, slow start',['buspirone, vilazodone, vortioxetine; aripiprazole, brexpiprazole, cariprazine (partial)','Less anxiety and depression.','Buspirone: dizziness, nausea, headache.','These autoreceptors first brake serotonin firing, then adapt over 2–6 weeks. That is why SSRIs are slow.'],null],
+  ['5-HT1B/1D','migraine',['triptans (sumatriptan, rizatriptan)','The migraine stops.','Chest, throat or jaw tightness and tingling. Avoid in coronary disease.',null],null],
+  ['5-HT2A','sleep, sex, EPS, visions',['SSRIs and SNRIs (indirectly); LSD, psilocybin',null,'Insomnia and sexual dysfunction on SSRIs; hallucinations with psychedelics.',null],['atypical antipsychotics, pimavanserin, trazodone, mirtazapine, cyproheptadine','Fewer EPS and less prolactin rise (atypicals); deeper sleep (trazodone, mirtazapine); Parkinson psychosis eases (pimavanserin); serotonin syndrome reverses (cyproheptadine).',null,null]],
+  ['5-HT2C','appetite and jitters',['SSRIs early (indirectly)',null,'Jitteriness, anxiety and less appetite in the first weeks.',null],['olanzapine, clozapine, quetiapine, mirtazapine; fluoxetine','May add energy and lift mood (fluoxetine, quetiapine).','More appetite and weight gain (olanzapine, clozapine, mirtazapine); H1 blockade adds to it.','Blocking 2C releases dopamine and norepinephrine in the prefrontal cortex.']],
+  ['5-HT3','nausea · the ion channel',['SSRIs early (indirectly)',null,'Nausea, vomiting, loose stools; fades in 1–2 weeks.',null],['ondansetron, granisetron, mirtazapine','Nausea stops; mirtazapine rarely causes nausea.','Ondansetron: constipation, headache, QTc prolongation.',null]],
+  ['5-HT4','gut speed',['prucalopride, metoclopramide; gut serotonin from SSRIs','Faster gut: treats constipation (prucalopride) and slow stomach emptying (metoclopramide).','Loose stools on SSRIs. Metoclopramide also blocks D2: EPS and tardive dyskinesia.',null],null],
+  ['5-HT7','body clock',null,['lurasidone, vortioxetine','Thought to help mood, sleep-wake rhythm and thinking.',null,null]],
 ]};
 
 addCaseDrills('stahl',[
   ['rx-serotonin','targets','Serotonin receptor map',SERO_CUE,[
-    ['Buspirone partially activates it to ease anxiety without sedation or dependence.','5-HT1A','Vilazodone, vortioxetine and aripiprazole also turn it on. Its autoreceptors are why SSRIs take 2–6 weeks to work.'],
-    ['Sumatriptan activates these to stop a migraine, which can cause chest tightness.','5-HT1B/1D','Triptans narrow head blood vessels and quiet pain nerves. Avoid them in coronary disease or uncontrolled hypertension.'],
-    ['Atypical antipsychotics block it, one reason they cause fewer EPS than haloperidol.','5-HT2A','Blocking it also deepens sleep (trazodone) and treats Parkinson psychosis (pimavanserin). An SSRI stimulates it (insomnia), and so does LSD (hallucinations).'],
-    ['Olanzapine blocks it, which adds to hunger and weight gain.','5-HT2C','Clozapine does the same, and H1 blockade adds to it. An SSRI stimulates it early on, causing jitters and lower appetite.'],
-    ['Ondansetron blocks it to stop nausea, the same receptor SSRIs stimulate in week one.','5-HT3','The only serotonin receptor that is an ion channel. Ondansetron can prolong QTc and cause constipation.'],
-    ['Prucalopride activates it to speed up the gut and treat constipation.','5-HT4','Extra gut serotonin on an SSRI adds to loose stools. Metoclopramide also blocks D2, so it can cause EPS and tardive dyskinesia.'],
+    ['Buspirone partially activates it to ✅ ease anxiety without sedation or dependence.','5-HT1A','Vilazodone, vortioxetine and aripiprazole also turn it on. 💡 Its autoreceptors are why SSRIs take 2–6 weeks to work.'],
+    ['Sumatriptan activates these to ✅ stop a migraine, but ⚠️ can cause chest tightness.','5-HT1B/1D','Triptans narrow head blood vessels and quiet pain nerves. ⚠️ Avoid them in coronary disease or uncontrolled hypertension.'],
+    ['Atypical antipsychotics block it, so ✅ they cause fewer EPS than haloperidol.','5-HT2A','✅ Blocking it also deepens sleep (trazodone) and treats Parkinson psychosis (pimavanserin). ⚠️ When an SSRI stimulates it: insomnia and sexual dysfunction.'],
+    ['Olanzapine blocks it, which ⚠️ adds to hunger and weight gain.','5-HT2C','⚠️ Clozapine and mirtazapine do the same, and H1 blockade adds to it. ⚠️ When an SSRI stimulates it early on: jitters and lower appetite.'],
+    ['Ondansetron blocks it to ✅ stop nausea; SSRIs stimulate it and ⚠️ cause nausea in week one.','5-HT3','The only serotonin receptor that is an ion channel. ⚠️ Ondansetron can prolong QTc and cause constipation.'],
+    ['Prucalopride activates it to ✅ speed up the gut and treat constipation.','5-HT4','⚠️ Extra gut serotonin on an SSRI adds to loose stools. Metoclopramide also activates it but blocks D2, so ⚠️ it can cause EPS and tardive dyskinesia.'],
   ],[['IUPHAR · Serotonin receptor classification','https://pmc.ncbi.nlm.nih.gov/articles/PMC7770494/'],stahlReference]],
   ['rx-dopamine','targets','Dopamine receptors at the bedside',DOPA_CUE,[
-    ['Haloperidol quiets hallucinations but leaves the patient stiff and tremulous.','Full D2 blocker','A tight, full D2 block treats psychosis but causes EPS and raises prolactin. Over months it can cause tardive dyskinesia.'],
-    ['Aripiprazole calms psychosis while prolactin stays low, but the patient can’t sit still.','D2 partial agonist','It turns D2 partly on: enough block for psychosis, enough signal to keep prolactin down. Akathisia is the common side effect.'],
-    ['Cariprazine binds this receptor even more tightly than D2, which may help negative symptoms.','D3','Cariprazine’s active metabolites last for weeks, so effects and side effects linger after a dose change.'],
-    ['Quetiapine and clozapine rarely cause EPS, so they are options for psychosis in Parkinson disease.','Loose, fast-off D2 binding','They let go of D2 quickly, so movement signals get through. Haloperidol and risperidone would worsen Parkinson symptoms.'],
-    ['Pramipexole for restless legs leads to compulsive gambling and shopping.','D2/D3 agonist','Ropinirole is similar. Both treat restless legs and Parkinson disease; ask about impulse-control problems, sudden sleepiness and hallucinations.'],
-    ['Metoclopramide and prochlorperazine stop nausea, but months of use can cause tardive dyskinesia.','D2 block in the vomiting center','The vomiting center sits outside the blood-brain barrier. Metoclopramide has a boxed warning for TD; avoid using it longer than 12 weeks.'],
+    ['Haloperidol ✅ quiets hallucinations but ⚠️ leaves the patient stiff and tremulous.','Full D2 blocker','A tight, full D2 block ✅ treats psychosis but ⚠️ causes EPS and raises prolactin. Over months it can cause tardive dyskinesia.'],
+    ['Aripiprazole ✅ calms psychosis while prolactin stays low, but ⚠️ the patient can’t sit still.','D2 partial agonist','It turns D2 partly on: enough block for psychosis, enough signal to keep prolactin down. ⚠️ Akathisia is the common side effect.'],
+    ['Cariprazine binds this receptor even more tightly than D2, which ✅ may help negative symptoms.','D3','Cariprazine’s active metabolites last for weeks, so effects and side effects linger after a dose change.'],
+    ['Quetiapine and clozapine ✅ rarely cause EPS, so they are options for psychosis in Parkinson disease.','Loose, fast-off D2 binding','They let go of D2 quickly, so movement signals get through. ⚠️ Haloperidol and risperidone would worsen Parkinson symptoms.'],
+    ['Pramipexole ✅ eases restless legs but ⚠️ can trigger compulsive gambling and shopping.','D2/D3 agonist','Ropinirole is similar. ✅ Both treat restless legs and Parkinson disease; ⚠️ ask about impulse-control problems, sudden sleepiness and hallucinations.'],
+    ['Metoclopramide and prochlorperazine ✅ stop nausea, but ⚠️ months of use can cause tardive dyskinesia.','D2 block in the vomiting center','The vomiting center sits outside the blood-brain barrier. ⚠️ Metoclopramide has a boxed warning for TD; avoid using it longer than 12 weeks.'],
   ],[stahlReference,['IUPHAR · Dopamine receptor classification','https://pmc.ncbi.nlm.nih.gov/articles/PMC4280963/']]],
   ['rx-adrenergic','targets','Adrenergic receptors at the bedside','Alpha-1 squeezes vessels. Alpha-2 reduces release. Beta-1 is the heart cue, and beta-2 is the airway cue.',[
     ['Prazosin blocks the receptor that supports vascular constriction when standing.','α1','α1 blockade can cause dizziness and orthostasis. The receptor generally signals through Gq.'],
@@ -2712,24 +2719,24 @@ addCaseDrills('diagnosis',[
 
 /* Added later, so they live at the end of the drill list; "after" shows them beside the receptor map. */
 addCaseDrills('stahl',[
-  ['rx-serotonin-drugs','targets','Serotonin drugs: which one?','Buspirone is 1A. Triptans are 1B/1D. Pimavanserin is 2A without dopamine. Ondansetron is 3. Mirtazapine blocks 2A, 2C and 3; trazodone blocks 2A.',[
-    ['This 5-HT1A partial agonist eases anxiety over 2–4 weeks without sedation or dependence.','Buspirone','Not useful as needed or for panic attacks. Common side effects: dizziness, nausea, headache.'],
-    ['This SSRI is also a 5-HT1A partial agonist and must be taken with food.','Vilazodone','Without food, absorption can drop by about half. Titrate up from 10 mg.'],
-    ['This 5-HT2A blocker treats hallucinations in Parkinson disease without blocking dopamine.','Pimavanserin','It does not worsen movement. Boxed warning: higher death rate in older adults with dementia-related psychosis. Can prolong QTc.'],
-    ['This 5-HT1B/1D activator stops a migraine attack but is avoided in coronary disease.','Sumatriptan','A triptan. Chest, throat or jaw tightness is common. Labels warn about serotonin syndrome with SSRIs, though the real risk is low.'],
-    ['This 5-HT3 blocker prevents chemotherapy nausea and can prolong QTc.','Ondansetron','Also causes constipation and headache. Take care when combining it with other QT-prolonging drugs.'],
-    ['This α2 and 5-HT2/3 blocker boosts sleep and appetite with little nausea or sexual dysfunction.','Mirtazapine','It also blocks H1, so lower doses are the most sedating. Weight gain is the main drawback.'],
-    ['This 5-HT2A blocker is used at low doses for sleep and can rarely cause priapism.','Trazodone','Priapism and orthostasis come from α1 blockade. Less sexual dysfunction than SSRIs.'],
-    ['This 5-HT2A and H1 blocker is given to treat serotonin syndrome.','Cyproheptadine','An antihistamine given by mouth, or crushed through an NG tube, after the serotonergic drugs are stopped.'],
+  ['rx-serotonin-drugs','targets','Serotonin drugs: which one?','Buspirone is 1A. Triptans are 1B/1D. Pimavanserin is 2A without dopamine. Ondansetron is 3. Mirtazapine blocks 2A, 2C and 3; trazodone blocks 2A.'+GB,[
+    ['This 5-HT1A partial agonist ✅ eases anxiety over 2–4 weeks, without sedation or dependence.','Buspirone','Not useful as needed or for panic attacks. ⚠️ Common side effects: dizziness, nausea, headache.'],
+    ['This SSRI that also partly activates 5-HT1A ✅ treats depression and must be taken with food.','Vilazodone','Without food, absorption can drop by about half. Titrate up from 10 mg.'],
+    ['This 5-HT2A blocker ✅ treats hallucinations in Parkinson disease without worsening movement.','Pimavanserin','It does not block dopamine. ⚠️ Boxed warning: higher death rate in older adults with dementia-related psychosis. Can prolong QTc.'],
+    ['This 5-HT1B/1D activator ✅ stops a migraine but ⚠️ can cause chest tightness, so avoid it in coronary disease.','Sumatriptan','A triptan. ⚠️ Labels warn about serotonin syndrome with SSRIs, though the real risk is low.'],
+    ['This 5-HT3 blocker ✅ prevents chemotherapy nausea but ⚠️ can prolong QTc.','Ondansetron','⚠️ Also causes constipation and headache. Take care when combining it with other QT-prolonging drugs.'],
+    ['This α2 and 5-HT2/3 blocker ✅ boosts sleep and appetite with little nausea, but ⚠️ weight gain is common.','Mirtazapine','It also blocks H1, so lower doses are the most sedating. ✅ Little sexual dysfunction.'],
+    ['This 5-HT2A blocker ✅ helps sleep at low doses but ⚠️ can rarely cause priapism.','Trazodone','⚠️ Priapism and orthostasis come from α1 blockade. ✅ Less sexual dysfunction than SSRIs.'],
+    ['This 5-HT2A and H1 blocker ✅ is given to treat serotonin syndrome.','Cyproheptadine','An antihistamine given by mouth, or crushed through an NG tube, after the serotonergic drugs are stopped.'],
   ],[stahlReference,vilazodoneLabel]],
-  ['rx-serotonin-effects','targets','Serotonin side effects: which receptor?','SSRIs raise serotonin at every receptor: 3 brings nausea, 2C jitters, 2A insomnia and sexual problems, and 1A autoreceptors make the benefit wait. Antipsychotics that block 2A cut EPS; blocking 2C adds weight.',[
-    ['Nausea and loose stools in the first week of sertraline.','▲ 5-HT3 stimulated','Usually fades in 1–2 weeks; taking the dose with food helps. Mirtazapine blocks 5-HT3, so it rarely causes nausea.'],
-    ['Jitteriness and more anxiety in the first days of an SSRI.','▲ 5-HT2C stimulated','Start low, especially in panic disorder, and it usually settles. 2C stimulation also lowers appetite early on.'],
-    ['Insomnia and delayed orgasm on an SSRI.','▲ 5-HT2A stimulated','Lower dopamine adds to the sexual effects. Bupropion and mirtazapine are less likely to cause them.'],
-    ['The antidepressant benefit appears only after 2–6 weeks.','1A autoreceptors adapting','At first, extra serotonin hits 1A autoreceptors on raphe neurons, which brake firing. As they down-regulate, release rises and mood lifts.'],
-    ['Fewer EPS and a smaller prolactin rise than with haloperidol.','▼ 5-HT2A blocked','Blocking 2A lets more dopamine reach the striatum and pituitary, which offsets some of the D2 blockade.'],
-    ['Big appetite and weight gain on olanzapine.','▼ 5-HT2C blocked','H1 blockade adds to it. Check weight, waist, glucose and lipids at baseline and during treatment.'],
-    ['Clonus, hyperreflexia, sweating and fever after linezolid is added to an SSRI.','▲▲ 5-HT2A and 1A overload','Serotonin syndrome. Stop the serotonergic drugs, give supportive care, and consider cyproheptadine, which blocks 5-HT2A.'],
+  ['rx-serotonin-effects','targets','Serotonin effects: which receptor?','SSRIs raise serotonin at every receptor: 3 brings nausea, 2C jitters, 2A insomnia and sexual problems, and 1A autoreceptors make the benefit wait. Antipsychotics that block 2A cut EPS (a benefit); blocking 2C adds weight (a side effect).'+GB,[
+    ['⚠️ Nausea and loose stools in the first week of sertraline.','▲ 5-HT3 stimulated','Usually fades in 1–2 weeks; taking the dose with food helps. Mirtazapine blocks 5-HT3, so it rarely causes nausea.'],
+    ['⚠️ Jitteriness and more anxiety in the first days of an SSRI.','▲ 5-HT2C stimulated','Start low, especially in panic disorder, and it usually settles. 2C stimulation also lowers appetite early on.'],
+    ['⚠️ Insomnia and delayed orgasm on an SSRI.','▲ 5-HT2A stimulated','Lower dopamine adds to the sexual effects. Bupropion and mirtazapine are less likely to cause them.'],
+    ['⏳ The antidepressant benefit appears only after 2–6 weeks.','1A autoreceptors adapting','At first, extra serotonin hits 1A autoreceptors on raphe neurons, which brake firing. As they down-regulate, release rises and mood lifts.'],
+    ['✅ Fewer EPS and a smaller prolactin rise than with haloperidol.','▼ 5-HT2A blocked','Blocking 2A lets more dopamine reach the striatum and pituitary, which offsets some of the D2 blockade.'],
+    ['⚠️ Big appetite and weight gain on olanzapine.','▼ 5-HT2C blocked','H1 blockade adds to it. Check weight, waist, glucose and lipids at baseline and during treatment.'],
+    ['🚨 Clonus, hyperreflexia, sweating and fever after linezolid is added to an SSRI.','▲▲ 5-HT2A and 1A overload','Serotonin syndrome, an emergency. Stop the serotonergic drugs, give supportive care, and consider cyproheptadine, which blocks 5-HT2A.'],
   ],[stahlReference,['IUPHAR · Serotonin receptor classification','https://pmc.ncbi.nlm.nih.gov/articles/PMC7770494/']]],
 ]);
 for(const [id,after] of [['rx-serotonin-drugs','rx-serotonin'],['rx-serotonin-effects','rx-serotonin-drugs']])drills.find(d=>d.id===id).after=after;
@@ -3177,7 +3184,8 @@ function prepHtml(id){
         '<a href="'+escapeHtml(url)+'" target="_blank" rel="noopener">'+escapeHtml(label)+'</a>').join(' · ')+'</p>';
     }
     if(p.rmap){
-      const line=(cls,label,x)=>x?'<div class="rl '+cls+'"><span class="rk">'+label+'</span> '+escapeHtml(x[0])+'<div class="rfx">→ '+escapeHtml(x[1])+'</div></div>':'';
+      const fx=(cls,label,t)=>t?'<div class="rfx '+cls+'"><span class="rt">'+label+'</span> '+escapeHtml(t)+'</div>':'';
+      const line=(cls,label,x)=>x?'<div class="rl '+cls+'"><span class="rk">'+label+'</span> '+escapeHtml(x[0])+fx('fxg','✅ Benefit',x[1])+fx('fxb','⚠️ Side effect',x[2])+fx('fxw','💡 Why',x[3])+'</div>':'';
       return '<div class="rmap">'+p.rmap.map(([r,nick,on,off])=>'<div class="rrow"><div class="rhd"><b>'+escapeHtml(r)+'</b><span>'+escapeHtml(nick)+'</span></div>'+
         line('up','▲ On',on)+line('dn','▼ Blocked',off)+'</div>').join('')+'</div>';
     }
