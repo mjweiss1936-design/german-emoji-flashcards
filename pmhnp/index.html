@@ -1016,7 +1016,9 @@ const chLabel=n=>+n===PEARL?'💎 Pearls':+n===APPX?'Appendix · Women’s healt
 const chShort=n=>+n===PEARL?'Pearls':+n===APPX?'Appendix':`Ch ${n}`;
 const refText=p=>p?`Manual · p. ${p}`:'Women’s health appendix · not from the ANCC manual';
 const PATH=location.pathname.replace(/[^/]*$/,'')||'/';
-const CK='pmhnp_progress', VK='pmhnp_view', LK='pmhnp-progress-v1', LVK='pmhnp-view-v1', SK='pmhnp-shuffle-v1';
+const CK='pmhnp_progress', VK='pmhnp_view', LK='pmhnp-progress-v1', LVK='pmhnp-view-v1', SK='pmhnp-shuffle-v1', PK='pmhnp_pearl', LPK='pmhnp-pearl-v1';
+/* Your place in Flashcards (chapter + card) and in Pearls, so switching between them in the menu doesn't send you back to the start. */
+let cardsSpot=null, pearlId=null;
 const DECKS=['all','core','new'], MODES=['all','missed','unseen','learned','memorized'], ORDERS=['desc','asc','shuffle'];
 /* status per card id: 'learned' (quiz answered right), 'memorized' (quiz right and key phrase said), 'missed' (quiz wrong) */
 let status={}, view={deck:'all',mode:'all',ch:'all',order:'desc',id:null}, shuffled=null, deck=[], i=0;
@@ -1049,11 +1051,13 @@ function decode(code){
   for(let n=0;n<bin.length*4;n++){const v=(bin.charCodeAt(n>>2)>>((n&3)*2))&3;if(v){const id=n+1;if(byId.has(id))st[id]=SNAME[v]}}
   return st;
 }
-function viewCode(){return [view.deck,view.mode,view.ch,view.order,view.id??''].join('.')}
+function inPearls(){return view.ch===String(PEARL)}
+function viewCode(){const sp=inPearls()?(cardsSpot||{ch:'all',id:null}):view;return [view.deck,view.mode,sp.ch,view.order,sp.id??''].join('.')}
 function save(){
   const code=encode(status);
   const ok=setCookie(CK,code), ls=lsSet(LK,code);
   setCookie(VK,viewCode());lsSet(LVK,viewCode());
+  const pid=inPearls()?view.id:pearlId;if(pid!=null){setCookie(PK,String(pid));lsSet(LPK,String(pid))}
   if(view.order==='shuffle'&&shuffled)lsSet(SK,shuffled.join(','));
   $('saveStatus').textContent=ok?'✓ Progress saved on this device (cookie).':ls?'✓ Progress saved in this browser.':'⚠︎ This browser is blocking storage. Progress lasts only until you close the page, so use “Copy backup code” to keep it.';
 }
@@ -1065,10 +1069,12 @@ function load(){
     if(MODES.includes(v[1]))view.mode=v[1];else if(v[1]==='known')view.mode='learned';
     if(v[2]==='all'||chapters[v[2]]&&+v[2]!==PEARL)view.ch=v[2];
     if(ORDERS.includes(v[3]))view.order=v[3];
-    if(byId.has(+v[4]))view.id=+v[4];
+    const vid=+v[4];
+    if(byId.has(vid)){if(byId.get(vid).ch===PEARL)pearlId=vid;else view.id=vid}
   }
+  const pp=+(getCookie(PK)||lsGet(LPK)||'');if(byId.has(pp)&&byId.get(pp).ch===PEARL)pearlId=pp;
   const sh=(lsGet(SK)||'').split(',').map(Number);
-  if(sh.length===N&&sh.every(id=>byId.has(id))&&new Set(sh).size===N)shuffled=sh;
+  if(sh.length===cards.length&&sh.every(id=>byId.has(id))&&new Set(sh).size===cards.length)shuffled=sh;
 }
 
 /* ---------- deck building ---------- */
@@ -1080,9 +1086,9 @@ function baseOrder(){
   return cards.slice().sort((a,b)=>(asc?rank(a)-rank(b):rank(b)-rank(a))||base(a)-base(b)||a.id-b.id).map(c=>c.id);
 }
 function matches(c){
-  if(view.ch==='all'&&c.ch===PEARL)return false; /* pearls only show under their own section */
-  if(c.ch!==PEARL&&view.deck==='core'&&isNew(c))return false;
-  if(c.ch!==PEARL&&view.deck==='new'&&!isNew(c))return false;
+  if(c.ch===PEARL||inPearls())return c.ch===PEARL&&inPearls(); /* pearls show only in their own section, all of them: the card filters are hidden there */
+  if(view.deck==='core'&&isNew(c))return false;
+  if(view.deck==='new'&&!isNew(c))return false;
   if(view.ch!=='all'&&c.ch!==+view.ch)return false;
   const s=status[c.id];
   if(view.mode==='missed')return s==='missed';
@@ -1540,7 +1546,7 @@ function render(){
   gClose();
   const pool=+view.ch===PEARL?cards.filter(c=>c.ch===PEARL):MAIN,N=pool.length||1;
   let mz=0,lr=0,ms=0;for(const c of pool){const s=status[c.id];if(s==='memorized')mz++;else if(s==='learned')lr++;else if(s==='missed')ms++}
-  $('total').textContent=`${mz+lr+ms} of ${pool.length} ${+view.ch===PEARL?'pearls':''} tried`.replace('  ',' ');$('known').textContent=`★ ${mz} memorized · ✓ ${lr} learned`;$('missed').textContent=`✕ ${ms} missed`;
+  $('total').textContent=`${mz+lr+ms} of ${pool.length} tried`;$('known').textContent=`★ ${mz} memorized · ✓ ${lr} learned`;$('missed').textContent=`✕ ${ms} missed`;
   $('goodbar').style.width=(100*mz/N)+'%';$('learnbar').style.width=(100*lr/N)+'%';$('badbar').style.width=(100*ms/N)+'%';
   $('deck').value=view.deck;$('mode').value=view.mode;$('chapter').value=view.ch;$('order').value=view.order;syncSel();
   const c=cur();
@@ -1556,7 +1562,7 @@ function render(){
   view.id=c.id;
   const s=study[c.id]||{},keys=s.k||[];
   $('label').textContent=chLabel(c.ch);
-  if(isNew(c))$('chips').append(chip('New','new'));
+  if(isNew(c)&&c.ch!==PEARL)$('chips').append(chip('New','new'));
   const st=status[c.id];
   if(st)$('chips').append(st==='memorized'?chip('★ Memorized','mem'):st==='learned'?chip('✓ Learned','good'):chip('✕ Missed','bad'));
   $('position').textContent=`${i+1} / ${deck.length}`;
@@ -1684,8 +1690,8 @@ $('restore').onclick=()=>{
 };
 $('reset').onclick=()=>{
   if(!confirm('Clear all saved progress on this device (flashcards, drills, and lab values)? This deletes the cookies and can\'t be undone unless you saved a backup code.'))return;
-  status={};shuffled=null;view={deck:'all',mode:'all',ch:'all',order:'desc',id:null};
-  for(const n of [CK,VK,DK,LabCK])delCookie(n);for(const k of [LK,LVK,SK,LDK,LabLS])lsDel(k);
+  status={};shuffled=null;view={deck:'all',mode:'all',ch:section==='pearls'?String(PEARL):'all',order:'desc',id:null};cardsSpot=null;pearlId=null;
+  for(const n of [CK,VK,DK,LabCK,PK])delCookie(n);for(const k of [LK,LVK,SK,LDK,LabLS,LPK])lsDel(k);
   dwins=drills.map(()=>0);dtried=drills.map(()=>false);P=null;renderMenu();
   labWins=LABS.map(()=>0);if(section==='labs')renderLabs();
   rebuild(null,false);
@@ -1703,13 +1709,14 @@ function renderList(){
     const row=document.createElement('div');row.className='listrow';
     const meta=document.createElement('div');meta.className='rowmeta';
     const st=status[c.id];
-    meta.textContent=chLabel(c.ch)+(c.page?` · p. ${c.page}`:'')+(isNew(c)?' · New':'')+(st==='memorized'?' · ★ memorized':st==='learned'?' · ✓ learned':st==='missed'?' · ✕ missed':'');
+    meta.textContent=chLabel(c.ch)+(c.page?` · p. ${c.page}`:'')+(isNew(c)&&c.ch!==PEARL?' · New':'')+(st==='memorized'?' · ★ memorized':st==='learned'?' · ✓ learned':st==='missed'?' · ✕ missed':'');
     const kr=document.createElement('div');kr.className='rowkeys';
     for(const k of keys){const sp=document.createElement('span');sp.textContent=k;kr.append(sp)}
     const h=document.createElement('strong');h.textContent=c.q;
     const a=document.createElement('p');a.textContent=c.a;
     const b=document.createElement('button');b.type='button';b.className='goto';b.textContent='Study this card';
-    b.onclick=()=>{view.deck='all';view.mode='all';view.ch=String(c.ch);if(view.order==='shuffle')view.order='desc';rebuild(c.id);window.scrollTo(0,0)};
+    b.onclick=()=>{if(c.ch===PEARL){pearlId=c.id;if(inPearls())rebuild(c.id);showTab('pearls');window.scrollTo(0,0);return}
+      view.deck='all';view.mode='all';view.ch=String(c.ch);if(view.order==='shuffle')view.order='desc';rebuild(c.id);window.scrollTo(0,0)};
     row.append(meta,h,kr,a,b);frag.append(row);
   }
   $('list').replaceChildren(frag);$('count').textContent=`${n} card${n===1?'':'s'}`;
@@ -3199,8 +3206,8 @@ function showTab(t){
   $('tabLabs').setAttribute('aria-checked',String(labs));
   /* Pearls reuse the card view, limited to chapter PEARL and without the deck filters */
   document.body.classList.toggle('pearls',pearls);
-  if(pearls&&view.ch!==String(PEARL)){view.ch=String(PEARL);rebuild(null)}
-  else if(t==='cards'&&view.ch===String(PEARL)){view.ch='all';rebuild(null)}
+  if(pearls&&!inPearls()){cardsSpot={ch:view.ch,id:view.id};view.ch=String(PEARL);rebuild(pearlId)}
+  else if(t==='cards'&&inPearls()){pearlId=view.id;view.ch=cardsSpot?cardsSpot.ch:'all';rebuild(cardsSpot?cardsSpot.id:null);cardsSpot=null}
   $('tabDrills').setAttribute('aria-checked',String(t==='drills'));
   $('tabNeuro').setAttribute('aria-checked',String(t==='neuro'));
   $('tabPharm').setAttribute('aria-checked',String(t==='pharm'));
