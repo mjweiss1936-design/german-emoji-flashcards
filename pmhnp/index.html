@@ -398,6 +398,13 @@ body.labbing .foot{display:none}
 .lcard input[readonly]{opacity:.8}
 .lcard .ans{margin:8px 0 0;font-size:14.5px;line-height:1.4}
 .lcard .ans b{font-weight:800}
+.ldir{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.ldir button{min-height:50px;padding:6px 4px;border-width:1px 1px 3px;border-radius:12px;font-weight:800;font-size:15px}
+.ldir button[aria-pressed="true"]{border-color:var(--accent);background:var(--soft);color:var(--accent)}
+.lcard.ok .ldir button[aria-pressed="true"]{border-color:var(--duo);background:var(--okbg);color:var(--okfg)}
+.lcard.bad .ldir button[aria-pressed="true"]{border-color:var(--duo-red);background:var(--badbg);color:var(--badfg)}
+.ldir button:disabled{opacity:.45}.ldir button[aria-pressed="true"]:disabled{opacity:1}
+.lpeek{display:block;margin:10px 0 0 auto;min-height:36px;padding:4px 14px;border-radius:999px;border-color:transparent;background:var(--soft);color:var(--accent);font-size:13.5px;font-weight:700}
 /* ---------- glossary: dotted words open a definition bubble ---------- */
 .gl{cursor:pointer;-webkit-text-decoration:underline dotted;text-decoration:underline dotted;text-decoration-color:color-mix(in srgb,var(--accent) 75%,transparent);text-decoration-thickness:2px;text-underline-offset:3px;border-radius:4px;-webkit-tap-highlight-color:transparent}
 .gl.on{background:var(--soft);color:var(--accent)}
@@ -498,7 +505,7 @@ body.glossing .foot{display:none}
 <div id="lmenu">
 <div class="stats"><span id="lsolved"></span></div>
 <div class="track" aria-hidden="true"><span id="lbar" style="background:var(--good);width:0"></span></div>
-<p class="muted">Two at a time. Type the low and the high, or type high, low, or normal when the question is how a condition moves a lab. Drug levels match this deck. Glucose and A1C use usual adult board cutoffs. A right answer is saved. Show answer does not count.</p>
+<p class="muted">Two at a time. Type the low and the high, or tap High, Low or Normal when the question is how a condition moves a lab. Drug levels match this deck. Glucose and A1C use usual adult board cutoffs. Stuck? Tap 👁 Show answer to look, then tap the box and it hides so you can type it from memory. A right answer is saved when you didn’t peek; a peeked one comes back at the end of the set.</p>
 <button id="lstart" class="duo" type="button">▶ Start</button>
 <div id="lgroups"></div>
 </div>
@@ -2912,7 +2919,7 @@ function dirOk(raw,expect){
   t=t.replace(/↑|⬆|⇧/g,'high').replace(/↓|⬇|⇩/g,'low');
   return DIR_WORDS[expect].indexOf(t)>=0;
 }
-function labVals(card){return [...card.querySelectorAll('input')].map(el=>el.value)}
+function labVals(card){const d=card.querySelector('.ldir');return d?[d.dataset.pick||'']:[...card.querySelectorAll('input')].map(el=>el.value)}
 function labIncomplete(it,card){
   if(card.dataset.counted)return false;
   const v=labVals(card).map(s=>s.trim());
@@ -2935,10 +2942,9 @@ function labRight(it,card){
   const n=num(v[0]);
   return n!=null&&oneOk(it,n);
 }
-function labInput(dir){
+function labInput(){
   const i=document.createElement('input');
-  i.type='text';i.inputMode=dir?'text':'decimal';i.autocomplete='off';i.autocorrect='off';i.spellcheck=false;i.enterKeyHint='done';
-  if(dir){i.placeholder='high, low, or normal';i.autocapitalize='none'}
+  i.type='text';i.inputMode='decimal';i.autocomplete='off';i.autocorrect='off';i.spellcheck=false;i.enterKeyHint='done';
   return i;
 }
 function labLabel(text,input){
@@ -2950,9 +2956,28 @@ function labFields(it){
   if(it.kind==='range'){
     wrap.className='lfields';
     const dash=document.createElement('span');dash.className='dash';dash.textContent='–';dash.setAttribute('aria-hidden','true');
-    wrap.append(labLabel('Low',labInput(false)),dash,labLabel('High',labInput(false)));
-  }else wrap.className='lone', wrap.append(labLabel(it.kind==='dir'?'Direction':'Value',labInput(it.kind==='dir')));
+    wrap.append(labLabel('Low',labInput()),dash,labLabel('High',labInput()));
+  }else if(it.kind==='dir'){
+    /* High, low or normal: tap instead of typing. */
+    wrap.className='ldir';wrap.setAttribute('role','group');wrap.setAttribute('aria-label','Which way does it move?');
+    for(const [d,label] of [['high','⬆ High'],['low','⬇ Low'],['normal','↔ Normal']]){
+      const b=document.createElement('button');b.type='button';b.dataset.dir=d;b.textContent=label;b.setAttribute('aria-pressed','false');wrap.append(b);
+    }
+  }else wrap.className='lone', wrap.append(labLabel('Value',labInput()));
   return wrap;
+}
+/* Each card can peek at its answer and hide it again. Tapping a box (or a choice) hides it, so you answer from memory. */
+function peekBtn(){const b=document.createElement('button');b.type='button';b.className='lpeek';b.textContent='👁 Show answer';b.setAttribute('aria-expanded','false');return b}
+function labPeek(card,show){
+  const a=card.querySelector('.ans'),b=card.querySelector('.lpeek');if(!a||!b)return;
+  if(show)card.dataset.peeked='1';
+  a.hidden=!show;b.textContent=show?'🙈 Hide answer':'👁 Show answer';b.setAttribute('aria-expanded',String(show));
+}
+function labLock(card){
+  card.dataset.counted='1';card.querySelector('.ans').hidden=false;
+  const pk=card.querySelector('.lpeek');if(pk)pk.remove();
+  card.querySelectorAll('input').forEach(el=>{el.readOnly=true});
+  card.querySelectorAll('.ldir button').forEach(b=>{b.disabled=true});
 }
 function answerLine(it){
   const p=document.createElement('p');p.className='ans';p.hidden=true;
@@ -2986,13 +3011,13 @@ function renderLabs(){
 }
 function startLabs(group){
   const pairs=labPairs(group);if(!pairs.length)return;
-  LP={group:group||null,pairs,pi:0,shown:false,ok:false};
+  LP={group:group||null,pairs,pi:0,shown:false,ok:false,again:[],base:pairs.length};
   document.body.classList.add('labbing');$('lmenu').hidden=true;$('lplayer').hidden=false;renderLabRound();window.scrollTo(0,0);
 }
 function renderLabRound(){
   LP.shown=false;LP.ok=false;
   const title=LP.group?(LAB_GROUPS.find(x=>x[0]===LP.group)||['','Lab values'])[1]:'All lab values';
-  $('lmeta').textContent=`${title} · ${LP.pi+1} of ${LP.pairs.length}`;
+  $('lmeta').textContent=`${title} · ${LP.pi+1} of ${LP.pairs.length}`+(LP.pi>=LP.base?' · 🔁 now from memory':'');
   $('lpbar').style.width=(100*LP.pi/LP.pairs.length)+'%';
   const box=$('lcards');box.replaceChildren();
   LP.pairs[LP.pi].forEach(i=>{
@@ -3000,10 +3025,10 @@ function renderLabRound(){
     card.className='lcard';card.dataset.i=String(i);
     const h=document.createElement('h3');h.textContent=it.q;card.append(h);
     if(it.unit){const u=document.createElement('p');u.className='unit';u.textContent=it.unit;card.append(u)}
-    card.append(labFields(it),answerLine(it));box.append(card);
+    card.append(labFields(it),peekBtn(),answerLine(it));box.append(card);
   });
   $('lfb').className='fb';$('lfbTitle').textContent='';$('lfbText').textContent='';
-  $('lbtns').replaceChildren(btn('Check','',checkLabs),btn('Show answer','plain',revealLabs));
+  $('lbtns').replaceChildren(btn('Check','',checkLabs));
   const first=box.querySelector('input');if(first)first.focus();
 }
 function checkLabs(){
@@ -3011,7 +3036,7 @@ function checkLabs(){
   const cards=[...document.querySelectorAll('#lcards .lcard')];
   const open=cards.filter(card=>!card.dataset.counted);
   if(open.some(card=>labIncomplete(LABS[+card.dataset.i],card))){
-    $('lfb').className='fb show bad';$('lfbTitle').textContent=cards.length>1?'Fill in both':'Type an answer';$('lfbText').textContent='Then press Check.';return;
+    $('lfb').className='fb show bad';$('lfbTitle').textContent=cards.length>1?'Answer both':'Answer it first';$('lfbText').textContent='Then press Check.';return;
   }
   let changed=false, pending=false;
   cards.forEach(card=>{
@@ -3020,40 +3045,33 @@ function checkLabs(){
     card.classList.toggle('ok',good);card.classList.toggle('bad',!good);
     if(!good){pending=true;return}
     const i=+card.dataset.i;
-    labWins[i]=Math.min(9,(labWins[i]|0)+1);
-    card.dataset.counted='1';changed=true;
-    card.querySelector('.ans').hidden=false;
-    card.querySelectorAll('input').forEach(el=>{el.readOnly=true});
+    /* A right answer after peeking is practice, not a save. */
+    if(!card.dataset.peeked){labWins[i]=Math.min(9,(labWins[i]|0)+1);changed=true}
+    labLock(card);
   });
   if(changed)saveLabs();
   if(pending){
     $('lfb').className='fb show bad';$('lfbTitle').textContent='Not quite';
-    $('lfbText').textContent=changed?'The right one is saved. Fix the other, or show the answer. Looking does not count.':'Fix the highlighted one and check again, or show the answer. A miss is not saved.';
+    $('lfbText').textContent=(changed?'The right one is saved. ':'')+'Fix the highlighted one and check again, or tap 👁 Show answer to peek. A miss is not saved.';
     sfx.wrong();
     const bad=document.querySelector('#lcards .lcard.bad input:not([readonly])');if(bad)bad.focus();
     return;
   }
   LP.ok=true;
   $('lpbar').style.width=(100*(LP.pi+1)/LP.pairs.length)+'%';
-  $('lfb').className='fb show ok';$('lfbTitle').textContent=PRAISE[Math.floor(Math.random()*PRAISE.length)];$('lfbText').textContent='Saved. That one counts.';
+  const peeked=cards.filter(c=>c.dataset.peeked).map(c=>+c.dataset.i),kept=cards.length-peeked.length;
+  LP.again.push(...peeked);
+  $('lfb').className='fb show ok';$('lfbTitle').textContent=PRAISE[Math.floor(Math.random()*PRAISE.length)];
+  $('lfbText').textContent=!peeked.length?'Saved. That one counts.'
+    :(kept?'The one you knew is saved. ':'')+`You peeked at ${peeked.length===1?(cards.length>1?'one':'it'):'both'}, so ${peeked.length===1?'it comes':'they come'} back at the end of this set to try from memory.`;
   sfx.correct();
-  $('lbtns').replaceChildren(btn('Continue','',nextLab));
-}
-function revealLabs(){
-  if(!LP||LP.shown||LP.ok)return;
-  LP.shown=true;
-  document.querySelectorAll('#lcards .lcard').forEach(card=>{
-    card.classList.remove('bad');
-    card.querySelector('.ans').hidden=false;
-    card.querySelectorAll('input').forEach(el=>{el.readOnly=true});
-  });
-  $('lfb').className='fb show info';$('lfbTitle').textContent='Here is the answer';$('lfbText').textContent='Looking does not count. Continue when you are ready.';
-  sfx.drop();
   $('lbtns').replaceChildren(btn('Continue','',nextLab));
 }
 function nextLab(){
   if(!LP)return;
   LP.pi++;
+  /* Peeked answers come back after the set, two at a time. */
+  if(LP.pi>=LP.pairs.length&&LP.again.length){for(let k=0;k<LP.again.length;k+=2)LP.pairs.push(LP.again.slice(k,k+2));LP.again=[]}
   if(LP.pi>=LP.pairs.length){renderLabDone();return}
   renderLabRound();window.scrollTo(0,0);
 }
@@ -3070,6 +3088,20 @@ function renderLabDone(){
 }
 $('lstart').onclick=()=>startLabs(null);
 $('lclose').onclick=()=>{renderLabs();window.scrollTo(0,0)};
+$('lcards').addEventListener('click',e=>{
+  const t=e.target instanceof Element?e.target:null,card=t&&t.closest('.lcard');
+  if(!card||card.dataset.counted||!LP||LP.ok)return;
+  if(t.closest('.lpeek')){labPeek(card,card.querySelector('.ans').hidden);return}
+  const d=t.closest('.ldir button');if(!d)return;
+  labPeek(card,false);
+  d.parentElement.dataset.pick=d.dataset.dir;
+  for(const b of d.parentElement.children)b.setAttribute('aria-pressed',String(b===d));
+  card.classList.remove('bad');sfx.pick();
+});
+$('lcards').addEventListener('focusin',e=>{
+  if(!(e.target instanceof HTMLInputElement)||e.target.readOnly)return;
+  const card=e.target.closest('.lcard');if(card)labPeek(card,false);
+});
 $('lplayer').addEventListener('keydown',e=>{
   if(e.key!=='Enter'||!(e.target instanceof HTMLInputElement))return;
   e.preventDefault();
@@ -3106,7 +3138,7 @@ function showTab(t){
   for(const [name,{tab}] of Object.entries(supplementalDrillModes))$(tab).setAttribute('aria-checked',String(t===name));
   const set=currentSet(), n=indicesFor(set).length;
   const np=cards.filter(c=>c.ch===PEARL).length;
-  $('sub').textContent=labs?`${LABS.length} lab values · type the range, two at a time`:pearls?`${np} pearl${np===1?'':'s'} · tap to match`:cardsOn?`${N} cards · ${NCORE} original + ${N-NCORE} new · ANCC review manual, 5th ed.`:t==='neuro'?`${n} neuroscience drills · drag and drop`:t==='pharm'?`${n} pharmacology drills · clozapine included · drag and drop`:`${n} drag & drop drills · ANCC review manual, 5th ed.`;
+  $('sub').textContent=labs?`${LABS.length} lab values · type or tap, two at a time`:pearls?`${np} pearl${np===1?'':'s'} · tap to match`:cardsOn?`${N} cards · ${NCORE} original + ${N-NCORE} new · ANCC review manual, 5th ed.`:t==='neuro'?`${n} neuroscience drills · drag and drop`:t==='pharm'?`${n} pharmacology drills · clozapine included · drag and drop`:`${n} drag & drop drills · ANCC review manual, 5th ed.`;
   if(gloss)$('sub').textContent=`${GLOSS.length} terms · tap a dotted word anywhere for its meaning`;
   if(supplementalDrillModes[t])$('sub').textContent=`${n} ${supplementalDrillModes[t].label} drills · study, then match`;
   if(!labs)document.body.classList.remove('labbing');
