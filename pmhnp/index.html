@@ -282,6 +282,16 @@ header.top{display:flex;align-items:flex-start;justify-content:space-between;gap
 .prepbody{overflow:auto;max-height:calc(100dvh - 210px);font-size:13px;line-height:1.45;padding:0 2px 8px;-webkit-overflow-scrolling:touch}
 .prepbody p{margin:0 0 10px}
 .prepbody b{font-weight:750}
+.rmap{display:grid;gap:7px;margin:2px 0 12px}
+.rrow{border:1px solid var(--line);border-radius:12px;padding:7px 10px 8px;background:var(--card)}
+.rhd{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.rhd b{font:800 15px/1.25 var(--round);color:var(--accent)}
+.rhd span{font-size:12px;color:var(--muted)}
+.rl{margin-top:5px;font-size:13px;line-height:1.4}
+.rk{display:inline-block;font:800 11px/1.5 var(--round);letter-spacing:.02em;border-radius:6px;padding:0 6px;margin-right:2px}
+.rl.up .rk{color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent)}
+.rl.dn .rk{color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.rfx{color:var(--muted);margin-top:1px}
 .preprefs{padding-top:6px;font-size:12px;color:var(--muted)}
 .preprefs a{color:var(--accent)}
 .prepdiagram{margin:4px 0 10px}
@@ -2294,15 +2304,28 @@ const lithiumLabel=labelReference('Lithium','57faf0b0-4380-4bbf-8de7-c3f9d74fc41
 const bipolarGuide=['VA/DoD · Bipolar disorder','https://www.healthquality.va.gov/guidelines/mh/bd/'];
 const depressionGuide=['VA/DoD · Major depressive disorder','https://www.healthquality.va.gov/guidelines/MH/mdd/'];
 
+/* Serotonin: one map shared by the three serotonin lessons. Each row: receptor, nickname, [▲ drugs, what you see], [▼ drugs, what you see]. */
+const SERO_CUE='1A calms (buspirone). 1B/1D stops migraine (triptans). 2A is sleep, sex, EPS and visions. 2C is appetite and jitters. 3 is nausea (ondansetron). 4 speeds the gut. ▲ means a drug turns the receptor on; ▼ means it blocks it.';
+const SERO_MAP={rmap:[
+  ['SERT','the reuptake pump',null,['SSRIs, SNRIs, clomipramine, vilazodone, vortioxetine','More serotonin reaches every receptor below. That brings the early side effects first, then the benefit. Too much with other serotonergic drugs = serotonin syndrome.']],
+  ['5-HT1A','calm, slow start',['buspirone, vilazodone, vortioxetine; aripiprazole, brexpiprazole, cariprazine (partial)','Less anxiety and depression. Autoreceptors first brake serotonin firing, then adapt over 2–6 weeks: why SSRIs are slow.'],null],
+  ['5-HT1B/1D','migraine',['triptans (sumatriptan, rizatriptan)','The migraine stops. Chest, throat or jaw tightness and tingling. Avoid in coronary disease.'],null],
+  ['5-HT2A','sleep, sex, EPS, visions',['SSRIs and SNRIs (indirectly); LSD, psilocybin','Insomnia and sexual dysfunction; hallucinations with psychedelics.'],['atypical antipsychotics, pimavanserin, trazodone, mirtazapine, cyproheptadine','Fewer EPS, less prolactin rise, deeper sleep, less sexual dysfunction. Pimavanserin treats Parkinson psychosis; cyproheptadine treats serotonin syndrome.']],
+  ['5-HT2C','appetite and jitters',['SSRIs early (indirectly)','Jitteriness, anxiety, less appetite.'],['olanzapine, clozapine, quetiapine, mirtazapine; fluoxetine','More appetite and weight gain (with H1 blockade). Releases dopamine and norepinephrine in the prefrontal cortex, which may add energy.']],
+  ['5-HT3','nausea · the ion channel',['SSRIs early (indirectly)','Nausea, vomiting, loose stools; fades in 1–2 weeks.'],['ondansetron, granisetron, mirtazapine','Nausea stops. Ondansetron can cause constipation, headache and QTc prolongation.']],
+  ['5-HT4','gut speed',['prucalopride, metoclopramide; gut serotonin from SSRIs','Faster gut movement: treats constipation, adds to SSRI loose stools. Metoclopramide also blocks D2 (EPS, TD).'],null],
+  ['5-HT7','body clock',null,['lurasidone, vortioxetine','Thought to help mood, sleep-wake rhythm and thinking.']],
+]};
+
 addCaseDrills('stahl',[
-  ['rx-serotonin','targets','Serotonin receptor map','Buspirone fits 1A. Psychedelic signaling points to 2A. The 3 is the ion channel.',[
-    ['Buspirone partially activates this Gi/o-linked receptor.','5-HT1A','Buspirone is a 5-HT1A partial agonist. Presynaptic 1A autoreceptors help regulate serotonergic firing.'],
-    ['Classic psychedelic effects and pimavanserin’s inverse agonism point to this subtype.','5-HT2A','A Gq-linked receptor. Many atypical antipsychotics block it.'],
-    ['Blockade can contribute to increased appetite with some antipsychotics.','5-HT2C','2C signaling participates in appetite regulation. Weight gain is multifactorial, including H1 and other mechanisms.'],
-    ['Ondansetron blocks the serotonin receptor that is a ligand-gated ion channel.','5-HT3','5-HT3 is the ion-channel exception among the recognized serotonin receptor families.'],
-    ['Triptans used for acute migraine act at these two closely related sites.','5-HT1B and 5-HT1D','These are Gi/o-linked receptors. Triptans activate them, unlike the 5-HT1A partial agonist buspirone.'],
-    ['This Gs-linked subtype is targeted by prucalopride to enhance GI motility.','5-HT4','The gastrointestinal action gives a practical anchor for this receptor family.'],
-  ],[['IUPHAR · Serotonin receptor classification','https://pmc.ncbi.nlm.nih.gov/articles/PMC7770494/']]],
+  ['rx-serotonin','targets','Serotonin receptor map',SERO_CUE,[
+    ['Buspirone and vilazodone turn it on to ease anxiety. Its autoreceptors are why SSRIs take weeks to work.','5-HT1A','Also turned on by vortioxetine and aripiprazole (partial agonists). Autoreceptors brake serotonin firing at first, then adapt over 2–6 weeks.'],
+    ['Sumatriptan turns these on to stop a migraine, which can cause chest tightness.','5-HT1B/1D','Triptans narrow head blood vessels and quiet pain nerves. Avoid them in coronary disease or uncontrolled hypertension.'],
+    ['Atypical antipsychotics, trazodone and pimavanserin block it. An SSRI turns it on (insomnia, sexual dysfunction), and so does LSD (hallucinations).','5-HT2A','Blocking it means fewer EPS, less prolactin rise, deeper sleep and less sexual dysfunction. Pimavanserin blocks it to treat Parkinson psychosis.'],
+    ['Olanzapine and clozapine block it, so appetite and weight climb. An SSRI turns it on early, causing jitters.','5-HT2C','H1 blockade adds to the weight gain. Early SSRI jitteriness and lower appetite usually settle within a week or two.'],
+    ['An SSRI turns it on in the first week and causes nausea. Ondansetron and mirtazapine block it.','5-HT3','The only serotonin receptor that is an ion channel. Ondansetron can prolong QTc and cause constipation.'],
+    ['Prucalopride and metoclopramide turn it on to speed up the gut.','5-HT4','Extra gut serotonin on an SSRI adds to loose stools. Metoclopramide also blocks D2, so it can cause EPS and tardive dyskinesia.'],
+  ],[['IUPHAR · Serotonin receptor classification','https://pmc.ncbi.nlm.nih.gov/articles/PMC7770494/'],stahlReference]],
   ['rx-dopamine','targets','D1 through D5 receptor families','D1 and D5 are D1-like. D2, D3 and D4 are D2-like. Use the family first, then anchor the subtypes with a drug or pathway.',[
     ['Fenoldopam targets the namesake D1-like receptor that is abundant in the striatum.','D1','A D1-like, Gs/olf-linked receptor. D1-like activation generally increases cAMP signaling.'],
     ['Pituitary blockade raises prolactin and nigrostriatal blockade can cause EPS.','D2','A D2-like, Gi/o-linked receptor. This is the central receptor for conventional antipsychotic efficacy and pathway-specific effects.'],
@@ -2674,6 +2697,32 @@ addCaseDrills('diagnosis',[
   ],[['GeneReviews · FMR1 disorders','https://www.ncbi.nlm.nih.gov/books/NBK1384/'],['CDC · Fragile X facts for clinicians','https://www.cdc.gov/fragile-x-syndrome/hcp/facts/']]],
 ]);
 
+/* Added later, so they live at the end of the drill list; "after" shows them beside the receptor map. */
+addCaseDrills('stahl',[
+  ['rx-serotonin-drugs','targets','Serotonin drugs: which one?','Buspirone is 1A. Triptans are 1B/1D. Pimavanserin is 2A without dopamine. Ondansetron is 3. Mirtazapine blocks 2A, 2C and 3; trazodone blocks 2A.',[
+    ['Partial agonist at 5-HT1A. Eases anxiety over 2–4 weeks, with no sedation or dependence.','Buspirone','Not useful as needed or for panic attacks. Common side effects: dizziness, nausea, headache.'],
+    ['An SSRI that is also a 5-HT1A partial agonist. Take it with food.','Vilazodone','Without food, absorption can drop by about half. Titrate up from 10 mg.'],
+    ['5-HT2A inverse agonist with no dopamine blockade. Treats hallucinations and delusions in Parkinson disease.','Pimavanserin','It does not worsen movement. Boxed warning: higher death rate in older adults with dementia-related psychosis. Can prolong QTc.'],
+    ['Turns on 5-HT1B/1D to stop a migraine attack. Avoid in coronary artery disease.','Sumatriptan','A triptan. Chest, throat or jaw tightness is common. Labels warn about serotonin syndrome with SSRIs, though the real risk is low.'],
+    ['Blocks 5-HT3 to prevent chemotherapy and postoperative nausea. Can prolong QTc.','Ondansetron','Also causes constipation and headache. Take care when combining it with other QT-prolonging drugs.'],
+    ['Blocks α2 plus 5-HT2A, 2C and 3, and H1. Sleep and appetite go up; nausea and sexual dysfunction stay low.','Mirtazapine','Lower doses are more sedating because H1 blockade dominates. Weight gain is the main drawback.'],
+    ['Blocks 5-HT2A and, more weakly, serotonin reuptake. Low doses help sleep; watch for rare priapism.','Trazodone','Priapism and orthostasis come from α1 blockade. Less sexual dysfunction than SSRIs.'],
+    ['Blocks 5-HT2A and H1. Used to treat serotonin syndrome.','Cyproheptadine','An antihistamine given by mouth, or crushed through an NG tube, after the serotonergic drugs are stopped.'],
+  ],[stahlReference,vilazodoneLabel]],
+  ['rx-serotonin-effects','targets','Serotonin side effects: which receptor?','SSRIs raise serotonin at every receptor: 3 brings nausea, 2C jitters, 2A insomnia and sexual problems, and 1A autoreceptors make the benefit wait. Antipsychotics that block 2A cut EPS; blocking 2C adds weight.',[
+    ['Nausea and loose stools in the first week of sertraline.','▲ 5-HT3 stimulated','Usually fades in 1–2 weeks; taking the dose with food helps. Mirtazapine blocks 5-HT3, so it rarely causes nausea.'],
+    ['Jitteriness and more anxiety in the first days of an SSRI.','▲ 5-HT2C stimulated','Start low, especially in panic disorder, and it usually settles. 2C stimulation also lowers appetite early on.'],
+    ['Insomnia and delayed orgasm on an SSRI.','▲ 5-HT2A stimulated','Lower dopamine adds to the sexual effects. Bupropion and mirtazapine are less likely to cause them.'],
+    ['The antidepressant benefit appears only after 2–6 weeks.','1A autoreceptors adapting','At first, extra serotonin hits 1A autoreceptors on raphe neurons, which brake firing. As they down-regulate, release rises and mood lifts.'],
+    ['Fewer EPS and a smaller prolactin rise than with haloperidol.','▼ 5-HT2A blocked','Blocking 2A lets more dopamine reach the striatum and pituitary, which offsets some of the D2 blockade.'],
+    ['Big appetite and weight gain on olanzapine.','▼ 5-HT2C blocked','H1 blockade adds to it. Check weight, waist, glucose and lipids at baseline and during treatment.'],
+    ['Clonus, hyperreflexia, sweating and fever after linezolid is added to an SSRI.','▲▲ 5-HT2A and 1A overload','Serotonin syndrome. Stop the serotonergic drugs, give supportive care, and consider cyproheptadine, which blocks 5-HT2A.'],
+  ],[stahlReference,['IUPHAR · Serotonin receptor classification','https://pmc.ncbi.nlm.nih.gov/articles/PMC7770494/']]],
+]);
+for(const [id,after] of [['rx-serotonin-drugs','rx-serotonin'],['rx-serotonin-effects','rx-serotonin-drugs']])drills.find(d=>d.id===id).after=after;
+/* The three serotonin lessons share the receptor map instead of repeating each tile's note. */
+for(const id of ['rx-serotonin','rx-serotonin-drugs','rx-serotonin-effects'])PREP[id]=[PREP[id][0],SERO_MAP,PREP[id][PREP[id].length-1]];
+
 const PRAISE=['Nice! 🎉','Great job! ⭐','Correct! 🧠','Nailed it! 💪','Perfect! ✨','You got it! 🙌'];
 let dwins=drills.map(()=>0), dtried=drills.map(()=>false), soundOn=true, P=null, drag=null, eatClick=false;
 /* d2 is a two-digit correct-count for each drill, then a tried flag, then sound. Old d1 cookies (0 new, 1 solved once, 2 tried) still load. */
@@ -3009,7 +3058,12 @@ $('lplayer').addEventListener('keydown',e=>{
 let section='cards';
 function setOf(d){return d.set||'board'}
 function currentSet(){return section==='neuro'||section==='pharm'||supplementalDrillModes[section]?section:'board'}
-function indicesFor(set){const a=[];drills.forEach((d,k)=>{if(setOf(d)===set)a.push(k)});return a}
+function indicesFor(set){
+  const a=[];drills.forEach((d,k)=>{if(setOf(d)===set&&!d.after)a.push(k)});
+  /* Saved results follow array position, so later additions are appended and placed with "after". */
+  drills.forEach((d,k)=>{if(setOf(d)!==set||!d.after)return;const at=a.findIndex(i=>drills[i].id===d.after);a.splice(at<0?a.length:at+1,0,k)});
+  return a;
+}
 function showTab(t){
   const prev=section;
   section=t;
@@ -3072,8 +3126,7 @@ function renderMenu(){
   for(const [type,title] of plan){
     const list=document.createElement('div');list.className='dlist';
     let any=false;
-    drills.forEach((d,k)=>{
-      if(mine.indexOf(k)<0)return;
+    mine.forEach(k=>{const d=drills[k];
       if((setOf(d)==='board'?drillGroup(d):d.group)!==type)return;
       any=true;
       const n=dwins[k], shade=winShade(n);
@@ -3108,6 +3161,11 @@ function prepHtml(id){
     if(p.references){
       return '<p class="preprefs">'+p.references.map(([label,url])=>
         '<a href="'+escapeHtml(url)+'" target="_blank" rel="noopener">'+escapeHtml(label)+'</a>').join(' · ')+'</p>';
+    }
+    if(p.rmap){
+      const line=(cls,label,x)=>x?'<div class="rl '+cls+'"><span class="rk">'+label+'</span> '+escapeHtml(x[0])+'<div class="rfx">→ '+escapeHtml(x[1])+'</div></div>':'';
+      return '<div class="rmap">'+p.rmap.map(([r,nick,on,off])=>'<div class="rrow"><div class="rhd"><b>'+escapeHtml(r)+'</b><span>'+escapeHtml(nick)+'</span></div>'+
+        line('up','▲ On',on)+line('dn','▼ Blocked',off)+'</div>').join('')+'</div>';
     }
     if(p.diagram){
       const src='images/'+encodeURIComponent(p.diagram)+'.svg';
@@ -3880,7 +3938,7 @@ function gFind(text,block,used){
   }
   return out;
 }
-const GSKIP='button,a,svg,input,textarea,select,.gl,h1,h2,h3';
+const GSKIP='button,a,svg,input,textarea,select,.gl,h1,h2,h3,.rhd';
 function glossify(root,used){
   if(!root)return;
   const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];
