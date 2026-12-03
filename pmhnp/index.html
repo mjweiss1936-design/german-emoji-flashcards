@@ -404,6 +404,10 @@ body.labbing .foot{display:none}
 .lcard.ok .ldir button[aria-pressed="true"]{border-color:var(--duo);background:var(--okbg);color:var(--okfg)}
 .lcard.bad .ldir button[aria-pressed="true"]{border-color:var(--duo-red);background:var(--badbg);color:var(--badfg)}
 .ldir button:disabled{opacity:.45}.ldir button[aria-pressed="true"]:disabled{opacity:1}
+.lclue{margin:8px 0 0;font-size:14.5px;font-weight:700;line-height:1.35;color:var(--badfg)}
+.lclue.near{color:var(--okfg)}
+.lcard input.miss{border-color:var(--duo-red);box-shadow:0 0 0 1px var(--duo-red)}
+.lcard input.hit{border-color:var(--duo);box-shadow:0 0 0 1px var(--duo)}
 .lpeek{display:block;margin:10px 0 0 auto;min-height:36px;padding:4px 14px;border-radius:999px;border-color:transparent;background:var(--soft);color:var(--accent);font-size:13.5px;font-weight:700}
 /* ---------- glossary: dotted words open a definition bubble ---------- */
 .gl{cursor:pointer;-webkit-text-decoration:underline dotted;text-decoration:underline dotted;text-decoration-color:color-mix(in srgb,var(--accent) 75%,transparent);text-decoration-thickness:2px;text-underline-offset:3px;border-radius:4px;-webkit-tap-highlight-color:transparent}
@@ -505,7 +509,7 @@ body.glossing .foot{display:none}
 <div id="lmenu">
 <div class="stats"><span id="lsolved"></span></div>
 <div class="track" aria-hidden="true"><span id="lbar" style="background:var(--good);width:0"></span></div>
-<p class="muted">Two at a time. Type the low and the high, or tap High, Low or Normal when the question is how a condition moves a lab. Drug levels match this deck. Glucose and A1C use usual adult board cutoffs. Stuck? Tap 👁 Show answer to look, then tap the box and it hides so you can type it from memory. A right answer is saved when you didn’t peek; a peeked one comes back at the end of the set.</p>
+<p class="muted">Two at a time. Type the low and the high (.6 or 0.6 both work), or tap High, Low or Normal when the question is how a condition moves a lab. Usual lab ranges count when you’re close, since labs differ a little. Drug levels and cutoffs must be exact; a miss tells you which box is off and whether to go higher or lower. Stuck? Tap 👁 Show answer to look, then tap the box and it hides so you can type it from memory. A right answer is saved when you didn’t peek; a peeked one comes back at the end of the set.</p>
 <button id="lstart" class="duo" type="button">▶ Start</button>
 <div id="lgroups"></div>
 </div>
@@ -2813,13 +2817,13 @@ document.addEventListener('click',unlockAudio);
 const LabCK='pmhnp_labs', LabLS='pmhnp-labs-v1';
 const LAB_GROUPS=[['cbc','🩸 CBC and clozapine ANC'],['lithium','💊 Lithium numbers'],['levels','🧪 Other drug levels'],['meta','⚖️ Glucose and A1C'],['shift','🔀 How a condition moves the lab']];
 const LABS=[
-{g:'cbc',kind:'range',q:'Normal white blood cell count',unit:'×10³/µL',lo:4.5,hi:11,also:[[4,11],[5,10]],scale:1000,show:'4.5–11 ×10³/µL',note:'Same as 4,500–11,000/µL. 4–11 and 5–10 are accepted.'},
-{g:'cbc',kind:'range',q:'Usual absolute neutrophil count',unit:'×10³/µL',lo:1.5,hi:8,also:[[1.5,7.5],[2,7]],scale:1000,show:'1.5–8.0 ×10³/µL',note:'Same as 1,500–8,000/µL. Clozapine decisions use the cutoffs below, not this whole span.'},
-{g:'cbc',kind:'range',q:'Hemoglobin, adult women',unit:'g/dL',lo:12,hi:16,also:[[12,15.5],[12,15]],show:'12–16 g/dL',note:'12–15 g/dL is accepted.'},
-{g:'cbc',kind:'range',q:'Hemoglobin, adult men',unit:'g/dL',lo:13.5,hi:17.5,also:[[14,18],[13,17]],show:'13.5–17.5 g/dL',note:'14–18 g/dL is accepted.'},
-{g:'cbc',kind:'range',q:'Hematocrit, adult women',unit:'%',lo:36,hi:46,also:[[36,48],[37,47]],show:'36–46%',note:'36–48% and 37–47% are accepted.'},
-{g:'cbc',kind:'range',q:'Hematocrit, adult men',unit:'%',lo:41,hi:53,also:[[40,54],[42,52]],show:'41–53%',note:'40–54% and 42–52% are accepted.'},
-{g:'cbc',kind:'range',q:'Platelet count',unit:'×10³/µL',lo:150,hi:450,also:[[150,400]],scale:1000,show:'150–450 ×10³/µL',note:'Same as 150,000–450,000/µL. Valproate can push this down. 150–400 is accepted.'},
+{g:'cbc',kind:'range',q:'Normal white blood cell count',unit:'×10³/µL',lo:4.5,hi:11,also:[[4,11],[5,10]],scale:1000,tol:0.5,show:'4.5–11 ×10³/µL',note:'Same as 4,500–11,000/µL. 4–11 and 5–10 are accepted.'},
+{g:'cbc',kind:'range',q:'Usual absolute neutrophil count',unit:'×10³/µL',lo:1.5,hi:8,also:[[1.5,7.5],[2,7]],scale:1000,tol:0.2,show:'1.5–8.0 ×10³/µL',note:'Same as 1,500–8,000/µL. Clozapine decisions use the cutoffs below, not this whole span.'},
+{g:'cbc',kind:'range',q:'Hemoglobin, adult women',unit:'g/dL',lo:12,hi:16,also:[[12,15.5],[12,15]],tol:0.5,show:'12–16 g/dL',note:'12–15 g/dL is accepted.'},
+{g:'cbc',kind:'range',q:'Hemoglobin, adult men',unit:'g/dL',lo:13.5,hi:17.5,also:[[14,18],[13,17]],tol:0.5,show:'13.5–17.5 g/dL',note:'14–18 g/dL is accepted.'},
+{g:'cbc',kind:'range',q:'Hematocrit, adult women',unit:'%',lo:36,hi:46,also:[[36,48],[37,47]],tol:1,show:'36–46%',note:'36–48% and 37–47% are accepted.'},
+{g:'cbc',kind:'range',q:'Hematocrit, adult men',unit:'%',lo:41,hi:53,also:[[40,54],[42,52]],tol:1,show:'41–53%',note:'40–54% and 42–52% are accepted.'},
+{g:'cbc',kind:'range',q:'Platelet count',unit:'×10³/µL',lo:150,hi:450,also:[[150,400]],scale:1000,tol:10,show:'150–450 ×10³/µL',note:'Same as 150,000–450,000/µL. Valproate can push this down. 150–400 is accepted.'},
 {g:'cbc',kind:'min',q:'Minimum ANC to start clozapine, general population',unit:'×10³/µL',n:1.5,scale:1000,show:'≥ 1.5 ×10³/µL (1,500/µL)',note:'This deck’s floor for the general population. Duffy-null uses 1,000/µL instead.'},
 {g:'cbc',kind:'min',q:'Minimum ANC to start clozapine with Duffy-null neutrophil count',unit:'×10³/µL',n:1,scale:1000,show:'≥ 1.0 ×10³/µL (1,000/µL)',note:'Also the count that ends a hold after a confirmed ANC around 800/µL: follow it daily until it is back to at least 1,000/µL.'},
 {g:'cbc',kind:'below',q:'Severe neutropenia on clozapine is an ANC below this number',unit:'×10³/µL',n:0.5,scale:1000,show:'below 0.5 ×10³/µL (500/µL)',note:'Fever plus this count is an infection emergency. This deck also says to interrupt for a severe drop under 500/µL.'},
@@ -2827,15 +2831,15 @@ const LABS=[
 {g:'lithium',kind:'range',q:'Lithium for acute mania, 12-hour trough',unit:'mEq/L',lo:0.8,hi:1.2,show:'0.8–1.2 mEq/L',note:'This deck teaches 0.8–1.2 for acute mania. An older 1.0–1.5 window is not counted.'},
 {g:'lithium',kind:'num',q:'Hours from the last lithium dose to the trough draw',unit:'hours',n:12,show:'12 hours',note:'Draw it before the morning dose when the evening dose was about 12 hours earlier.'},
 {g:'lithium',kind:'above',q:'Lithium toxicity risk rises above this 12-hour trough',unit:'mEq/L',n:1.2,show:'above 1.2 mEq/L',note:'The card’s axis also marks 1.5 and 2.0. The line this deck wants is above 1.2. Coarse tremor, vomiting, and diarrhea are early toxicity.'},
-{g:'lithium',kind:'range',q:'Usual adult TSH',unit:'mIU/L',lo:0.4,hi:4.5,also:[[0.5,5],[0.4,4]],show:'0.4–4.5 mIU/L',note:'Usual adult range, so a high result stands out. Long-term lithium can raise TSH. 0.5–5 and 0.4–4 are accepted.'},
-{g:'lithium',kind:'range',q:'Usual adult serum creatinine',unit:'mg/dL',lo:0.6,hi:1.2,also:[[0.5,1.3],[0.7,1.3]],show:'0.6–1.2 mg/dL',note:'Usual adult range. Lithium is cleared by the kidney, so follow creatinine and eGFR. 0.5–1.3 and 0.7–1.3 are accepted.'},
-{g:'lithium',kind:'range',q:'Usual adult serum calcium',unit:'mg/dL',lo:8.5,hi:10.5,also:[[8.6,10.2],[9,10.5]],show:'8.5–10.5 mg/dL',note:'Usual adult range. Long-term lithium can raise calcium. 8.6–10.2 and 9–10.5 are accepted.'},
-{g:'lithium',kind:'range',q:'Usual adult serum sodium',unit:'mEq/L',lo:135,hi:145,show:'135–145 mEq/L',note:'Nephrogenic diabetes insipidus from lithium pushes sodium up. SIADH pushes it down. A low-salt diet raises the lithium level.'},
+{g:'lithium',kind:'range',q:'Usual adult TSH',unit:'mIU/L',lo:0.4,hi:4.5,also:[[0.5,5],[0.4,4]],tol:[0.1,0.3],show:'0.4–4.5 mIU/L',note:'Usual adult range, so a high result stands out. Long-term lithium can raise TSH. 0.5–5 and 0.4–4 are accepted.'},
+{g:'lithium',kind:'range',q:'Usual adult serum creatinine',unit:'mg/dL',lo:0.6,hi:1.2,also:[[0.5,1.3],[0.7,1.3]],tol:0.1,show:'0.6–1.2 mg/dL',note:'Usual adult range. Lithium is cleared by the kidney, so follow creatinine and eGFR. 0.5–1.3 and 0.7–1.3 are accepted.'},
+{g:'lithium',kind:'range',q:'Usual adult serum calcium',unit:'mg/dL',lo:8.5,hi:10.5,also:[[8.6,10.2],[9,10.5]],tol:0.2,show:'8.5–10.5 mg/dL',note:'Usual adult range. Long-term lithium can raise calcium. 8.6–10.2 and 9–10.5 are accepted.'},
+{g:'lithium',kind:'range',q:'Usual adult serum sodium',unit:'mEq/L',lo:135,hi:145,tol:1,show:'135–145 mEq/L',note:'Nephrogenic diabetes insipidus from lithium pushes sodium up. SIADH pushes it down. A low-salt diet raises the lithium level.'},
 {g:'levels',kind:'range',q:'Valproate trough level',unit:'mcg/mL',lo:50,hi:125,also:[[50,100]],show:'50–125 mcg/mL',note:'This deck uses 50–125 mcg/mL. 50–100 is also accepted. Check LFTs and platelets.'},
 {g:'levels',kind:'range',q:'Carbamazepine trough level',unit:'mcg/mL',lo:4,hi:12,also:[[8,12]],show:'4–12 mcg/mL',note:'A common board window is 4–12 mcg/mL. 8–12 is also accepted. This deck’s monitoring points are HLA-B*1502, CBC, and sodium.'},
 {g:'levels',kind:'range',q:'Nortriptyline therapeutic window',unit:'ng/mL',lo:50,hi:150,show:'50–150 ng/mL',note:'This deck’s window for nortriptyline.'},
 {g:'levels',kind:'range',q:'Clozapine trough used for treatment-resistant schizophrenia',unit:'ng/mL',lo:350,hi:600,show:'350–600 ng/mL',note:'About a 12-hour trough of clozapine itself, not clozapine plus norclozapine. Above 600, dose-related effects get more likely.'},
-{g:'meta',kind:'range',q:'Normal fasting glucose',unit:'mg/dL',lo:70,hi:99,also:[[70,100]],show:'70–99 mg/dL',note:'Usual adult board range. This deck says to check fasting glucose or A1C on a second-generation antipsychotic. It does not print this cutoff. 70–100 is accepted.'},
+{g:'meta',kind:'range',q:'Normal fasting glucose',unit:'mg/dL',lo:70,hi:99,also:[[70,100]],tol:[5,0],show:'70–99 mg/dL',note:'Usual adult board range. This deck says to check fasting glucose or A1C on a second-generation antipsychotic. It does not print this cutoff. 70–100 is accepted.'},
 {g:'meta',kind:'below',q:'A normal A1C stays under this percent',unit:'%',n:5.7,show:'under 5.7%',note:'Usual adult cutoff. Prediabetes on many boards starts at 5.7%. This deck says to check A1C. It does not print this number.'},
 {g:'meta',kind:'min',q:'Diabetes-range fasting glucose is at or above this number',unit:'mg/dL',n:126,show:'≥ 126 mg/dL',note:'Usual adult diagnostic cutoff on a fasting sample.'},
 {g:'meta',kind:'min',q:'Diabetes-range A1C is at or above this percent',unit:'%',n:6.5,show:'≥ 6.5%',note:'Usual adult diagnostic cutoff.'},
@@ -2886,33 +2890,59 @@ function loadLabs(){
 }
 function saveLabs(){const v=labCode();setCookie(LabCK,v);lsSet(LabLS,v)}
 function num(s){
-  let t=String(s==null?'':s).trim().replace(/,/g,'');
-  t=t.replace(/^(below|under|above|over|at least|greater than|less than|more than|>=|<=|>|<|≥|≤)\s*/i,'');
+  let t=String(s==null?'':s).trim();
+  t=t.replace(/^(below|under|above|over|at least|greater than|less than|more than|about|around|approx\.?|>=|<=|>|<|≥|≤|~|≈)\s*/i,'');
   t=t.replace(/\s*[a-zA-Zµμ/%×^].*$/,'').trim();
-  if(!/^\d+(\.\d+)?$/.test(t))return null;
+  if(/^\d*,\d{1,2}$/.test(t))t=t.replace(',','.');   /* 0,6 typed with a decimal comma */
+  t=t.replace(/,/g,'');
+  if(!/^(\d+\.?\d*|\.\d+)$/.test(t))return null;   /* .6, 0.6 and 6. all count */
   return +t;
 }
 function sameNum(a,b){return Math.abs(a-b)<=1e-6}
 function splitRange(s){
-  const t=String(s).trim().replace(/,/g,'');
-  const m=t.match(/^((?:below|under|above|over|at least|>=|<=|>|<|≥|≤)?\s*\d+(?:\.\d+)?)\s*(?:-|–|—|to)\s*((?:below|under|above|over|at least|>=|<=|>|<|≥|≤)?\s*\d+(?:\.\d+)?)$/i);
+  const N='(?:below|under|above|over|at least|about|around|>=|<=|>|<|≥|≤|~|≈)?\\s*(?:\\d[\\d,]*(?:\\.\\d*)?|\\.\\d+)';
+  const m=String(s).trim().match(new RegExp('^(?:between\\s+)?('+N+')\\s*(?:-|–|—|to|and)\\s*('+N+')\\s*(?:[a-zA-Zµμ/%×^].*)?$','i'));
   if(!m)return null;
   const a=num(m[1]), b=num(m[2]);
   return a==null||b==null?null:[a,b];
 }
-function rangeOk(it,a,b){
-  const pairs=[[it.lo,it.hi]].concat(it.also||[]), scales=[1];
-  if(it.scale)scales.push(it.scale);
-  for(const [lo,hi] of pairs)for(const sc of scales){
-    const x=lo*sc, y=hi*sc;
-    if((sameNum(a,x)&&sameNum(b,y))||(sameNum(a,y)&&sameNum(b,x)))return true;
+/* Usual lab ranges carry tol: labs differ a little, so a close bound counts. Drug levels and cutoffs have no tol and must be exact.
+   A miss gets a clue on the card: which box is off and which way to go. */
+function labTol(it){return it.tol==null?[0,0]:Array.isArray(it.tol)?it.tol:[it.tol,it.tol]}
+function nearBound(v,anchors,tol){
+  let near=anchors[0],ok=false,exact=false;
+  for(const x of anchors){
+    if(Math.abs(v-x)<Math.abs(v-near))near=x;
+    if(sameNum(v,x))exact=true;
+    if(Math.abs(v-x)<=tol+1e-6)ok=true;
   }
-  return false;
+  return {ok:ok||exact,exact,near,gap:Math.abs(v-near)};
 }
-function oneOk(it,v){
-  const targets=[it.n];
-  if(it.scale){targets.push(it.n*it.scale);if(it.n>=50)targets.push(it.n/it.scale)}
-  return targets.some(t=>sameNum(v,t));
+function rangeGrade(it,a,b){
+  const lo=Math.min(a,b),hi=Math.max(a,b),pairs=[[it.lo,it.hi]].concat(it.also||[]),[tl,th]=labTol(it);
+  let best=null;
+  for(const sc of it.scale?[1,it.scale]:[1]){
+    const L=nearBound(lo,pairs.map(p=>p[0]*sc),tl*sc),H=nearBound(hi,pairs.map(p=>p[1]*sc),th*sc);
+    const r={ok:L.ok&&H.ok,exact:L.exact&&H.exact,L,H,lo,hi,span:(it.hi-it.lo)*sc,score:(L.ok?1:0)+(H.ok?1:0),off:(L.gap+H.gap)/sc};
+    if(!best||r.score>best.score||(r.score===best.score&&r.off<best.off))best=r;
+  }
+  best.swapped=a>b;
+  return best;
+}
+function oneGrade(it,v){
+  const t=[[it.n,1]];
+  if(it.scale){t.push([it.n*it.scale,it.scale]);if(it.n>=50)t.push([it.n/it.scale,1/it.scale])}
+  let best=null;
+  for(const [x,sc] of t){
+    const ok=sameNum(v,x),r={ok,exact:ok,near:x,gap:Math.abs(v-x),off:Math.abs(v-x)/sc};
+    if(!best||(ok&&!best.ok)||(ok===best.ok&&r.off<best.off))best=r;
+  }
+  return best;
+}
+/* "a little higher" when close, "go higher" when far */
+function labWay(v,b,span){
+  const bit=span>0?b.gap<=0.25*span:b.gap<=0.2*Math.abs(b.near);
+  return (bit?'a little ':'go ')+(v<b.near?'higher ⬆':'lower ⬇');
 }
 function dirOk(raw,expect){
   let t=String(raw).trim().toLowerCase().replace(/[.!]+$/,'').replace(/\s+/g,' ');
@@ -2931,16 +2961,34 @@ function labIncomplete(it,card){
   }
   return !v[0];
 }
-function labRight(it,card){
+/* Returns {ok, exact, clue, marks}: marks says which input box to outline (miss) or confirm (hit). */
+function labGrade(it,card){
   const v=labVals(card);
-  if(it.kind==='dir')return dirOk(v[0],it.dir);
+  if(it.kind==='dir'){const ok=dirOk(v[0],it.dir);return {ok,exact:ok}}
+  const TYPE='Type a number';
   if(it.kind==='range'){
-    let a=num(v[0]), b=num(v[1]);
-    if(b==null){const both=splitRange(v[0]);if(both){a=both[0];b=both[1]}}
-    return a!=null&&b!=null&&rangeOk(it,a,b);
+    let a=num(v[0]),b=num(v[1]),inOne=false;
+    if(b==null&&!String(v[1]||'').trim()){const both=splitRange(v[0]);if(both){a=both[0];b=both[1];inOne=true}}
+    if(a==null||b==null)return {ok:false,clue:TYPE+' in each box, like 0.6 or .6.',marks:[a==null?'miss':null,b==null?'miss':null]};
+    const r=rangeGrade(it,a,b),lowBox=inOne?0:r.swapped?1:0,highBox=inOne?0:r.swapped?0:1,marks=[null,null];
+    if(!r.ok){
+      marks[lowBox]=r.L.ok?'hit':'miss';marks[highBox]=r.H.ok&&marks[highBox]!=='miss'?'hit':'miss';
+      if(inOne&&!(r.L.ok&&r.H.ok))marks[0]='miss';
+    }
+    const clue=r.ok?'':[r.L.ok?'Low ✓':'Low: '+labWay(r.lo,r.L,r.span),r.H.ok?'High ✓':'High: '+labWay(r.hi,r.H,r.span)].join(' · ');
+    return {ok:r.ok,exact:r.exact,clue,marks};
   }
   const n=num(v[0]);
-  return n!=null&&oneOk(it,n);
+  if(n==null)return {ok:false,clue:TYPE+', like 0.6 or .6.',marks:['miss']};
+  const r=oneGrade(it,n),w=labWay(n,r,0);
+  return {ok:r.ok,exact:r.exact,clue:r.ok?'':w.charAt(0).toUpperCase()+w.slice(1),marks:[r.ok?null:'miss']};
+}
+/* One line under the boxes: the clue after a miss, or "close enough" after a near answer. */
+function labClue(card,text,cls){
+  let p=card.querySelector('.lclue');
+  if(!text){if(p)p.remove();return}
+  if(!p){p=document.createElement('p');card.querySelector('.lfields,.lone,.ldir').after(p)}
+  p.className='lclue'+(cls?' '+cls:'');p.textContent=text;
 }
 function labInput(){
   const i=document.createElement('input');
@@ -3038,12 +3086,15 @@ function checkLabs(){
   if(open.some(card=>labIncomplete(LABS[+card.dataset.i],card))){
     $('lfb').className='fb show bad';$('lfbTitle').textContent=cards.length>1?'Answer both':'Answer it first';$('lfbText').textContent='Then press Check.';return;
   }
-  let changed=false, pending=false;
+  let changed=false, pending=0, clued=false, close=0;
   cards.forEach(card=>{
     if(card.dataset.counted)return;
-    const it=LABS[+card.dataset.i], good=labRight(it,card);
+    const it=LABS[+card.dataset.i], r=labGrade(it,card), good=r.ok;
     card.classList.toggle('ok',good);card.classList.toggle('bad',!good);
-    if(!good){pending=true;return}
+    card.querySelectorAll('input').forEach((el,k)=>{const m=!good&&r.marks?r.marks[k]:null;el.classList.toggle('miss',m==='miss');el.classList.toggle('hit',m==='hit')});
+    if(good&&!r.exact)close++;
+    labClue(card,good?(r.exact?'':'≈ Close enough. Labs differ a little, so learn the textbook range below.'):r.clue||'',good?'near':'');
+    if(!good){pending++;if(r.clue)clued=true;return}
     const i=+card.dataset.i;
     /* A right answer after peeking is practice, not a save. */
     if(!card.dataset.peeked){labWins[i]=Math.min(9,(labWins[i]|0)+1);changed=true}
@@ -3052,9 +3103,9 @@ function checkLabs(){
   if(changed)saveLabs();
   if(pending){
     $('lfb').className='fb show bad';$('lfbTitle').textContent='Not quite';
-    $('lfbText').textContent=(changed?'The right one is saved. ':'')+'Fix the highlighted one and check again, or tap 👁 Show answer to peek. A miss is not saved.';
+    $('lfbText').textContent=(changed?'The right one is saved. ':'')+(clued?'The clue on the card says which way to go. ':'')+(pending>1?'Fix them':'Fix it')+' and check again, or tap 👁 Show answer to peek. A miss is not saved.';
     sfx.wrong();
-    const bad=document.querySelector('#lcards .lcard.bad input:not([readonly])');if(bad)bad.focus();
+    const bad=document.querySelector('#lcards input.miss:not([readonly])')||document.querySelector('#lcards .lcard.bad input:not([readonly])');if(bad)bad.focus();
     return;
   }
   LP.ok=true;
@@ -3062,8 +3113,8 @@ function checkLabs(){
   const peeked=cards.filter(c=>c.dataset.peeked).map(c=>+c.dataset.i),kept=cards.length-peeked.length;
   LP.again.push(...peeked);
   $('lfb').className='fb show ok';$('lfbTitle').textContent=PRAISE[Math.floor(Math.random()*PRAISE.length)];
-  $('lfbText').textContent=!peeked.length?'Saved. That one counts.'
-    :(kept?'The one you knew is saved. ':'')+`You peeked at ${peeked.length===1?(cards.length>1?'one':'it'):'both'}, so ${peeked.length===1?'it comes':'they come'} back at the end of this set to try from memory.`;
+  $('lfbText').textContent=(!peeked.length?(cards.length>1?'Saved. Both count.':'Saved. That one counts.')
+    :(kept?'The one you knew is saved. ':'')+`You peeked at ${peeked.length===1?(cards.length>1?'one':'it'):'both'}, so ${peeked.length===1?'it comes':'they come'} back at the end of this set to try from memory.`)+(close?' Close counts for usual lab ranges, but learn the textbook numbers.':'');
   sfx.correct();
   $('lbtns').replaceChildren(btn('Continue','',nextLab));
 }
@@ -3098,6 +3149,7 @@ $('lcards').addEventListener('click',e=>{
   for(const b of d.parentElement.children)b.setAttribute('aria-pressed',String(b===d));
   card.classList.remove('bad');sfx.pick();
 });
+$('lcards').addEventListener('input',e=>{if(e.target instanceof HTMLInputElement)e.target.classList.remove('miss','hit')});
 $('lcards').addEventListener('focusin',e=>{
   if(!(e.target instanceof HTMLInputElement)||e.target.readOnly)return;
   const card=e.target.closest('.lcard');if(card)labPeek(card,false);
