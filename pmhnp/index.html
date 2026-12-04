@@ -163,6 +163,9 @@ body.pearls .filters,body.pearls #browse,body.pearls .keys{display:none}
 .mi.msel{border-color:var(--blue);background:var(--selbg);transform:translateY(-1px)}
 .mi.ok,.mi.ok:disabled{border-color:var(--mc);background:color-mix(in srgb,var(--mc) 20%,var(--card));color:var(--text);opacity:1;animation:pop .3s;box-shadow:0 0 0 3px color-mix(in srgb,var(--mc) 28%,transparent)}
 .mi.no{border-color:var(--duo-red);background:var(--badbg);animation:shake .35s}
+.mi .mx{display:block;margin-top:3px;font:600 10.5px/1.2 -apple-system,system-ui,sans-serif;color:var(--muted)}
+.mi .mk{position:absolute;top:-9px;right:-7px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:900 13px/1 var(--round);font-style:normal;color:#fff;background:var(--duo-red);box-shadow:0 1px 3px #0003;animation:pop .3s;z-index:3}
+.mi.ok .mk{background:#16a34a}
 /* ---------- card visuals (drawn in the page so they follow light and dark mode) ---------- */
 .vis{display:grid;gap:12px;margin:0;padding:13px 12px;border-radius:18px;background:var(--vbg);border:1px solid var(--line);font-size:14px;line-height:1.35}
 .vis .vt{margin:0;font:750 13px/1.25 var(--round);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
@@ -1524,9 +1527,12 @@ function stepper(c){
 
 /* ---------- pearls: tap-to-match exercises ----------
    study[id].m = {rounds:[{h:'heading', pairs:[[left,right],…]}], note}
-   Tap one item on each side; a correct pair lights up in its own color and a line joins them. */
+   Tap one item on each side. A right pair turns green with a ✓ and a line joins them; a wrong pair gets ✕ marks
+   (red means wrong only). An acronym shows its full name in small type, from the glossary. */
 let mt=null;
-const MC=['#3b82f6','#16a34a','#e5484d','#f59e0b','#8b5cf6','#0ea5a4'];
+const MC=['#16a34a'];
+const mAbbr=t=>{const k=String(t).trim();if(!/^[A-Z][A-Za-z0-9\-\/]{1,9}$/.test(k)||(k.match(/[A-Z]/g)||[]).length<2)return '';const ix=GIX.get(k);return ix!=null&&GLOSS[ix].x?GLOSS[ix].x:''};
+const mBody=(t,d,bad)=>`${md(t)}${mAbbr(t)?`<small class="mx">${esc(mAbbr(t))}</small>`:''}${d?'<i class="mk" aria-hidden="true">✓</i>':bad?'<i class="mk" aria-hidden="true">✕</i>':''}`;
 function newRound(n){const order=[...Array(n).keys()];do{for(let j=n-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[order[j],order[k]]=[order[k],order[j]]}}while(n>1&&order.every((x,j)=>x===j));return order}
 function matchState(s){if(!mt){mt={r:0,order:newRound(s.m.rounds[0].pairs.length),done:[],selL:null,selR:null,bad:null,miss:0,finished:false}}return mt}
 function renderMatch(c,s){
@@ -1535,9 +1541,9 @@ function renderMatch(c,s){
   $('ovals').innerHTML='';
   const sp=c.q.indexOf(' ');
   let h=`<h2 class="qtitle"><span class="qe">${c.q.slice(0,sp)}</span>${esc(c.q.slice(sp+1))}</h2><p class="mhead">${md(R.h)}</p><div class="mgrid" id="mgrid"><svg class="mlines" id="mlines"></svg><div class="mcol">`;
-  R.pairs.forEach((p,ix)=>{const d=m.done.includes(ix);h+=`<button type="button" class="mi${d?' ok':''}${m.selL===ix?' msel':''}${m.bad&&m.bad[0]==='L'&&m.bad[1]===ix?' no':''}" data-side="L" data-ix="${ix}"${d?` style="--mc:${MC[ix%MC.length]}" disabled`:''}>${md(p[0])}</button>`});
+  R.pairs.forEach((p,ix)=>{const d=m.done.includes(ix),b=m.bad&&m.bad.L===ix;h+=`<button type="button" class="mi${d?' ok':''}${m.selL===ix?' msel':''}${b?' no':''}" data-side="L" data-ix="${ix}"${d?` style="--mc:${MC[ix%MC.length]}" disabled`:''}>${mBody(p[0],d,b)}</button>`});
   h+='</div><div class="mcol">';
-  m.order.forEach(ix=>{const d=m.done.includes(ix);h+=`<button type="button" class="mi${d?' ok':''}${m.selR===ix?' msel':''}${m.bad&&m.bad[0]==='R'&&m.bad[1]===ix?' no':''}" data-side="R" data-ix="${ix}"${d?` style="--mc:${MC[ix%MC.length]}" disabled`:''}>${md(R.pairs[ix][1])}</button>`});
+  m.order.forEach(ix=>{const d=m.done.includes(ix),b=m.bad&&m.bad.R===ix;h+=`<button type="button" class="mi${d?' ok':''}${m.selR===ix?' msel':''}${b?' no':''}" data-side="R" data-ix="${ix}"${d?` style="--mc:${MC[ix%MC.length]}" disabled`:''}>${mBody(R.pairs[ix][1],d,b)}</button>`});
   h+='</div></div>';
   const allDone=m.done.length===n;
   if(allDone)h+=m.r<s.m.rounds.length-1?`<div class="qfb ok" role="status"><b>Round ${m.r+1} done! ✓</b>Next round: same terms, new matches.</div>`
@@ -1566,7 +1572,7 @@ function matchTap(side,ix){
   if(side==='L')m.selL=m.selL===ix?null:ix;else m.selR=m.selR===ix?null:ix;
   if(m.selL!==null&&m.selR!==null){
     if(m.selL===m.selR){m.done.push(m.selL);m.fresh=m.selL;sfx.correct()}
-    else{m.miss++;m.bad=side==='L'?['L',m.selL]:['R',m.selR];sfx.wrong()}
+    else{m.miss++;m.bad={L:m.selL,R:m.selR};sfx.wrong()}
     m.selL=m.selR=null;
     if(m.done.length===s.m.rounds[m.r].pairs.length&&m.r===s.m.rounds.length-1&&!m.finished){
       m.finished=true;status[c.id]=m.miss?'learned':'memorized';save();setTimeout(()=>sfx.win(),300);
@@ -3824,6 +3830,7 @@ const GLOSS=[
 {"t":"Dopamine pathways","c":"brain","d":"The four dopamine tracts that explain what antipsychotics do. Blocking D2 helps in one (mesolimbic) and causes side effects in the other three.","p":"310","has":["Mesolimbic pathway","Mesocortical pathway","Nigrostriatal pathway","Tuberoinfundibular pathway"],"r":"four[\\s ]+dopamine[\\s ]+pathways(?:e?s)?|Dopamine[\\s ]+pathways(?:e?s)?|dopamine[\\s ]+pathway(?:e?s)?|dopamine[\\s ]+tracts(?:e?s)?","k":"four dopamine pathways dopamine pathway dopamine tracts"},
 {"t":"Doxepin","c":"drug","d":"Tricyclic antidepressant; low doses act as a sleep aid","x":"Silenor","use":"Depression and anxiety (full doses); insomnia with trouble staying asleep (Silenor 3–6 mg); itching (cream).","moa":"At antidepressant doses it blocks serotonin and norepinephrine reuptake. At 3–6 mg it works almost only as an H1 (histamine) blocker.","pl":["✅ Low-dose doxepin (6 mg or less) is acceptable for sleep in older adults on the Beers list.","⚠️ Full doses are anticholinergic and dangerous in overdose like other TCAs."],"p":"143","see":["TCA","Histamine"],"r":"Doxepin(?:e?s)?|Silenor(?:e?s)?","k":"silenor"},
 {"t":"DRESS","c":"rx","d":"A delayed (2–8 weeks) severe drug reaction: rash, fever, swollen glands, and organ inflammation, often the liver. Can occur with carbamazepine and lamotrigine.","x":"Drug reaction with eosinophilia and systemic symptoms","p":"309","r":"Drug[\\s ]+reaction[\\s ]+with[\\s ]+eosinophilia[\\s ]+and[\\s ]+systemic[\\s ]+symptoms(?:e?s)?","R":"DRESS(?:e?s)?","k":"drug reaction with eosinophilia and systemic symptoms"},
+{"t":"DRS","c":"tool","d":"Longer rating of thinking in dementia (attention, initiation, construction, concepts, memory). It stages severity more fully than a quick screen.","x":"Mattis Dementia Rating Scale","R":"Mattis[\\s ]+Dementia[\\s ]+Rating[\\s ]+Scale(?:e?s)?|DRS[-–‑]2|DRS(?:e?s)?","k":"mattis dementia rating scale drs-2"},
 {"t":"DRSP","c":"tool","d":"A daily symptom diary used to confirm PMDD over at least 2 menstrual cycles.","x":"Daily Record of Severity of Problems","R":"Daily[\\s ]+Record[\\s ]+of[\\s ]+Severity[\\s ]+of[\\s ]+Problems(?:e?s)?|DRSP(?:e?s)?","k":"daily record of severity of problems"},
 {"t":"DSM-5-TR","c":"tool","d":"The Diagnostic and Statistical Manual of Mental Disorders, 5th edition, text revision (2022): the US manual of psychiatric diagnoses and their criteria.","x":"Diagnostic and Statistical Manual of Mental Disorders, 5th edition, text revision","p":"360","R":"DSM[-–‑]5[-–‑]TR(?:e?s)?|DSM[-–‑]5|DSM(?:e?s)?","k":"dsm-5 dsm"},
 {"t":"DTs","c":"sud","d":"Severe alcohol withdrawal with delirium, hallucinations, fever, and unstable vital signs, usually 2–4 days after the last drink. A medical emergency; treat with benzodiazepines.","x":"Delirium tremens","p":"382","r":"Delirium[\\s ]+tremens(?:e?s)?","R":"DTs(?:e?s)?|DT(?:e?s)?","k":"delirium tremens dt"},
@@ -3884,6 +3891,7 @@ const GLOSS=[
 {"t":"GAD-7","c":"tool","d":"7-question anxiety screen; 10 or more suggests clinically important anxiety.","p":"259","R":"GAD[-–‑]7","k":""},
 {"t":"Galactorrhea","c":"rx","d":"Milky nipple discharge not related to breastfeeding; a sign of high prolactin (for example, from risperidone).","r":"Galactorrhea(?:e?s)?","k":""},
 {"t":"Galantamine","c":"drug","d":"Cholinesterase inhibitor","x":"Razadyne","use":"Mild to moderate Alzheimer dementia.","moa":"Blocks acetylcholinesterase and also boosts nicotinic receptors.","pl":["⚠️ Nausea and slow heart rate; adjust the dose in liver or kidney disease."],"see":["Cholinesterase inhibitor"],"r":"Galantamine(?:e?s)?|Razadyne(?:e?s)?","k":"razadyne"},
+{"t":"GDS","c":"tool","d":"Yes-or-no depression screen for older adults (15- or 30-item). It leans less on body symptoms that overlap with aging. A poor fit in severe dementia.","x":"Geriatric Depression Scale","p":"133","R":"Geriatric[\\s ]+Depression[\\s ]+Scale(?:e?s)?|GDS(?:e?s)?","k":"geriatric depression scale"},
 {"t":"Generativity vs. stagnation","c":"dev","d":"Erikson stage 7 (about 35–65): giving to the next generation through work, parenting, and mentoring. Strength: care.","p":"50","r":"Generativity[\\s ]+(?:vs\\.?|versus)[\\s ]+stagnation(?:e?s)?","k":""},
 {"t":"GFR","c":"lab","d":"How well the kidneys filter blood; checked with lithium. A low GFR means kidney-cleared drugs build up.","x":"Glomerular filtration rate","r":"Glomerular[\\s ]+filtration[\\s ]+rate(?:e?s)?","R":"eGFR(?:e?s)?|GFR(?:e?s)?","k":"glomerular filtration rate egfr"},
 {"t":"GGT","c":"lab","d":"A liver enzyme that rises with heavy drinking; a marker of recent heavy alcohol use.","x":"Gamma-glutamyl transferase","p":"120","r":"Gamma[-–‑]glutamyl[\\s ]+transferase(?:e?s)?","R":"GGT(?:e?s)?","k":"gamma-glutamyl transferase"},
