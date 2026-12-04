@@ -358,6 +358,10 @@ header.top{display:flex;align-items:flex-start;justify-content:space-between;gap
 .bank.match{flex-direction:column;align-items:stretch}
 .bank.match .tile,.buckets.match .tile{width:100%;max-width:100%;min-width:0}
 .bank.match .tile>span,.buckets.match .tile>span{min-width:0;white-space:normal}
+/* Match drills: a filled case shrinks 10% and placed tiles leave the bank, so the rest slide up within reach. */
+.buckets.match .bucket.filled h3{font-size:12.2px}
+.buckets.match .bucket.filled .tile{font-size:10.4px}
+.bank.match .tile.used{display:none}
 .checkbar{position:sticky;bottom:0;z-index:6;margin-top:10px;padding:12px 0 max(10px,env(safe-area-inset-bottom));background:linear-gradient(to bottom,transparent,var(--bg) 14px)}
 .duo{width:100%;min-height:46px;border:0;border-bottom:4px solid var(--duo-dark);background:var(--duo);color:#fff;font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;border-radius:14px}
 .duo.red{background:var(--duo-red);border-bottom-color:var(--duo-red-dark)}
@@ -3415,6 +3419,8 @@ function mkTile(it){
   return b;
 }
 function renderPlayer(){
+  /* Remember where each bank tile sat, so tiles that move can glide to their new spot. */
+  const was=new Map([...$('bank').children].filter(t=>!t.classList.contains('used')).map(t=>[t.dataset.item,t.getBoundingClientRect().top]));
   const d=P.d,n=d.items.length,board=$('board');board.replaceChildren();
   const mine=indicesFor(setOf(d));const solved=mine.filter(k=>dwins[k]>0).length;$('pbar').style.width=(mine.length?100*solved/mine.length:0)+'%';
   $('dsound').textContent=soundOn?'🔊':'🔇';$('dsound').setAttribute('aria-label',soundOn?'Sound on. Tap to mute.':'Sound off. Tap to turn on.');
@@ -3447,6 +3453,7 @@ function renderPlayer(){
       const h=document.createElement('h3');h.textContent=em?`${em} ${name}`:name;
       const drop=document.createElement('div');drop.className='drop';
       P.place.forEach((pb,it)=>{if(pb===bk)drop.append(mkTile(it))});
+      if(drop.childElementCount)b.classList.add('filled');
       b.append(h,drop);
       if(tl){
         /* Timeline rows: a shared axis, with each disorder's window drawn once the drill is solved. */
@@ -3472,6 +3479,10 @@ function renderPlayer(){
     bank.append(t);
   }
   bank.hidden=P.checked&&d.type!=='pick';
+  if(!bank.hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches)for(const t of bank.children){
+    const y=was.get(t.dataset.item);if(y==null||t.classList.contains('used'))continue;
+    const dy=y-t.getBoundingClientRect().top;if(Math.abs(dy)>2)t.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:240,easing:'ease-out'});
+  }
   P.pop=-1;
   renderBar();
 }
