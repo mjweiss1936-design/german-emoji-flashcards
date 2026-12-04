@@ -1444,15 +1444,15 @@ function startQuiz(){stage='quiz';quiz=newQuiz();render();toTop()}
 function pick(slot){
   const c=cur();if(!c||stage!=='quiz'||!quiz||quiz.pick>=0)return;
   quiz.pick=slot;quiz.right=quiz.order[slot]===0;
-  if(quiz.right){if(status[c.id]!=='memorized')status[c.id]='learned';sfx.correct()}
-  else{status[c.id]='missed';sfx.wrong()}
+  if(quiz.right){if(status[c.id]!=='memorized')status[c.id]='learned';sfx.correct();brainHappy()}
+  else{status[c.id]='missed';sfx.wrong();brainPop(4)}
   save();render();
 }
 function startSay(){stage='say';say={hit:[],shown:false,hint:false,heard:'',done:null};render();toTop()}
 function finishSay(ok){
   const c=cur();if(!c||!say||say.done)return;
   stopListening();say.done=ok?'yes':'no';
-  if(ok){status[c.id]='memorized';sfx.win()}
+  if(ok){status[c.id]='memorized';sfx.win();brainHappy()}
   else{if(status[c.id]==='memorized')status[c.id]='learned';sfx.back()}
   save();render();
 }
@@ -1580,10 +1580,10 @@ function matchTap(side,ix){
   if(side==='L')m.selL=m.selL===ix?null:ix;else m.selR=m.selR===ix?null:ix;
   if(m.selL!==null&&m.selR!==null){
     if(m.selL===m.selR){m.done.push(m.selL);m.fresh=m.selL;sfx.correct()}
-    else{m.miss++;m.bad={L:m.selL,R:m.selR};sfx.wrong()}
+    else{m.miss++;m.bad={L:m.selL,R:m.selR};sfx.wrong();brainPop(4)}
     m.selL=m.selR=null;
     if(m.done.length===s.m.rounds[m.r].pairs.length&&m.r===s.m.rounds.length-1&&!m.finished){
-      m.finished=true;status[c.id]=m.miss?'learned':'memorized';save();setTimeout(()=>sfx.win(),300);
+      m.finished=true;status[c.id]=m.miss?'learned':'memorized';save();setTimeout(()=>{sfx.win();m.miss?brainPop(3):brainHappy()},300);
     }
   }else sfx.pick();
   render();
@@ -3235,7 +3235,7 @@ function checkLabs(){
   if(pending){
     $('lfb').className='fb show bad';$('lfbTitle').textContent='Not quite';
     $('lfbText').textContent=(changed?'The right one is saved. ':'')+(clued?'The clue on the card says which way to go. ':'')+(pending>1?'Fix them':'Fix it')+' and check again, or tap 👁 Show answer to peek. A miss is not saved.';
-    sfx.wrong();
+    sfx.wrong();brainPop(4);
     const bad=document.querySelector('#lcards input.miss:not([readonly])')||document.querySelector('#lcards .lcard.bad input:not([readonly])');if(bad)bad.focus();
     return;
   }
@@ -3246,7 +3246,7 @@ function checkLabs(){
   $('lfb').className='fb show ok';$('lfbTitle').textContent=PRAISE[Math.floor(Math.random()*PRAISE.length)];
   $('lfbText').textContent=(!peeked.length?(cards.length>1?'Saved. Both count.':'Saved. That one counts.')
     :(kept?'The one you knew is saved. ':'')+`You peeked at ${peeked.length===1?(cards.length>1?'one':'it'):'both'}, so ${peeked.length===1?'it comes':'they come'} back at the end of this set to try from memory.`)+(close?' Close counts for usual lab ranges, but learn the textbook numbers.':'');
-  sfx.correct();
+  sfx.correct();peeked.length?brainPop(3):brainHappy();
   $('lbtns').replaceChildren(btn('Continue','',nextLab));
 }
 function nextLab(){
@@ -3266,7 +3266,7 @@ function renderLabDone(){
   $('lfb').className='fb show ok';$('lfbTitle').textContent='Nice work';
   $('lfbText').textContent=`${s} of ${LABS.length} lab values gotten right at least once.`;
   $('lbtns').replaceChildren(btn('Back to lab values','',()=>{renderLabs();window.scrollTo(0,0)}));
-  sfx.win();
+  sfx.win();brainPop(2);
 }
 $('lstart').onclick=()=>startLabs(null);
 $('lclose').onclick=()=>{renderLabs();window.scrollTo(0,0)};
@@ -3545,6 +3545,11 @@ function renderPlayer(){
 /* Rows of brain.webp: 0 thumbs up, 1 wave, 2 fist pumps, 3 light bulb, 4 sad. */
 const brain={el:null,t:0,img:null};
 function brainLoad(){if(!brain.img){brain.img=new Image();brain.img.src='brain.webp?v=2'}}
+/* The brain buddy now cheers everywhere you answer (the user asked for this): flashcard quiz, Say it,
+   Pearls and Labs, as well as drills. Clean right = random happy row 0–3, right after a slip or peek = 3 (light bulb),
+   wrong = 4 (sad), finishing a lab set = 2 (fist pumps). Load it early so the first pop isn't blank. */
+function brainHappy(){brainPop(Math.floor(Math.random()*4))}
+addEventListener('load',()=>setTimeout(brainLoad,1200));
 function brainPop(row){
   brainLoad();
   let e=brain.el;
