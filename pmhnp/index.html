@@ -92,6 +92,10 @@ body.playing main>header,body.playing .foot{display:none}
   --b-bg:#1f3561;--b-fg:#c2d6ff;--g-bg:#173f2c;--g-fg:#a6ecc7;--a-bg:#46380f;--a-fg:#ffdc93;--r-bg:#4a2323;--r-fg:#ffbab4;--p-bg:#352a5a;--p-fg:#d9cbff;--t-bg:#153f42;--t-fg:#a3e6e6;--n-bg:#2a3645;--n-fg:#cdd7e2}}
 .kick{margin:0;font:700 11px/1.3 var(--round);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);text-align:center}
 .ovals{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:-4px 0 2px}
+/* Say-it step: the card's question stays on screen as the cue for the hidden key words. */
+.cue{margin:-2px 0 4px;text-align:center}
+.cue b{display:block;font:800 11px/1.3 var(--round);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.cue q{display:block;margin-top:3px;font:750 17px/1.3 var(--round);color:var(--text);quotes:'“' '”'}
 .oval{position:relative;display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:34px;padding:5px 14px;border-radius:18px;background:var(--ovbg);color:var(--ovfg);border:1.5px solid var(--ovline);font:750 15px/1.2 var(--round);letter-spacing:.005em}
 .oval.blank{color:transparent;background:repeating-linear-gradient(135deg,var(--ovbg) 0 6px,color-mix(in srgb,var(--ovline) 35%,var(--ovbg)) 6px 12px)}
 .oval.blank::after{content:"?";position:absolute;inset:0;display:grid;place-items:center;color:var(--ovfg);opacity:.55}
@@ -531,6 +535,7 @@ body.glossing .foot{display:none}
 <div class="flash" id="flash" role="region" aria-label="Flashcard">
 <div class="meta"><span class="left"><span id="label"></span><span id="chips"></span></span><span id="position"></span></div>
 <p class="kick" id="kick"></p>
+<div class="cue" id="cue" hidden></div>
 <div class="ovals" id="ovals" aria-label="Key phrase"></div>
 <div id="cbody" style="display:grid;gap:14px"></div>
 </div>
@@ -1601,7 +1606,7 @@ function render(){
   for(const id of ['prev','next','flip'])$(id).disabled=!c;
   $('chips').replaceChildren();
   if(!c){
-    view.id=null;$('label').textContent='';$('position').textContent='';$('kick').textContent='';$('ovals').replaceChildren();$('stg').replaceChildren();
+    view.id=null;$('label').textContent='';$('position').textContent='';$('kick').textContent='';$('ovals').replaceChildren();$('cue').hidden=true;$('stg').replaceChildren();
     $('cbody').innerHTML=+view.ch===PEARL&&!cards.some(x=>x.ch===PEARL)
       ?'<div style="text-align:center;font-size:46px">💎</div><h2 class="qtitle" style="text-align:center">No pearls yet</h2><p class="cref" style="text-align:center">Pearls you add will show up here, separate from the main deck.</p>'
       :'<div style="text-align:center;font-size:46px">🎉</div><h2 class="qtitle" style="text-align:center">No cards in this view</h2><p class="cref" style="text-align:center">Choose another deck, mode, or chapter.</p>';
@@ -1616,6 +1621,8 @@ function render(){
   $('position').textContent=`${i+1} / ${deck.length}`;
   $('kick').textContent=!keys.length?'':stage==='learn'?'🗣️ Key phrase · say it out loud':stage==='quiz'?(studied?'❓ Quick check · key phrase hidden':'🔁 Review · quiz first'):'🗣️ Say the key phrase from memory';
   $('ovals').innerHTML=ovalsHTML(keys);
+  const cueOn=stage==='say'&&keys.length>0&&!s.m;$('cue').hidden=!cueOn;
+  $('cue').innerHTML=cueOn?`<b>Remember:</b><q>${esc(c.q.slice(c.q.indexOf(' ')+1))}</q>`:'';
   if(s.m){renderMatch(c,s);}else{
   $('cbody').innerHTML=stage==='quiz'&&s.t?quizHTML(c,s):stage==='say'?sayHTML(c,s):learnHTML(c,s);
   glossCard(c);
