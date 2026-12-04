@@ -384,6 +384,9 @@ header.top{display:flex;align-items:flex-start;justify-content:space-between;gap
 .fb.bad{background:var(--badbg);color:var(--badfg)}
 .fb.info{background:var(--selbg);color:var(--text)}
 .fb.mull{background:var(--tipbg);color:var(--text);box-shadow:inset 0 0 0 1.5px var(--tipline)}
+/* Brain buddy: flies in from the top on a clean solve (one of 4 happy rows) or a miss (the sad row).
+   brain.webp is a 6×5 sprite sheet; each frame is 242×284. */
+.brainpop{position:fixed;left:50%;top:0;z-index:60;width:136px;height:160px;margin-left:-68px;pointer-events:none;opacity:0;background:url(brain.webp) 0 0/600% 500% no-repeat;filter:drop-shadow(0 8px 12px rgba(0,0,0,.18))}
 .fb b{font-size:16px}
 .fb p{margin:2px 0 0;font-size:11.5px;line-height:1.35}
 .fbtns{display:flex;gap:8px}
@@ -3420,6 +3423,7 @@ function startDrill(k){
 }
 function beginDrill(){
   const k=P.k,d=drills[k],n=d.items.length;
+  brainLoad();
   P={k,d,bank:shuffledIdx(n),slots:Array(n).fill(-1),place:Array(n).fill(-1),sel:-1,checked:false,shown:false,res:null,pop:-1,help:new Set(),out:new Set(),flash:null,mull:new Set(),pause:false,lost:false,note:null};
   $('dprep').hidden=true;$('dmenu').hidden=true;$('dplayer').hidden=false;document.body.classList.add('playing');
   $('pmeta').textContent=d.source||(chLabel(d.ch)+(d.page?` · p. ${d.page}`:' · not from the manual'));
@@ -3520,6 +3524,25 @@ function renderPlayer(){
   P.pop=-1;
   renderBar();
 }
+/* Rows of brain.webp: 0 thumbs up, 1 wave, 2 fist pumps, 3 light bulb, 4 sad. */
+const brain={el:null,t:0,img:null};
+function brainLoad(){if(!brain.img){brain.img=new Image();brain.img.src='brain.webp'}}
+function brainPop(row){
+  brainLoad();
+  let e=brain.el;
+  if(!e){e=brain.el=document.createElement('div');e.className='brainpop';e.setAttribute('aria-hidden','true');document.body.append(e)}
+  clearTimeout(brain.t);e.getAnimations().forEach(a=>a.cancel());
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches,sad=row===4;
+  const y=Math.round(innerHeight*(sad?0.16:0.2)),up='translateY(-190px) scale(.85)',at=`translateY(${y}px)`;
+  /* Play the row once, then rock on its last frames while it hovers. */
+  const seq=still?[5]:sad?[0,1,2,3,4,5,5,5,5,5,5,5]:[0,1,2,3,4,5,4,5,3,4,5,5];
+  const step=sad?150:115;
+  let i=0;const show=()=>{e.style.backgroundPosition=`${seq[i]*20}% ${row*25}%`};show();
+  const tick=()=>{if(++i<seq.length){show();brain.t=setTimeout(tick,step)}else leave()};
+  const leave=()=>e.animate(still?[{opacity:1},{opacity:0}]:[{transform:at,opacity:1},{transform:up,opacity:0}],{duration:still?300:420,easing:'ease-in',fill:'forwards'});
+  e.animate(still?[{opacity:0},{opacity:1}]:[{transform:up,opacity:0},{transform:`translateY(${y+14}px)`,opacity:1,offset:.7},{transform:at,opacity:1}],{duration:still?250:480,easing:'ease-out',fill:'forwards'});
+  brain.t=setTimeout(tick,still?900:260);
+}
 function btn(label,cls,fn){const b=document.createElement('button');b.type='button';b.className='duo'+(cls?' '+cls:'');b.textContent=label;b.onclick=fn;return b}
 function renderBar(){
   const fb=$('fb'),bt=$('fbtns'),nt=P.note;bt.replaceChildren();P.flash=null;
@@ -3544,6 +3567,8 @@ function check(){
   P.checked=true;P.sel=-1;
   if(P.res.every(Boolean)){
     const first=dwins[P.k]===0;dwins[P.k]=Math.min(99,dwins[P.k]+1);dtried[P.k]=false;later=later.filter(l=>l.k!==P.k);
+    /* Clean run: a random happy brain. Solved with the mulligan: the light-bulb brain. */
+    brainPop(P.mull.size?3:Math.floor(Math.random()*4));
     const mine=indicesFor(setOf(d));if(first&&mine.every(k=>dwins[k]>0)){sfx.win();const label=setOf(d)==='neuro'?'neuroscience':setOf(d)==='pharm'?'pharmacology':'';setTimeout(()=>toast(label?'Every '+label+' drill solved!':'Every drill solved!'),400)}else sfx.correct();
   }else{if(dwins[P.k]===0)dtried[P.k]=true;sfx.wrong()}
   saveDrills();renderPlayer();
@@ -3622,13 +3647,13 @@ function put(it,to){
     return;
   }
   if(!P.mull.size){
-    P.mull.add(it);P.flash={it,kind:'bounce'};
+    P.mull.add(it);P.flash={it,kind:'bounce'};brainPop(4);
     P.note={kind:'mull',t:'⛳ Mulligan! That miss is free',m:wrong+(pick?' ':' Try again. ')+'A second miss ends this drill.'};
     if(allPlaced())check();else renderPlayer();
     return;
   }
   /* Second miss: show where it really goes, say why, and wait. */
-  P.help.add(it);P.lost=true;P.pause=true;
+  P.help.add(it);P.lost=true;P.pause=true;brainPop(4);
   if(!pick){if(d.type==='order')P.slots[right]=it;else P.place[it]=right}
   P.flash={it,kind:'lose'};
   const goes=pick?wrong:(d.layout==='match'?`${tile} goes with the case showing it in blue.`:`${tile} goes ${order?'at':'in'} ${spotName(right)} (shown in blue).`)+(why?' '+dot(why):'');
