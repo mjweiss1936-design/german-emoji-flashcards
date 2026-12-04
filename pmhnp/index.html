@@ -383,6 +383,7 @@ header.top{display:flex;align-items:flex-start;justify-content:space-between;gap
 .fb.ok{background:var(--okbg);color:var(--okfg)}
 .fb.bad{background:var(--badbg);color:var(--badfg)}
 .fb.info{background:var(--selbg);color:var(--text)}
+.fb.mull{background:var(--tipbg);color:var(--text);box-shadow:inset 0 0 0 1.5px var(--tipline)}
 .fb b{font-size:16px}
 .fb p{margin:2px 0 0;font-size:11.5px;line-height:1.35}
 .fbtns{display:flex;gap:8px}
@@ -3419,11 +3420,11 @@ function startDrill(k){
 }
 function beginDrill(){
   const k=P.k,d=drills[k],n=d.items.length;
-  P={k,d,bank:shuffledIdx(n),slots:Array(n).fill(-1),place:Array(n).fill(-1),sel:-1,checked:false,shown:false,res:null,pop:-1,help:new Set(),out:new Set(),flash:null};
+  P={k,d,bank:shuffledIdx(n),slots:Array(n).fill(-1),place:Array(n).fill(-1),sel:-1,checked:false,shown:false,res:null,pop:-1,help:new Set(),out:new Set(),flash:null,mull:new Set(),pause:false,lost:false,note:null};
   $('dprep').hidden=true;$('dmenu').hidden=true;$('dplayer').hidden=false;document.body.classList.add('playing');
   $('pmeta').textContent=d.source||(chLabel(d.ch)+(d.page?` · p. ${d.page}`:' · not from the manual'));
   $('ptitle').textContent=`${d.emoji} ${d.title}`;
-  $('pprompt').textContent=d.prompt+(d.type==='pick'?' Or tap a tile to drop it in the box.':d.layout==='match'?' Each answer belongs to one case. Or tap a tile, then the case it matches.':d.layout==='timeline'?' Or tap a time frame, then the disorder.':d.type==='sort'?' Or tap a tile, then its group.':' Tap tiles in order, or drag them onto the steps.')+' A right answer turns green; a miss jumps to its right spot in blue.';$('pprompt').classList.toggle('long',d.layout==='match');
+  $('pprompt').textContent=d.prompt+(d.type==='pick'?' Or tap a tile to drop it in the box.':d.layout==='match'?' Each answer belongs to one case. Or tap a tile, then the case it matches.':d.layout==='timeline'?' Or tap a time frame, then the disorder.':d.type==='sort'?' Or tap a tile, then its group.':' Tap tiles in order, or drag them onto the steps.')+' Right answers turn green. Your first miss is a free ⛳ mulligan; a second miss ends the drill, and it comes back later.';$('pprompt').classList.toggle('long',d.layout==='match');
   renderPlayer();window.scrollTo(0,0);
 }
 function allPlaced(){return P.d.type==='pick'?P.d.items.every((x,it)=>!x[1]||P.place[it]===0):P.d.type==='order'?P.slots.every(s=>s>=0):P.place.every(b=>b>=0)}
@@ -3505,21 +3506,35 @@ function renderPlayer(){
     const y=was.get(t.dataset.item);if(y==null||t.classList.contains('used'))continue;
     const dy=y-t.getBoundingClientRect().top;if(Math.abs(dy)>2)t.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:240,easing:'ease-out'});
   }
-  if(P.flash){const t=board.querySelector(`.tile[data-item="${P.flash.it}"]`),z=t&&t.closest('.slot,.bucket');if(z){z.classList.add('jumped');setTimeout(()=>z.classList.remove('jumped'),1500)}}
+  if(P.flash){
+    const f=P.flash,t=board.querySelector(`.tile[data-item="${f.it}"]`),z=t&&t.closest('.slot,.bucket');
+    if(f.kind==='bounce'||!z){
+      /* A miss bounces back into the bank with a red shake, so the tile never just vanishes. */
+      const b=bank.querySelector(`.tile[data-item="${f.it}"]:not(.used)`);
+      if(b){b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),900)}
+    }else if(z){
+      z.classList.add('jumped');setTimeout(()=>z.classList.remove('jumped'),1500);
+      if(f.kind==='lose'){const r=t.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-190)t.scrollIntoView({block:'center',behavior:'smooth'})}
+    }
+  }
   P.pop=-1;
   renderBar();
 }
 function btn(label,cls,fn){const b=document.createElement('button');b.type='button';b.className='duo'+(cls?' '+cls:'');b.textContent=label;b.onclick=fn;return b}
 function renderBar(){
-  const fb=$('fb'),bt=$('fbtns'),f=P.flash;bt.replaceChildren();P.flash=null;
+  const fb=$('fb'),bt=$('fbtns'),nt=P.note;bt.replaceChildren();P.flash=null;
   if(!P.checked){
-    if(f){fb.className='fb show info';$('fbTitle').textContent=f.t;$('fbText').textContent=f.m}else fb.className='fb';
-    bt.append(btn('Show answer','plain',showAnswer));return;
+    if(nt){fb.className='fb show '+nt.kind;$('fbTitle').textContent=nt.t;$('fbText').textContent=nt.m}else fb.className='fb';
+    /* Second miss: everything waits here until you choose. */
+    if(P.pause)bt.append(btn('Finish for practice','plain',finishLost),btn('Continue','',nextDrill));
+    else bt.append(btn('Show answer','plain',showAnswer));
+    return;
   }
+  P.note=null;
   const n=P.d.items.length,right=P.res.filter(Boolean).length;
   if(P.shown){fb.className='fb show info';$('fbTitle').textContent='Here’s the answer';$('fbText').textContent='Blue tiles were the ones to fix. Hide the answer when you want to try it yourself.';bt.append(btn('Hide answer','plain',hideAnswer),btn('Continue','',nextDrill))}
-  else if(right===n){fb.className='fb show ok';$('fbTitle').textContent=PRAISE[Math.floor(Math.random()*PRAISE.length)];$('fbText').textContent=P.d.type==='pick'?`You found all ${P.d.items.filter(x=>x[1]).length} and left out both impostors.`:`All ${n} correct. Each tile now shows a quick note.`;bt.append(btn('Continue','',nextDrill))}
-  else{fb.className='fb show info';const miss=n-right;$('fbTitle').textContent=P.d.type==='pick'?'All found':'All placed';$('fbText').textContent=P.d.type==='pick'?`You tried ${miss} that didn’t belong (crossed out). Try again for a clean run.`:miss===1?'1 landed in blue after a miss. Try it again to turn it green.':`${miss} landed in blue after a miss. Try them again to turn them green.`;bt.append(btn('Try again','red',retry),btn('Continue','plain',nextDrill))}
+  else if(right===n){fb.className='fb show ok';$('fbTitle').textContent=PRAISE[Math.floor(Math.random()*PRAISE.length)];$('fbText').textContent=P.d.type==='pick'?`You found all ${P.d.items.filter(x=>x[1]).length} and left out both impostors.`:`All ${n} correct. Each tile now shows a quick note.`;if(P.mull.size)$('fbText').textContent+=' ⛳ Mulligan used, and that still counts.';bt.append(btn('Continue','',nextDrill))}
+  else{fb.className='fb show info';$('fbTitle').textContent='Finished for practice';$('fbText').textContent='Blue '+(P.d.type==='pick'?'and crossed-out tiles show':'tiles show')+' the misses. This drill stays unsolved and comes back in a couple of drills for a clean run.';bt.append(btn('Try again now','plain',restartDrill),btn('Continue','',nextDrill))}
 }
 function grade(){const d=P.d;return d.items.map((x,it)=>!P.help.has(it)&&(d.type==='pick'?(P.place[it]===0)===(x[1]===1):d.type==='order'?P.slots[it]===it:P.place[it]===x[1]))}
 function check(){
@@ -3528,22 +3543,28 @@ function check(){
   P.res=grade();
   P.checked=true;P.sel=-1;
   if(P.res.every(Boolean)){
-    const first=dwins[P.k]===0;dwins[P.k]=Math.min(99,dwins[P.k]+1);dtried[P.k]=false;
+    const first=dwins[P.k]===0;dwins[P.k]=Math.min(99,dwins[P.k]+1);dtried[P.k]=false;later=later.filter(l=>l.k!==P.k);
     const mine=indicesFor(setOf(d));if(first&&mine.every(k=>dwins[k]>0)){sfx.win();const label=setOf(d)==='neuro'?'neuroscience':setOf(d)==='pharm'?'pharmacology':'';setTimeout(()=>toast(label?'Every '+label+' drill solved!':'Every drill solved!'),400)}else sfx.correct();
   }else{if(dwins[P.k]===0)dtried[P.k]=true;sfx.wrong()}
   saveDrills();renderPlayer();
 }
-function retry(){
-  const d=P.d;
-  if(d.type==='pick')P.place.fill(-1);
-  else d.items.forEach((x,it)=>{if(P.res[it])return;if(d.type==='order'){const s=P.slots.indexOf(it);if(s>=0)P.slots[s]=-1}else P.place[it]=-1});
-  P.help.clear();P.out.clear();P.checked=false;P.res=null;sfx.back();renderPlayer();
+/* A fresh, reshuffled run of the same drill, with the mulligan back. */
+function restartDrill(){later=later.filter(l=>l.k!==P.k);sfx.back();beginDrill()}
+/* Drills you ran out of tries on come back after a couple of others (the menu also keeps them unsolved). */
+let later=[],laterBase=-1,laterServed=-1;
+function sendLater(k){later=later.filter(l=>l.k!==k);later.push({k,wait:3})}
+function finishLost(){
+  P.pause=false;P.note=null;sfx.back();
+  if(allPlaced())return check();
+  renderPlayer();
+  const t=$('bank').querySelector('.tile:not(.used):not(.out)');
+  if(t){const r=t.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-150)t.scrollIntoView({block:'center',behavior:'smooth'})}
 }
 function showAnswer(){
   const d=P.d;
   /* Remember the attempt so Hide answer can put it back. Peeking leaves the drill unsolved. */
   if(!P.shown)P.snap={slots:P.slots.slice(),place:P.place.slice()};
-  if(!P.checked){P.res=grade();P.checked=true;P.sel=-1;if(dwins[P.k]===0){dtried[P.k]=true;saveDrills()}}
+  if(!P.checked){P.res=grade();P.checked=true;P.sel=-1;P.note=null;if(dwins[P.k]===0){dtried[P.k]=true;saveDrills();sendLater(P.k)}}
   if(d.type==='order')P.slots=d.items.map((x,it)=>it);else P.place=d.items.map(x=>d.type==='pick'?(x[1]?0:-1):x[1]);
   P.shown=true;sfx.drop();renderPlayer();
 }
@@ -3555,36 +3576,69 @@ function hideAnswer(){
   P.shown=false;P.checked=false;P.res=null;P.sel=-1;
   sfx.back();renderPlayer();
 }
-function nextDrill(){const mine=indicesFor(setOf(P.d));const pos=mine.indexOf(P.k);if(pos>=0&&pos+1<mine.length)startDrill(mine[pos+1]);else{renderMenu();window.scrollTo(0,0);toast('That was the last drill!')}}
+function nextDrill(){
+  const mine=indicesFor(setOf(P.d)),base=P.k===laterServed&&laterBase>=0?laterBase:P.k;
+  later.forEach(l=>l.wait--);
+  const pos=mine.indexOf(base),end=!(pos>=0&&pos+1<mine.length);
+  const back=later.find(l=>l.k!==P.k&&mine.includes(l.k)&&(l.wait<=0||end));
+  if(back){later=later.filter(l=>l!==back);laterBase=base;laterServed=back.k;startDrill(back.k);toast('⛳ Back for another try');return}
+  laterServed=-1;
+  if(!end)startDrill(mine[pos+1]);else{renderMenu();window.scrollTo(0,0);toast('That was the last drill!')}
+}
 $('dclose').onclick=()=>{renderMenu();window.scrollTo(0,0)};
 $('prepClose').onclick=()=>{renderMenu();window.scrollTo(0,0)};
 $('prepOk').onclick=()=>{if(P&&P.d)beginDrill()};
 $('dsound').onclick=()=>{soundOn=!soundOn;saveDrills();renderPlayer();if(soundOn)sfx.drop()};
 
-/* Instant feedback: a right drop locks in green. A wrong one jumps straight to its right spot in blue
-   (an impostor gets crossed out), so a wrong pairing never sits on screen. When all are in, it grades itself. */
+/* Instant feedback: a right drop locks in green, so a wrong pairing never sits on screen.
+   Miss 1 is a free mulligan: the tile shakes and bounces back to the bank (an impostor is crossed out).
+   Miss 2 loses the drill: the tile shows in its right spot in blue, and play pauses on Continue
+   (next drill; this one comes back later) or Finish for practice. When all are in, it grades itself. */
 function isPlaced(it){return P.d.type==='order'?P.slots.includes(it):P.place[it]>=0}
+function spotName(i){const d=P.d;return d.type==='order'?(d.stepAges?.[i]||'step '+(i+1)):d.layout==='match'?'':'“'+d.buckets[i][1]+'”'}
 function put(it,to){
   const d=P.d,x=d.items[it];P.sel=-1;
-  if(isPlaced(it)||P.out.has(it))return renderPlayer();
-  if(d.type==='pick'){
-    if(x[1]){P.place[it]=0;P.pop=it;sfx.drop()}
-    else{P.out.add(it);P.help.add(it);P.flash={it,t:'Not this one',m:x[2]};sfx.wrong()}
-  }else{
-    const right=d.type==='order'?it:x[1];
+  if(P.pause)return;
+  if(isPlaced(it)||P.out.has(it)||(d.type==='order'&&P.slots[to]>=0))return renderPlayer();
+  const right=d.type==='pick'?(x[1]?0:-1):d.type==='order'?it:x[1],age=d.type==='order'&&d.stepAges?.[right];
+  let why=d.type==='order'?x[1]:x[2];
+  if(age&&why&&why.startsWith(age))why=why.slice(age.length).replace(/^\s*·\s*/,'');
+  P.note=null;
+  if(to===right){
     if(d.type==='order')P.slots[right]=it;else P.place[it]=right;
-    P.pop=it;
-    if(to===right)sfx.drop();
-    else{
-      P.help.add(it);sfx.wrong();
-      const name=d.type==='order'?(d.stepAges?.[right]||'step '+(right+1)):d.layout==='match'?'':d.buckets[right][1];
-      P.flash={it,t:'Not there',m:name?`“${x[0]}” goes in ${d.type==='order'?'':'“'}${name}${d.type==='order'?'':'”'}. It’s shown in blue.`:`“${x[0]}” goes with the case now showing it in blue.`};
-    }
+    P.pop=it;sfx.drop();
+    if(allPlaced())check();else renderPlayer();
+    return;
   }
-  if(allPlaced())check();else renderPlayer();
+  sfx.wrong();
+  const dot=s=>(s=String(s||'').trim())&&(/[.!?)]$/.test(s)?s:s+'.'),order=d.type==='order';
+  const tile=`“${x[0]}”`,pick=d.type==='pick',wrong=pick?`${tile} isn’t one of them: ${dot(why)}`:d.layout==='match'?`${tile} doesn’t match that case.`:`${tile} doesn’t go ${order?'at':'in'} ${spotName(to)}.`;
+  if(pick)P.out.add(it);
+  if(P.lost){
+    /* Already out of tries: just bounce it back and keep practicing. */
+    if(pick)P.help.add(it);
+    P.flash={it,kind:'bounce'};P.note={kind:'info',t:pick?'Not this one':'Not there',m:pick?wrong:wrong+' Try another spot.'};
+    if(allPlaced())check();else renderPlayer();
+    return;
+  }
+  if(!P.mull.size){
+    P.mull.add(it);P.flash={it,kind:'bounce'};
+    P.note={kind:'mull',t:'⛳ Mulligan! That miss is free',m:wrong+(pick?' ':' Try again. ')+'A second miss ends this drill.'};
+    if(allPlaced())check();else renderPlayer();
+    return;
+  }
+  /* Second miss: show where it really goes, say why, and wait. */
+  P.help.add(it);P.lost=true;P.pause=true;
+  if(!pick){if(d.type==='order')P.slots[right]=it;else P.place[it]=right}
+  P.flash={it,kind:'lose'};
+  const goes=pick?wrong:(d.layout==='match'?`${tile} goes with the case showing it in blue.`:`${tile} goes ${order?'at':'in'} ${spotName(right)} (shown in blue).`)+(why?' '+dot(why):'');
+  P.note={kind:'bad',t:'✕ Second miss',m:goes+' This drill comes back in a couple of drills.'};
+  if(dwins[P.k]===0){dtried[P.k]=true;saveDrills()}
+  sendLater(P.k);
+  renderPlayer();
 }
 function tapTile(it){
-  if(!P||P.checked||isPlaced(it)||P.out.has(it))return;
+  if(!P||P.checked||P.pause||isPlaced(it)||P.out.has(it))return;
   const d=P.d;
   if(d.type==='order'){const e=P.slots.indexOf(-1);if(e>=0)put(it,e);return}
   if(d.type==='pick'){put(it,0);return}
@@ -3600,7 +3654,7 @@ function dropTile(it,zone){
 const dp=$('dplayer');
 dp.addEventListener('pointerdown',e=>{
   const t=e.target.closest('.tile');
-  if(!t||!P||P.checked||t.classList.contains('used')||t.classList.contains('out')||t.closest('#board')||e.button>0)return;
+  if(!t||!P||P.checked||P.pause||t.classList.contains('used')||t.classList.contains('out')||t.closest('#board')||e.button>0)return;
   const r=t.getBoundingClientRect();
   drag={it:+t.dataset.item,el:t,x0:e.clientX,y0:e.clientY,dx:e.clientX-r.left,dy:e.clientY-r.top,w:r.width,moved:false,ghost:null,over:null,pid:e.pointerId};
 });
@@ -3635,7 +3689,7 @@ dp.addEventListener('click',e=>{
   const t=e.target.closest('.tile');
   if(t){if(e.detail===0&&!t.classList.contains('used'))tapTile(+t.dataset.item);return}
   const b=e.target.closest('.bucket');
-  if(b&&P.sel>=0&&!P.checked)put(P.sel,+b.dataset.bucket);
+  if(b&&P.sel>=0&&!P.checked&&!P.pause)put(P.sel,+b.dataset.bucket);
 });
 dp.addEventListener('keydown',e=>{
   const b=e.target.closest('.bucket');
