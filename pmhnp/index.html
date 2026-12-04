@@ -339,7 +339,7 @@ header.top{display:flex;align-items:flex-start;justify-content:space-between;gap
 .tile.ok .d,.tile.bad .d{color:inherit;opacity:.85}
 .tile.bad{border-color:var(--duo-red);background:var(--badbg);color:var(--badfg);animation:shake .35s}
 .tile.ans{border-color:var(--blue);background:var(--selbg)}
-.tile.used{visibility:hidden}
+.tile.used{display:none} /* placed tiles leave the bank, so the rest slide up within reach */
 .tile.ghosting{opacity:.3}
 .tile.drag{position:fixed;left:0;top:0;z-index:60;pointer-events:none;margin:0;box-shadow:0 12px 26px #00000040;cursor:grabbing}
 .tile.pop{animation:pop .2s}
@@ -368,10 +368,9 @@ header.top{display:flex;align-items:flex-start;justify-content:space-between;gap
 .bank.match{flex-direction:column;align-items:stretch}
 .bank.match .tile,.buckets.match .tile{width:100%;max-width:100%;min-width:0}
 .bank.match .tile>span,.buckets.match .tile>span{min-width:0;white-space:normal}
-/* Match drills: a filled case shrinks 10% and placed tiles leave the bank, so the rest slide up within reach. */
+/* Match drills: a filled case shrinks 10%, which keeps the open cases near the bank. */
 .buckets.match .bucket.filled h3{font-size:12.2px}
 .buckets.match .bucket.filled .tile{font-size:10.4px}
-.bank.match .tile.used{display:none}
 .checkbar{position:sticky;bottom:0;z-index:6;margin-top:10px;padding:12px 0 max(10px,env(safe-area-inset-bottom));background:linear-gradient(to bottom,transparent,var(--bg) 14px)}
 .duo{width:100%;min-height:46px;border:0;border-bottom:4px solid var(--duo-dark);background:var(--duo);color:#fff;font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;border-radius:14px}
 .duo.red{background:var(--duo-red);border-bottom-color:var(--duo-red-dark)}
@@ -392,7 +391,6 @@ header.top{display:flex;align-items:flex-start;justify-content:space-between;gap
 .pickbox{min-height:128px;border-color:var(--duo);border-width:2px}
 .pickbox .drop{gap:7px}
 .pickhint{margin:auto;color:var(--muted);font-size:11px}
-.bank.pick .tile.used{display:none}
 .tile.out{border-style:dashed;background:transparent;color:var(--muted)}
 /* A missed tile lands in its right spot; that spot rings blue for a moment. */
 .slot.jumped,.bucket.jumped{animation:jumped 1.4s ease-out}
