@@ -1710,10 +1710,19 @@ $('cbody').addEventListener('click',e=>{
   else if(act==='no')finishSay(false);
 });
 $('flip').onclick=primary;$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
-$('deck').onchange=e=>{view.deck=e.target.value;rebuild(view.id)};
-$('mode').onchange=e=>{view.mode=e.target.value;rebuild(view.id)};
-$('chapter').onchange=e=>{view.ch=e.target.value;rebuild(view.id)};
-$('order').onchange=e=>{view.order=e.target.value;if(view.order==='shuffle')reshuffle();rebuild(view.order==='shuffle'?null:view.id)};
+$('deck').onchange=e=>{view.deck=e.target.value;rebuild(view.id);scrollTo(0,0)};
+$('mode').onchange=e=>{view.mode=e.target.value;rebuild(view.id);scrollTo(0,0)};
+$('chapter').onchange=e=>{view.ch=e.target.value;rebuild(view.id);scrollTo(0,0)};
+$('order').onchange=e=>{view.order=e.target.value;if(view.order==='shuffle')reshuffle();rebuild(view.order==='shuffle'?null:view.id);scrollTo(0,0)};
+/* iPhone Safari, mostly as a Home Screen app: a dropdown's picker wheel (or the keyboard) shrinks the
+   window, and when it closes Safari can keep the old, shorter size, so the sticky bottom bar sits in the
+   middle of the screen until the page scrolls. Once the picker is gone, scroll 1px and back so Safari
+   measures the window again. Only right after a control loses focus, so normal scrolling is never touched. */
+let nudgeT=0,nudgeTill=0;
+function viewNudge(){const y=scrollY;scrollTo(0,y>0?y-1:1);setTimeout(()=>scrollTo(0,y),50)}
+function nudgeSoon(ms){clearTimeout(nudgeT);nudgeT=setTimeout(viewNudge,ms)}
+document.addEventListener('focusout',e=>{if(e.target instanceof Element&&e.target.matches('select,input,textarea')){nudgeTill=Date.now()+1500;nudgeSoon(450)}});
+if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if(Date.now()<nudgeTill)nudgeSoon(150)});
 $('shuffle').onclick=()=>{view.order='shuffle';reshuffle();rebuild(null);toast('Shuffled')};
 document.addEventListener('keydown',e=>{
   const tg=e.target instanceof Element?e.target:document.body;
