@@ -296,6 +296,24 @@ header.top{display:flex;align-items:flex-start;justify-content:space-between;gap
 .rfx.fxg{border-color:var(--good)}.rfx.fxg .rt{color:var(--good)}
 .rfx.fxb{border-color:var(--bad)}.rfx.fxb .rt{color:var(--bad)}
 .rfx.fxw{color:var(--muted)}
+/* Receptor cheat sheet (serotonin lessons) */
+.sslead{color:var(--muted)}
+.ssg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 10px}
+.ssgt{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;min-height:0;padding:7px 3px 6px;border-radius:12px;font-size:11.5px;line-height:1.2;text-align:center}
+.ssgt i{font-style:normal;font-size:19px;line-height:1.15}
+.ssgt b{font:800 13.5px/1.2 var(--round);color:var(--accent)}
+.ssgt span{color:var(--muted)}
+.ssc{border:1px solid var(--line);border-radius:12px;padding:8px 10px 9px;background:var(--card);margin:0 0 8px}
+.ssc .rhd i{font-style:normal;font-size:16px}
+.ssl{display:grid;grid-template-columns:minmax(0,8.4em) minmax(0,1fr);gap:9px;margin-top:7px;padding-top:7px;border-top:1px solid var(--line)}
+.ssw>b{display:block;line-height:1.3}
+.ssv{display:inline-block;margin-top:3px;padding:0 7px;border-radius:6px;font:800 11px/1.6 var(--round)}
+.ssv.on{color:var(--accent);background:var(--soft)}
+.ssv.block{color:var(--new);background:color-mix(in srgb,var(--new) 14%,transparent)}
+.ssv.flood{color:var(--muted);background:color-mix(in srgb,var(--muted) 18%,transparent)}
+.sse>span{display:block;line-height:1.4}
+.sse>span+span{margin-top:4px}
+.ssn{margin:8px 0 0!important;padding-top:7px;border-top:1px dashed var(--line);color:var(--muted)}
 .preprefs{padding-top:6px;font-size:12px;color:var(--muted)}
 .preprefs a{color:var(--accent)}
 .prepdiagram{margin:4px 0 10px}
@@ -2367,18 +2385,50 @@ const DOPA_MAP={rmap:[
   ['D3','reward and mood',['pramipexole, ropinirole; cariprazine (partial, prefers D3)','Restless legs and Parkinson relief (pramipexole, ropinirole); may help negative symptoms (cariprazine).','Compulsive gambling and shopping, sudden sleep attacks (pramipexole, ropinirole).',null],null],
 ]};
 
-/* Serotonin: one map shared by the three serotonin lessons. */
 const SERO_CUE='1A calms (buspirone). 1B/1D stops migraine (triptans). 2A is sleep, sex, EPS and visions. 2C is appetite and jitters. 3 is nausea (ondansetron). 4 speeds the gut. ▲ means a drug turns the receptor on; ▼ means it blocks it.'+GB;
-const SERO_MAP={rmap:[
-  ['SERT','the reuptake pump',null,['SSRIs, SNRIs, clomipramine, vilazodone, vortioxetine','More serotonin, which over weeks treats depression, anxiety and OCD.','The extra serotonin also reaches the receptors below, causing the early side effects. With other serotonergic drugs: serotonin syndrome.',null]],
-  ['5-HT1A','calm, slow start',['buspirone, vilazodone, vortioxetine; aripiprazole, brexpiprazole, cariprazine (partial)','Less anxiety and depression.','Buspirone: dizziness, nausea, headache.','These autoreceptors first brake serotonin firing, then adapt over 2–6 weeks. That is why SSRIs are slow.'],null],
-  ['5-HT1B/1D','migraine',['triptans (sumatriptan, rizatriptan)','The migraine stops.','Chest, throat or jaw tightness and tingling. Avoid in coronary disease.',null],null],
-  ['5-HT2A','sleep, sex, EPS, visions',['SSRIs and SNRIs (indirectly); LSD, psilocybin',null,'Insomnia and sexual dysfunction on SSRIs; hallucinations with psychedelics.',null],['atypical antipsychotics, pimavanserin, trazodone, mirtazapine, cyproheptadine','Fewer EPS and less prolactin rise (atypicals); deeper sleep (trazodone, mirtazapine); Parkinson psychosis eases (pimavanserin); serotonin syndrome reverses (cyproheptadine).',null,null]],
-  ['5-HT2C','appetite and jitters',['SSRIs early (indirectly)',null,'Jitteriness, anxiety and less appetite in the first weeks.',null],['olanzapine, clozapine, quetiapine, mirtazapine; fluoxetine','May add energy and lift mood (fluoxetine, quetiapine).','More appetite and weight gain (olanzapine, clozapine, mirtazapine); H1 blockade adds to it.','Blocking 2C releases dopamine and norepinephrine in the prefrontal cortex.']],
-  ['5-HT3','nausea · the ion channel',['SSRIs early (indirectly)',null,'Nausea, vomiting, loose stools; fades in 1–2 weeks.',null],['ondansetron, granisetron, mirtazapine','Nausea stops; mirtazapine rarely causes nausea.','Ondansetron: constipation, headache, QTc prolongation.',null]],
-  ['5-HT4','gut speed',['prucalopride, metoclopramide; gut serotonin from SSRIs','Faster gut: treats constipation (prucalopride) and slow stomach emptying (metoclopramide).','Loose stools on SSRIs. Metoclopramide also blocks D2: EPS and tardive dyskinesia.',null],null],
-  ['5-HT7','body clock',null,['lurasidone, vortioxetine','Thought to help mood, sleep-wake rhythm and thinking.',null,null]],
-]};
+/* Serotonin cheat sheet shared by the three serotonin lessons: a tap-to-jump overview, then one card per receptor.
+   Row: [emoji, receptor, overview label, card label, lines, 💡 note?]. Line: [drug, on|block|flood, effects];
+   each effect starts with ✅ (why the drug is given) or ⚠️ (side effect). "flood" = the extra serotonin an SSRI causes. */
+const SERO_SHEET={sheet:{
+  lead:'Each line is a drug and what you see in the patient. ✅ is why the drug is given; ⚠️ is a side effect. Tap a receptor to jump to it.',
+  rows:[
+    ['🔄','SERT','pump','the recycling pump',[
+      ['SSRIs, SNRIs','block',['✅ More serotonin. Depression, anxiety and OCD improve over 2–6 weeks.']],
+      ['SSRIs','flood',['⚠️ The extra serotonin reaches every receptor below. Each “floods” line is an early SSRI side effect.']],
+      ['SSRI + linezolid, tramadol or an MAOI','flood',['⚠️ Serotonin syndrome (2A and 1A overload): clonus, fever, agitation.','✅ Cyproheptadine, a 2A blocker, is the antidote.']],
+    ]],
+    ['😌','5-HT1A','calm','calm',[
+      ['Buspirone','on',['✅ Less anxiety in 2–4 weeks, with no sedation or dependence.']],
+      ['Vilazodone, vortioxetine','on',['✅ Adds to their antidepressant effect.']],
+    ],'💡 These receptors first brake serotonin cells, then adapt over 2–6 weeks. That is why SSRIs are slow.'],
+    ['🤕','5-HT1B/1D','migraine','migraine',[
+      ['Sumatriptan (triptans)','on',['✅ The migraine stops.','⚠️ Chest or throat tightness. Avoid in heart disease.']],
+    ]],
+    ['😴','5-HT2A','sleep · sex · EPS','sleep, sex, EPS, visions',[
+      ['Risperidone and other atypicals','block',['✅ Fewer EPS and a smaller prolactin rise than haloperidol.']],
+      ['Trazodone, mirtazapine','block',['✅ Deeper sleep.']],
+      ['Pimavanserin','block',['✅ Parkinson psychosis eases, without blocking dopamine.']],
+      ['SSRIs','flood',['⚠️ Insomnia and sexual dysfunction.']],
+      ['LSD, psilocybin','on',['⚠️ Hallucinations.']],
+    ]],
+    ['🍔','5-HT2C','appetite','appetite and jitters',[
+      ['Olanzapine, clozapine, mirtazapine','block',['⚠️ Hunger and weight gain. H1 blockade adds to it.']],
+      ['SSRIs','flood',['⚠️ Jitters, more anxiety and less appetite in the first weeks.']],
+    ]],
+    ['🤢','5-HT3','nausea','nausea',[
+      ['Ondansetron','block',['✅ Nausea stops.','⚠️ QTc prolongation, constipation.']],
+      ['Mirtazapine','block',['✅ It rarely causes nausea.']],
+      ['SSRIs','flood',['⚠️ Nausea and loose stools in weeks 1–2. Taking it with food helps.']],
+    ]],
+    ['💩','5-HT4','gut speed','gut speed',[
+      ['Prucalopride','on',['✅ Treats constipation.']],
+      ['Metoclopramide','on',['✅ Empties a slow stomach.','⚠️ It also blocks D2: EPS and tardive dyskinesia.']],
+      ['SSRIs','flood',['⚠️ Loose stools.']],
+    ]],
+    ['🕐','5-HT7','body clock','body clock',[
+      ['Lurasidone, vortioxetine','block',['✅ May help mood, sleep rhythm and thinking.']],
+    ]],
+  ]}};
 
 addCaseDrills('stahl',[
   ['rx-serotonin','targets','Serotonin receptor map',SERO_CUE,[
@@ -2784,8 +2834,8 @@ addCaseDrills('stahl',[
   ],[stahlReference,['IUPHAR · Serotonin receptor classification','https://pmc.ncbi.nlm.nih.gov/articles/PMC7770494/']]],
 ]);
 for(const [id,after] of [['rx-serotonin-drugs','rx-serotonin'],['rx-serotonin-effects','rx-serotonin-drugs']])drills.find(d=>d.id===id).after=after;
-/* The three serotonin lessons share the receptor map instead of repeating each tile's note. */
-for(const id of ['rx-serotonin','rx-serotonin-drugs','rx-serotonin-effects'])PREP[id]=[PREP[id][0],SERO_MAP,PREP[id][PREP[id].length-1]];
+/* The three serotonin lessons share the cheat sheet instead of repeating each tile's note. */
+for(const id of ['rx-serotonin','rx-serotonin-drugs','rx-serotonin-effects'])PREP[id]=[SERO_SHEET,PREP[id][PREP[id].length-1]];
 PREP['rx-dopamine']=[PREP['rx-dopamine'][0],DOPA_MAP,'D1, D4 and D5 rarely come up on boards. Clozapine binds D4 strongly, but that alone does not explain why it works so well.',PREP['rx-dopamine'][PREP['rx-dopamine'].length-1]];
 
 /* Added last so older drill scores keep their places. */
@@ -3308,6 +3358,16 @@ function prepHtml(id){
       return '<div class="rmap">'+p.rmap.map(([r,nick,on,off])=>'<div class="rrow"><div class="rhd"><b>'+escapeHtml(r)+'</b><span>'+escapeHtml(nick)+'</span></div>'+
         line('up','▲ On',on)+line('dn','▼ Blocked',off)+'</div>').join('')+'</div>';
     }
+    if(p.sheet){
+      /* Overview tiles jump to a receptor card; each card is a two-column table: drug + what it does | what you see. */
+      const V={on:'turns on',block:'blocks',flood:'floods'},s=p.sheet;
+      const fxs=fx=>fx.map(f=>'<span class="'+(f.startsWith('✅')?'g':'b')+'">'+escapeHtml(f)+'</span>').join('');
+      return '<p class="sslead">'+escapeHtml(s.lead)+'</p><div class="ssg">'+
+        s.rows.map(([e,r,short],i)=>'<button type="button" class="ssgt" data-ssj="'+i+'"><i aria-hidden="true">'+e+'</i><b>'+escapeHtml(r.replace(/^5-HT/,''))+'</b><span>'+escapeHtml(short)+'</span></button>').join('')+'</div>'+
+        s.rows.map(([e,r,,long,lines,note],i)=>'<section class="ssc" id="ssc'+i+'"><div class="rhd"><i aria-hidden="true">'+e+'</i><b>'+escapeHtml(r)+'</b><span>'+escapeHtml(long)+'</span></div>'+
+          lines.map(([d,v,fx])=>'<div class="ssl"><div class="ssw"><b>'+escapeHtml(d)+'</b><span class="ssv '+v+'">'+V[v]+'</span></div><div class="sse">'+fxs(fx)+'</div></div>').join('')+
+          (note?'<p class="ssn">'+escapeHtml(note)+'</p>':'')+'</section>').join('');
+    }
     if(p.diagram){
       const src='images/'+encodeURIComponent(p.diagram)+'.svg';
       return '<figure class="prepdiagram"><img src="'+src+'" alt="'+escapeHtml(p.alt)+'">'+
@@ -3316,6 +3376,11 @@ function prepHtml(id){
     return '<p>'+escapeHtml(p).replace(/\*\*((?:(?!\*\*).)+)\*\*/g,'<b>$1</b>')+'</p>';
   }).join('');
 }
+/* Cheat-sheet overview tiles scroll the lesson box to that receptor's card. */
+$('prepbody').addEventListener('click',e=>{
+  const b=e.target instanceof Element&&e.target.closest('[data-ssj]'),c=b&&$('ssc'+b.dataset.ssj);if(!c)return;
+  const pb=$('prepbody');pb.scrollBy({top:c.getBoundingClientRect().top-pb.getBoundingClientRect().top-4,behavior:'smooth'});
+});
 function startDrill(k){
   const d=drills[k];
   P={k,d};
