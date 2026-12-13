@@ -258,6 +258,11 @@ header.top{display:flex;align-items:flex-start;justify-content:space-between;gap
 .menu{position:absolute;right:0;top:44px;z-index:30;min-width:268px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px #00000033;padding:5px;display:flex;flex-direction:column;gap:2px}
 .menu button{border:0;background:transparent;text-align:left;min-height:42px;padding:8px 10px;font-size:14px;font-weight:600;border-radius:8px;display:flex;align-items:center;gap:9px;color:var(--text)}
 .menu button span{font-size:17px}
+.menusep{height:1px;background:var(--line);margin:3px 8px}
+.menulink{display:flex;align-items:center;gap:9px;min-height:42px;padding:8px 10px;border-radius:8px;font-size:14px;font-weight:700;color:var(--accent);text-decoration:none}
+.menulink span{font-size:17px}
+.menulink i{margin-left:auto;font-style:normal;color:var(--muted)}
+.menulink:active{background:var(--soft)}
 .menu button[aria-checked="true"]{background:var(--soft);color:var(--accent)}
 .menu button[aria-checked="true"]::after{content:"✓";margin-left:auto;font-weight:800}
 /* ---------- drag & drop drills ---------- */
@@ -580,6 +585,8 @@ body.gated{overflow:hidden}
 <button id="tabDiagnosis" role="menuitemradio" type="button" aria-checked="false"><span>🩺</span>Diagnosis</button>
 <button id="tabReport" role="menuitemradio" type="button" aria-checked="false"><span>📊</span>Report</button>
 <button id="tabTerms" role="menuitemradio" type="button" aria-checked="false"><span>📜</span>Terms of use</button>
+<div class="menusep" role="separator"></div>
+<a id="toCases" class="menulink" role="menuitem" href="https://mjweiss1936-design.github.io/cantmiss/"><span>🚨</span>Cases Practice App<i aria-hidden="true">↗</i></a>
 </div>
 </div>
 </header>
