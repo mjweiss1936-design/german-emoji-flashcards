@@ -331,6 +331,13 @@ header.top{display:flex;align-items:flex-start;justify-content:space-between;gap
 .ssn{margin:8px 0 0!important;padding-top:7px;border-top:1px dashed var(--line);color:var(--muted)}
 .preprefs{padding-top:6px;font-size:12px;color:var(--muted)}
 .preprefs a{color:var(--accent)}
+/* Answer-key lesson: clue, then → answer, then the reason */
+.pairs{display:grid;gap:7px;margin:2px 0 12px;padding:0;list-style:none}
+.pairs li{border:1px solid var(--line);border-radius:12px;padding:7px 10px 8px;background:var(--card)}
+.pairs .pc{display:block;font-size:14px;line-height:1.4}
+.pairs .pa{display:block;margin-top:3px;font:800 15px/1.3 var(--round);color:var(--accent)}
+.pairs .pa::before{content:'→ ';color:var(--muted)}
+.pairs .pw{display:block;margin-top:2px;font-size:12.5px;line-height:1.4;color:var(--muted)}
 .prepdiagram{margin:4px 0 10px}
 .prepdiagram img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
 .prepdiagram figcaption{margin-top:5px;font-size:12.5px}
@@ -2583,7 +2590,7 @@ function addCaseDrills(set, lessons, source=supplementalDrillModes[set].source){
     PREP[id]=[
       `**Remember** ${cue}`,
       ...(diagram?[diagram]:[]),
-      ...cases.map(([,answer,why])=>`**${answer}** · ${why}`),
+      {pairs:cases},
       {references},
     ];
   }
@@ -3069,6 +3076,159 @@ PREP['rx-dopamine']=[PREP['rx-dopamine'][0],DOPA_MAP,'D1, D4 and D5 rarely come 
 
 /* Added last so older drill scores keep their places. */
 drills.push({"id":"neuro-memory","set":"neuro","group":"limbic","type":"sort","layout":"match","source":"Neuroscience practice · not from the manual","emoji":"🧠","title":"Types of memory","prompt":"Match each clue to the type of memory.","buckets":[["","Repeat three words the moment you hear them."],["","After an injury, new events do not stick. Older memories can remain."],["","Events from before the injury are gone."],["","A personal event, tied to when and where it happened."],["","The family name for facts and events you can consciously state."],["","A skill you show by doing, such as riding a bike."]],"items":[["Immediate",0,"Seconds only. This is registration, not a stored file."],["Anterograde",1,"The direction is forward: nothing new after the event. The hippocampus, Korsakoff syndrome, and benzodiazepines can do this."],["Retrograde",2,"The direction is backward: memories already made are the ones lost."],["Episodic",3,"One episode from a life. New episodic memories need the hippocampus."],["Declarative",4,"Also called explicit memory. Episodes and facts both belong here."],["Procedural",5,"Also called implicit memory. It can survive hippocampal damage that blocks new facts."]]});
+/* Easier neuro drills (2026-12-16, at the user's request, five days before boards): one plain clue per box,
+   short answer tiles, and a lesson that works as an answer key (rule, clue → answer, memory hook).
+   Same ids and array positions, so saved scores stay where they are. The review manual's neuro pages (82–84)
+   cover lobes, limbic parts, basal ganglia, brainstem and cerebellum; drills beyond that say "extra" in their source line. */
+function easyDrill(id,{group,emoji,title,source,rule,cases,hook,exam}){
+  const d=drills.find(x=>x.id===id);
+  Object.assign(d,{group:group||d.group,emoji:emoji||d.emoji,title,source,prompt:'Match each clue to its answer.',
+    buckets:cases.map(([clue])=>['',clue]),items:cases.map(([,answer,why],i)=>[answer,i,why])});
+  PREP[id]=[`**The rule:** ${rule}`,{pairs:cases},...(hook?[`🧠 **Memory hook:** ${hook}`]:[]),...(exam?[`🎯 **On the exam:** ${exam}`]:[])];
+}
+easyDrill('neuro-pyramids',{group:'path',emoji:'🔀',title:'Where the motor wires cross',source:'Neuroscience · the side rule is in the review manual, p. 83',
+  rule:'The motor wires cross to the other side low in the brainstem, at two bumps called the pyramids. So the brain runs the opposite side of the body, and the spinal cord runs its own side.',
+  cases:[
+    ['The motor wires from the brain cross to the other side here.','Lower brainstem (medulla)','The bumps there are called the pyramids.'],
+    ['A stroke in the brain, above the crossing, weakens this side.','Opposite side','The left brain runs the right side of the body.'],
+    ['A spinal cord injury, below the crossing, weakens this side.','Same side','The wires have already crossed.'],
+  ],
+  hook:'Brain → opposite side. Spinal cord → same side. Cerebellum → same side.',
+  exam:'The manual says the left hemisphere controls the right side of the body, and each half of the cerebellum controls its own side.'});
+easyDrill('neuro-weak',{group:'path',emoji:'💪',title:'Which side becomes weak?',source:'Neuroscience · review manual pp. 83–84',
+  rule:'A brain lesion shows up on the opposite side. A spinal cord lesion shows up on the same side. The cerebellum works on its own side too, and it makes you clumsy, not weak.',
+  cases:[
+    ['Stroke in the left side of the brain.','Right arm and leg weak','The brain runs the opposite side.'],
+    ['Stroke in the right side of the brain.','Left arm and leg weak','Same rule, other side.'],
+    ['Injury to the left half of the spinal cord, mid-back.','Left leg weak','The cord runs its own side. The arm wires leave the cord higher up, so the arms are fine.'],
+    ['Stroke in the right half of the cerebellum.','Right side clumsy','The cerebellum works on its own side.'],
+  ],
+  hook:'The brain flips sides. The cord and the cerebellum stay on their own side.'});
+easyDrill('neuro-tract-quiz',{group:'path',emoji:'🧠',title:'Stroke: what you will see',source:'Neuroscience · review manual pp. 82–83',
+  rule:'Find the side first: problems show up opposite the stroke. Then add the job of the area that was hit.',
+  cases:[
+    ['Left-brain stroke: which side is weak?','Right side','The brain runs the opposite side.'],
+    ['Left-brain stroke: what else is often lost?','Language (aphasia)','In most people, language lives on the left.'],
+    ['Right-brain stroke: what is often ignored?','The left side (neglect)','Right parietal damage makes the left side of the world disappear.'],
+    ['Back-of-the-brain (occipital) stroke: what is lost?','Part of vision','The occipital lobe is the visual cortex.'],
+  ],
+  hook:'Left brain = right side + language. Right brain = left side + neglect. Back = vision.'});
+easyDrill('neuro-hemicord',{group:'anatomy',emoji:'🌱',title:'Brainstem: what each part does',source:'Neuroscience · review manual p. 84',
+  rule:'The manual’s brainstem has five parts to know: midbrain, pons, medulla, reticular formation and cerebellum.',
+  cases:[
+    ['Makes dopamine, in the substantia nigra and VTA.','Midbrain','The substantia nigra feeds movement. The VTA feeds reward.'],
+    ['Makes norepinephrine, in the locus coeruleus.','Pons','The locus coeruleus is the brain’s alarm bell.'],
+    ['Runs breathing, heart rate and blood pressure.','Medulla','Automatic, life-keeping control.'],
+    ['Keeps you awake, alert and able to pay attention.','Reticular formation','Damage here can cause coma.'],
+    ['Balance and coordination, checked with the Romberg test.','Cerebellum','Each half controls its own side.'],
+  ],
+  hook:'Midbrain = MD (dopamine). Pons = panic button (norepinephrine). Medulla = must-have vitals.',
+  exam:'“Where is dopamine made?” and “Where is norepinephrine made?” are classic questions.'});
+easyDrill('neuro-sensation',{group:'cortex',emoji:'🖐️',title:'Where the senses go',source:'Neuroscience · review manual pp. 82–83',
+  rule:'Every sense except smell passes through the thalamus, then goes to its own lobe.',
+  cases:[
+    ['Relay station for every sense except smell.','Thalamus','It filters signals so the cortex isn’t overwhelmed.'],
+    ['Links smells with emotions.','Amygdala','That is why a smell can bring back a feeling.'],
+    ['Processes touch. Damage can cause agnosia.','Parietal lobe','Agnosia: the senses work, but the brain can’t recognize the object.'],
+    ['Processes sound. Damage can cause hallucinations.','Temporal lobe','It also holds Wernicke’s area and memory.'],
+    ['Processes sight. Damage can cause a field cut.','Occipital lobe','The smallest lobe, at the back of the head.'],
+  ],
+  hook:'The thalamus is the switchboard. Smell skips it and goes straight to the emotional brain.'});
+easyDrill('neuro-space-quiz',{group:'cortex',emoji:'🪞',title:'Neglect, faces and touch',source:'Neuroscience · agnosia is in the review manual, p. 82',
+  rule:'Right parietal damage makes the left side of the world disappear. Agnosia means the senses work, but recognition fails.',
+  cases:[
+    ['Shaves only the right side of the face and ignores the left.','Left neglect (right parietal)','The patient doesn’t notice the left side at all.'],
+    ['Can’t recognize familiar faces, but knows them by voice.','Prosopagnosia','Agnosia for faces.'],
+    ['Feels a key in the hand but can’t tell what it is.','Astereognosis','Agnosia for touch, from the parietal lobe.'],
+    ['The left half of vision is gone in both eyes.','Left field cut (right occipital)','Vision crosses too: the right occipital lobe sees the left half of the world.'],
+  ],
+  hook:'Neglect = not noticing. Proso = faces. Stereo = solid things you hold.'});
+easyDrill('neuro-motor',{group:'move',emoji:'🎯',title:'Which movement system?',source:'Neuroscience · review manual pp. 82–84',
+  rule:'Three systems: the motor cortex gives strength, the basal ganglia start and smooth movement, and the cerebellum coordinates.',
+  cases:[
+    ['Wobbly walk, and misses when touching the nose. Strength is normal.','Cerebellum','Balance and coordination, on its own side.'],
+    ['Slow to start moving and stiff, with a tremor at rest.','Basal ganglia','They start and smooth movement. Antipsychotic EPS start here too.'],
+    ['A weak, stiff arm with brisk reflexes after a stroke.','Motor cortex (frontal lobe)','Voluntary strength, for the opposite side.'],
+  ],
+  hook:'Weak = motor cortex. Slow and stiff = basal ganglia. Clumsy = cerebellum.',
+  exam:'The manual links the basal ganglia to EPS from psychotropics: slowness, dystonia and other involuntary movements.'});
+easyDrill('neuro-move',{group:'move',emoji:'🚶',title:'Parkinson, Huntington and EPS',source:'Neuroscience · review manual',
+  rule:'The movement circuit needs dopamine. If dopamine cells die (Parkinson) or a drug blocks D2 (EPS), movement gets slow and stiff.',
+  cases:[
+    ['Parkinson disease: slow and stiff, with a tremor at rest.','Substantia nigra dies','Its dopamine cells die, so the movement circuit loses its “go” signal.'],
+    ['Huntington disease: chorea, personality change, and a parent who had it.','Caudate shrinks','Chorea means jerky, dance-like movements. It is autosomal dominant.'],
+    ['Stiffness and tremor weeks after starting haloperidol.','D2 blocked by a drug','Same circuit as Parkinson, but blocked instead of lost.'],
+  ],
+  hook:'Parkinson = nigra lost. Huntington = caudate lost. EPS = D2 blocked.',
+  exam:'Of the four dopamine pathways, blocking the nigrostriatal one causes EPS. The manual calls Huntington a subcortical dementia.'});
+easyDrill('neuro-papez',{group:'limbic',emoji:'🔁',title:'The memory loop: three stops to know',source:'Neuroscience · limbic system, review manual p. 83',
+  rule:'The Papez circuit is a loop for memory and emotion: hippocampus → fornix → mammillary bodies → thalamus → cingulate → back. Know three stops.',
+  cases:[
+    ['Turns short-term memories into long-term ones.','Hippocampus','When it is damaged, new memories don’t stick.'],
+    ['Damaged by thiamine deficiency in Wernicke–Korsakoff syndrome.','Mammillary bodies','Usually heavy alcohol use. Patients confabulate to fill the gaps.'],
+    ['Sits beside the loop and tags memories with fear.','Amygdala','Fear, mood and aggression. Overactive in anxiety and PTSD.'],
+  ],
+  hook:'Hippocampus makes memories. Mammillary bodies = Korsakoff. Amygdala = fear.',
+  exam:'Wernicke–Korsakoff comes from thiamine (vitamin B1) deficiency, usually with heavy alcohol use.'});
+easyDrill('neuro-regions',{group:'limbic',emoji:'🧭',title:'Frontal lobe and hypothalamus jobs',source:'Neuroscience · review manual pp. 82–83',
+  rule:'The front of the frontal lobe has two big jobs: the planner (dorsolateral) and the brakes (orbitofrontal). The hypothalamus runs the body’s settings.',
+  cases:[
+    ['Can’t plan, organize or switch tasks. Strength and language are fine.','Dorsolateral prefrontal (planner)','Executive function: working memory, planning and flexibility.'],
+    ['Rude, impulsive, with poor judgment after a frontal injury.','Orbitofrontal (brakes)','Disinhibition and personality change.'],
+    ['Body temperature, thirst, hunger and hormones go haywire.','Hypothalamus','It also runs the sleep clock, libido and the HPA stress axis.'],
+  ],
+  hook:'Dorsolateral = doing (planning). Orbitofrontal = off switch (brakes).',
+  exam:'The manual lists executive function and personality as frontal-lobe jobs, and appetite, thirst, temperature, sleep and hormones as hypothalamus jobs.'});
+easyDrill('neuro-memory',{group:'limbic',emoji:'🧠',title:'Types of memory',source:'Neuroscience · memory basics',
+  rule:'Two answers are directions in time: anterograde and retrograde. The rest are kinds of memory.',
+  cases:[
+    ['Repeat three words the moment you hear them.','Immediate','Seconds only.'],
+    ['After an injury, new events do not stick. Older memories can remain.','Anterograde','Forward: nothing new sticks. Hippocampus damage, Korsakoff and benzodiazepines do this.'],
+    ['Events from before the injury are gone.','Retrograde','Backward: memories already made are lost.'],
+    ['A personal event, tied to when and where it happened.','Episodic','One episode from your life.'],
+    ['The family name for facts and events you can consciously state.','Declarative','Also called explicit memory.'],
+    ['A skill you show by doing, such as riding a bike.','Procedural','Also called implicit memory. It can survive hippocampus damage.'],
+  ],
+  hook:'Anterograde = can’t make new. Retrograde = can’t get old back. Procedural = how-to.'});
+easyDrill('neuro-aphasia',{group:'lang',emoji:'🗣️',title:'Broca or Wernicke?',source:'Neuroscience · review manual p. 82',
+  rule:'Broca’s area (frontal lobe) makes speech. Wernicke’s area (temporal lobe) understands it. Both are usually on the left.',
+  cases:[
+    ['Understands you, but speech is slow, broken and effortful.','Broca’s (expressive) aphasia','They know what they want to say, and they get frustrated.'],
+    ['Speech flows easily but makes no sense, and they don’t understand you.','Wernicke’s (receptive) aphasia','Often unaware that anything is wrong.'],
+    ['Broca’s area sits in this lobe.','Frontal lobe','Near the motor area for the mouth.'],
+    ['Wernicke’s area sits in this lobe.','Temporal lobe','Next to the hearing area.'],
+  ],
+  hook:'Broca = broken speech. Wernicke = wordy, but won’t understand.',
+  exam:'The manual: Broca’s area = expressive speech (frontal). Wernicke’s area = receptive speech, or understanding (temporal).'});
+easyDrill('neuro-repeat',{group:'lang',emoji:'💬',title:'Speech on the mental status exam',source:'Mental status exam · review manual',
+  rule:'Each speech pattern points to a diagnosis. Learn the name and who has it.',
+  cases:[
+    ['Fast, loud and hard to interrupt, in mania.','Pressured speech','The manual lists it in the mania mental status exam.'],
+    ['Words chosen for their sound: “cat, bat, sat.”','Clang associations','Severe mania, sometimes psychosis.'],
+    ['Made-up words that mean nothing to anyone else.','Neologisms','Psychosis, such as schizophrenia.'],
+    ['Repeats the last words the interviewer said.','Echolalia','Catatonia, autism and advanced dementia.'],
+    ['Says very little, with brief, empty answers.','Alogia (poverty of speech)','A negative symptom of schizophrenia.'],
+  ],
+  hook:'Mania pushes and rhymes. Psychosis invents words. Catatonia echoes. Negative symptoms go quiet.'});
+easyDrill('neuro-speech',{group:'lang',emoji:'🧩',title:'Dementia’s 4 A’s, plus slurred speech',source:'Neurocognitive disorders · review manual',
+  rule:'Alzheimer disease brings the 4 A’s: amnesia, aphasia, apraxia and agnosia. Slurred speech is different: the muscles are the problem, not language.',
+  cases:[
+    ['Can’t remember what happened this morning.','Amnesia','Usually the first sign of Alzheimer disease.'],
+    ['Can’t name a watch, and calls it “the time thing.”','Aphasia','Word-finding trouble. The manual describes calling items “things.”'],
+    ['Can’t button a shirt, though strength is fine.','Apraxia','Can’t carry out learned movements.'],
+    ['Sees a key but can’t tell what it is.','Agnosia','The senses work, but recognition fails.'],
+    ['Slurred speech, but word choice and understanding are fine.','Dysarthria','A muscle problem, not a language problem.'],
+  ],
+  hook:'Amnesia = memory. Aphasia = words. Apraxia = actions. Agnosia = knowing what you sense.'});
+easyDrill('neuro-vessels',{group:'lang',emoji:'🩸',title:'Stroke: which artery?',source:'Neuroscience · extra, not in the review manual',
+  rule:'The middle artery feeds the side of the brain: face, arm and speech. The anterior artery feeds the inner front: leg and drive. The posterior artery feeds the back: vision.',
+  cases:[
+    ['Face and arm are weak, plus trouble speaking.','Middle cerebral artery (MCA)','The most common stroke. Speech trouble if it is on the left.'],
+    ['The leg is weaker than the arm, plus apathy.','Anterior cerebral artery (ACA)','It feeds the inner frontal lobe: the leg area and drive.'],
+    ['Half of vision is lost, and strength is fine.','Posterior cerebral artery (PCA)','It feeds the occipital lobe at the back.'],
+  ],
+  hook:'MCA = most (face, arm, speech). ACA = ankles and apathy. PCA = pictures (vision).',
+  exam:'The review manual doesn’t cover stroke arteries, so treat this one as a bonus.'});
 const PRAISE=['Nice! 🎉','Great job! ⭐','Correct! 🧠','Nailed it! 💪','Perfect! ✨','You got it! 🙌'];
 let dwins=drills.map(()=>0), dtried=drills.map(()=>false), soundOn=true, P=null, drag=null, eatClick=false;
 /* d2 is a two-digit correct-count for each drill, then a tried flag, then sound. Old d1 cookies (0 new, 1 solved once, 2 tried) still load. */
@@ -3631,7 +3791,7 @@ function renderMenu(){
   $('dsolved').textContent=`${solved} of ${mine.length} drills solved`;$('dbar').style.width=(mine.length?100*solved/mine.length:0)+'%';
   $('dnext').textContent=!mine.length?'▶ Start the first drill':solved===mine.length?'🔁 Practice again from the top':mine.some(k=>dwins[k]>0||dtried[k])?'▶ Next unsolved drill':'▶ Start the first drill';
   const plan=supplementalDrillModes[section]?.groups||(section==='neuro'
-    ?[['anatomy','🧠 Hemispheres and brain anatomy'],['path','🧭 Pathways and lesions'],['cortex','👁️ Cortex and vision'],['move','🎯 Movement'],['limbic','🧠 Limbic and frontal'],['lang','🗣️ Language and vessels']]
+    ?[['anatomy','🧠 Brain basics'],['path','🔀 Which side? Stroke and crossing rules'],['cortex','👁️ Senses, vision and neglect'],['move','🎯 Movement'],['limbic','💭 Memory, emotion and the frontal lobe'],['lang','🗣️ Speech, language and stroke arteries']]
     :section==='pharm'
     ?[['basics','🧬 PK, PD, receptors & genes'],['core','💊 Psychopharmacology'],['ad','😊 Antidepressants & anxiolytics'],['ap','🧠 Antipsychotics'],['sud','🍺 Substance use'],['life','👶 Kids, pregnancy & aging'],['cloz','🩸 Clozapine']]
     :[['order','🪜 Put in order'],['timeline','⏱️ Timelines: look-alike disorders'],['pick','✅ Pick the right ones'],['sort','🗂️ Sort & match']]);
@@ -3690,6 +3850,11 @@ function prepHtml(id){
         s.rows.map(([e,r,,long,lines,note],i)=>'<section class="ssc" id="ssc'+i+'"><div class="rhd"><i aria-hidden="true">'+e+'</i><b>'+escapeHtml(r)+'</b><span>'+escapeHtml(long)+'</span></div>'+
           lines.map(([d,v,fx])=>'<div class="ssl"><div class="ssw"><b>'+escapeHtml(d)+'</b><span class="ssv '+v+'">'+V[v]+'</span></div><div class="sse">'+fxs(fx)+'</div></div>').join('')+
           (note?'<p class="ssn">'+escapeHtml(note)+'</p>':'')+'</section>').join('');
+    }
+    if(p.pairs){
+      /* Answer key: each clue, then its answer, then why. */
+      return '<ol class="pairs">'+p.pairs.map(([c,a,w])=>'<li><span class="pc">'+escapeHtml(c)+'</span><b class="pa">'+escapeHtml(a)+'</b>'+
+        (w?'<span class="pw">'+escapeHtml(w)+'</span>':'')+'</li>').join('')+'</ol>';
     }
     if(p.diagram){
       const src='images/'+encodeURIComponent(p.diagram)+'.svg';
